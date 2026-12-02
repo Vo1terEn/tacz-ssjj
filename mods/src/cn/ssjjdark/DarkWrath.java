@@ -1,5 +1,6 @@
 package cn.ssjjdark;
 
+import cn.judgfire.CommandSelfKill;
 import cn.ssjjparasite2.client.ParasiteDestructionDamage;
 import com.tacz.guns.api.entity.ITargetEntity;
 import com.tacz.guns.api.item.IGun;
@@ -128,7 +129,7 @@ public final class DarkWrath {
     public static void hurt(LivingHurtEvent event){
         float amount=event.getAmount();var source=event.getSource();
         if(event.isCanceled()||event.getEntity().level().isClientSide||!(amount>0)||!Float.isFinite(amount)
-            ||source==null||source instanceof ParasiteDestructionDamage)return;
+            ||source==null||source instanceof ParasiteDestructionDamage||CommandSelfKill.applies(event.getEntity(),source))return;
         double scaled=amount*outgoingMultiplier(source);
         if(event.getEntity() instanceof ServerPlayer target)
             scaled*=snapshot(target).incomingMultiplier();

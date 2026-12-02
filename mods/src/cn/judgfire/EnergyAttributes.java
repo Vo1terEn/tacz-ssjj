@@ -116,11 +116,16 @@ public final class EnergyAttributes {
     if (entity == null || !type.isPresent() || entity.getAttributes() == null) return 0;
     var original = entity.getAttribute(type.get());
     if (original == null) return 0;
+    UUID burstId = penetration ? BURST_PENETRATION_ID : BURST_RESISTANCE_ID;
+    // Burst and held-stack corrections belong to players. Other entities can use vanilla's cache
+    // unless a reserved modifier needs the same cleanup as the reconstruction below.
+    if (!(entity instanceof Player)
+        && original.getModifier(id) == null && original.getModifier(burstId) == null)
+      return original.getValue();
     // Evaluate the actual held stack now: equipment attribute updates can lag a slot/NBT change.
     // Preserve all external base values and modifiers, including multiplicative ones.
     var effective = new AttributeInstance(type.get(), ignored -> {});
     effective.setBaseValue(original.getBaseValue());
-    UUID burstId = penetration ? BURST_PENETRATION_ID : BURST_RESISTANCE_ID;
     for (var mod : original.getModifiers())
       if (!mod.getId().equals(id) && !mod.getId().equals(burstId))
         effective.addTransientModifier(mod);
@@ -131,5 +136,9 @@ public final class EnergyAttributes {
     double bonus = BurstRuntime.energyBonus(entity, penetration);
     if (bonus > 0) effective.addTransientModifier(modifier(burstId, bonus));
     return effective.getValue();
+  }
+
+  public static double strength(LivingEntity entity) {
+    return StrengthAttributes.value(entity);
   }
 }

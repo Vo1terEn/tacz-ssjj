@@ -1,9 +1,9 @@
 {
-  "version": "1.1.52",
+  "version": "1.1.53",
   "manifests": {
-    "mods/source-manifest.json": "d950deff320e54ca64036841a2dc406c366eb75a7174a6cbb5ac4eef5fbc3c78",
-    "tacz/source-manifest.json": "907de5d0f9b0a0b397a7b3b7c6a8d81fe6e2c93819042bd626eb61961a8948fb",
-    "runtime-manifest.json": "1b59584ae9a31082bb4f1d55fb07d9572e773ade71624858377224e94c11debf"
+    "mods/source-manifest.json": "36b5b3bc09ef4b6bd6c4b66cd7e85e2ea595fa57167059c966912bfc5ec5c0e0",
+    "tacz/source-manifest.json": "a1bc9f21226365b99a2946038259665097307403664a048fe70b0155037f9350",
+    "runtime-manifest.json": "0ef127a745814bba0df746aa8b63dbc7c6d8ea2596e1b193126f288703ba1fbf"
   },
   "configuration": {
     "config/ssjjrpg.toml": "00fc2a96c97c9b978aa2cb3826a461b6ce4e880ab405a4e76a7e552fc0d93214",

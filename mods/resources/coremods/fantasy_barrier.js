@@ -7,6 +7,8 @@ var Var = Java.type('org.objectweb.asm.tree.VarInsnNode');
 var Field = Java.type('org.objectweb.asm.tree.FieldInsnNode');
 var Method = Java.type('org.objectweb.asm.tree.MethodInsnNode');
 var Label = Java.type('org.objectweb.asm.tree.LabelNode');
+var Jump = Java.type('org.objectweb.asm.tree.JumpInsnNode');
+var Frame = Java.type('org.objectweb.asm.tree.FrameNode');
 var Catch = Java.type('org.objectweb.asm.tree.TryCatchBlockNode');
 var L = 'Lnet/minecraft/world/entity/LivingEntity;';
 var A = 'Lnet/minecraft/network/syncher/EntityDataAccessor;';
@@ -63,6 +65,19 @@ function hurtTransform(node) {
     for each(var f in node.fields) if(f.name==='entity' && f.desc===L && (f.access&O.ACC_STATIC)===0) target=f;
     if(m===null || target===null) throw new Error('Fantasy barrier: unsupported damage layout');
     if(done(m)) return node;
+    // This helper can set the death flag and broadcast death after vanilla die returns.
+    var death = method(node, 'die', '(' + L + S + ')V');
+    if (death !== null) {
+        var body = new Label();
+        var guard = new List();
+        guard.add(new Var(O.ALOAD, 1));
+        guard.add(new Method(O.INVOKESTATIC, 'cn/fusionarsenal/CreativeRuntimeHooks', 'blocksPlayerDeath', '(' + L + ')Z', false));
+        guard.add(new Jump(O.IFEQ, body));
+        guard.add(new Insn(O.RETURN));
+        guard.add(body);
+        guard.add(new Frame(O.F_SAME, 0, null, 0, null));
+        death.instructions.insert(guard);
+    }
     var p=new List();p.add(new Var(O.ALOAD,0));p.add(new Field(O.GETFIELD,node.name,target.name,target.desc));p.add(new Var(O.ALOAD,1));
     p.add(call('BarrierHealth','enterDamage','('+L+S+')V'));scope(m,p,'BarrierHealth','exitDamage');return node;
 }

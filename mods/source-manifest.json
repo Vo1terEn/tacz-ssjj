@@ -1,5 +1,5 @@
 {
-  "version": "1.1.52",
+  "version": "1.1.53",
   "files": {
     "patches/ares_accessory_config_20261119/PatchAresAccessoryConfig.java": {
       "sha256": "9cf8c8752bb859fc72d57e7af58034f30e563482ef1da1592b94d57849a58ad1",
@@ -66,8 +66,8 @@
       "origin": "交付/source/unified_kill_messages_20261119/tools/PatchKillMessages.java"
     },
     "resources/META-INF/MANIFEST.MF": {
-      "sha256": "970c85586a3e4068fbbfdec54209df190bda5f1e4c8aacb5ee4a95cec07a78c4",
-      "origin": "SSJJRPG-1.1.52.jar!/META-INF/MANIFEST.MF"
+      "sha256": "aa125524bf318572759b2b4b43462c3e1b27263fe03877b5d3a88955c7e4c974",
+      "origin": "SSJJRPG-1.1.53.jar!/META-INF/MANIFEST.MF"
     },
     "resources/META-INF/coremods.json": {
       "sha256": "d5a4bf6bb4fecd227271727bb4f554d11b1b6e2bf54f79089bf4426e969e756a",
@@ -78,8 +78,8 @@
       "origin": "SSJJRPG-1.1.50.jar!/META-INF/licenses/GPL-3.0/LICENSE"
     },
     "resources/META-INF/mods.toml": {
-      "sha256": "d6584a97e067473abeef95d812d3d4ae647f496b6df943283ed060f9658066b7",
-      "origin": "SSJJRPG-1.1.52.jar!/META-INF/mods.toml"
+      "sha256": "5d970c972b2ead6d79bf982d204501356cdbc0773e1a38e4fa2b3d6a423f12a2",
+      "origin": "SSJJRPG-1.1.53.jar!/META-INF/mods.toml"
     },
     "resources/META-INF/services/cpw.mods.modlauncher.api.ITransformationService": {
       "sha256": "80a744e569296eb53d6d7a8ed6ffb211fe79da8e631e8ba3c8ea70b715321bf3",
@@ -94,8 +94,8 @@
       "origin": "SSJJRPG-1.1.50.jar!/coremods/attachment_bonuses.js"
     },
     "resources/coremods/barrier_health.js": {
-      "sha256": "4e2c908db85448a3015f64254b11d53766d3c49a8686eee07135cc2538d9a74a",
-      "origin": "SSJJRPG-1.1.50.jar!/coremods/barrier_health.js"
+      "sha256": "ad6ed785406ce5de933927dc2250f42a5a619c9e8f81f34b480f0cbc4a99a161",
+      "origin": "SSJJRPG-1.1.53.jar!/coremods/barrier_health.js"
     },
     "resources/coremods/client_api_mount.js": {
       "sha256": "56b1c934a96dc113d19aca53730f19854627415f182eee2f3e57e02dfbcd9439",
@@ -134,8 +134,8 @@
       "origin": "SSJJRPG-1.1.50.jar!/coremods/eye_refit_preview.js"
     },
     "resources/coremods/fantasy_barrier.js": {
-      "sha256": "31780506e2df5c7b8a06000c53ad21b805d38c927bf1ba599b100762d874cb52",
-      "origin": "SSJJRPG-1.1.50.jar!/coremods/fantasy_barrier.js"
+      "sha256": "c48513e5c22bbcc913edfeffa35153db5ae8662ef14d168e499d26cb6a1ad93c",
+      "origin": "SSJJRPG-1.1.53.jar!/coremods/fantasy_barrier.js"
     },
     "resources/coremods/item_presentation.js": {
       "sha256": "e9693096b5edbf69e41913db4fe93cd2c0a8ea9a131971cf7a064ed7ad41d744",
@@ -221,10 +221,11 @@
       }
     },
     "src/cn/fusionarsenal/CreativeRuntimeHooks.java": {
-      "sha256": "9c7306a279a674f9b3ecb0e754e914b39527d314bfbf065ce7af9b4c9b433ace",
+      "sha256": "4b0a2bb6087377c28666d46ac0ae4f46a5799fb79fb3872e9b0b8aceb70b763c",
       "origin": {
-        "path": "交付/source/creative_damage_v5_20261118/src/cn/fusionarsenal/CreativeRuntimeHooks.java",
-        "runtime_class_sha256": "701ff23c7653db1a1b9780587a3de98f40498d32dac9c80197e2b18e61a0ba10"
+        "path": "mods/src/cn/fusionarsenal/CreativeRuntimeHooks.java",
+        "source_sha256": "4b0a2bb6087377c28666d46ac0ae4f46a5799fb79fb3872e9b0b8aceb70b763c",
+        "runtime_class_sha256": "ac16f45ef297b00dc1dd71d16204926473d731646ade6ee4a274b1578f0daebf"
       }
     },
     "src/cn/fusionarsenal/CreativeStone.java": {
@@ -501,10 +502,11 @@
       }
     },
     "src/cn/judgfire/BarrierHealth.java": {
-      "sha256": "916dbc1a86abe5f5f412b53aaeb6663edf407ba3865a9d1575d0944a7e69dcbb",
+      "sha256": "040f414c6f9b6b8960f833007c74cfd423e43848b34220896da8da8e571485ee",
       "origin": {
-        "path": "交付/source/ruin_wings_defense_20261119/src/cn/judgfire/BarrierHealth.java",
-        "runtime_class_sha256": "97a08715415c090eed99dfc84b5c9f40e91811a33a2ff694b7a0574a0ba07b67"
+        "path": "mods/src/cn/judgfire/BarrierHealth.java",
+        "source_sha256": "040f414c6f9b6b8960f833007c74cfd423e43848b34220896da8da8e571485ee",
+        "runtime_class_sha256": "cee42eb1e2d7795775d57d6ce5a4eda39eabd7987e1075493eb5e1621d944efc"
       }
     },
     "src/cn/judgfire/BarrierOffset.java": {
@@ -774,17 +776,19 @@
       }
     },
     "src/cn/judgfire/EnergyAttributes.java": {
-      "sha256": "cba4a9a2d2edfa5ce3ba4462b4fc2f8149f4a3c3d457ea754e3e5d840def7a23",
+      "sha256": "933846615a93ec5f82d5c89d8defd9778477d7721e837fac3365c2c6cf353a79",
       "origin": {
-        "path": "github/mods/src/cn/judgfire/EnergyAttributes.java",
-        "runtime_class_sha256": "478ea4d83f3a87cddeac1212e3e55e5580cb8e4f6bbfd0e0929e64642e64f99c"
+        "path": "mods/src/cn/judgfire/EnergyAttributes.java",
+        "source_sha256": "933846615a93ec5f82d5c89d8defd9778477d7721e837fac3365c2c6cf353a79",
+        "runtime_class_sha256": "aa132ac7c807339e0d0a998020d72a4ea9aaab5a52b749f95830a48b187e9df6"
       }
     },
     "src/cn/judgfire/EnergyScaling.java": {
-      "sha256": "6682b5bb244dcf571df290dad40c827ef14bfffcefb6f23b25ee594000bca129",
+      "sha256": "fa5e9faedd74f7ac539d1cff192c779ab901c5efca9b84c02056ffcf540e3b8f",
       "origin": {
-        "path": "交付/source/ruin_wings_defense_20261119/src/cn/judgfire/EnergyScaling.java",
-        "runtime_class_sha256": "639e1e229f83f2642922a8d0a3ceff163ba98de38094523a2b32c7aa193584c0"
+        "path": "mods/src/cn/judgfire/EnergyScaling.java",
+        "source_sha256": "fa5e9faedd74f7ac539d1cff192c779ab901c5efca9b84c02056ffcf540e3b8f",
+        "runtime_class_sha256": "02144f1ba8435e40f2862cda9c509a311cae32b6f8a0202c28b6e9a9caa29a5f"
       }
     },
     "src/cn/judgfire/FireBurstEnergy.java": {
@@ -1670,10 +1674,11 @@
       }
     },
     "src/cn/ssjjares/AresCombat.java": {
-      "sha256": "ef5d3309cf1bddd1e6ac5dc5b3ea41d893b6baba23721367a145bdee14c5e455",
+      "sha256": "9a77f82e96bc122e036ddc60b68dedaf103b69c4d87c081caa22958554f4476f",
       "origin": {
-        "path": "交付/source/ares_accessory_config_20261119/src/cn/ssjjares/AresCombat.java",
-        "runtime_class_sha256": "d33c67da27b35755924d2b67823e5e746c926f2a644870118387c8f062d33cb3"
+        "path": "mods/src/cn/ssjjares/AresCombat.java",
+        "source_sha256": "9a77f82e96bc122e036ddc60b68dedaf103b69c4d87c081caa22958554f4476f",
+        "runtime_class_sha256": "2b210dd2e9c87ff41a861d0cd468ae200f39dfb398cc7442bcdec865ed5a013e"
       }
     },
     "src/cn/ssjjares/AresMissile.java": {
@@ -2174,10 +2179,11 @@
       }
     },
     "src/cn/ssjjdark/DarkWrath.java": {
-      "sha256": "713dbae987aa7f78f500b20f42944fbd16efa0691fad8db18ac445d46babffd0",
+      "sha256": "c106a51d4dfac188a2c8c7b7959bd5d73be51b59d5adce02841cd2d64872c4cb",
       "origin": {
         "path": "mods/src/cn/ssjjdark/DarkWrath.java",
-        "runtime_class_sha256": "7ded151c2e391935e69e59e905c7ee5ca7d64ab20b7db4fd51004f6210b450f2"
+        "source_sha256": "c106a51d4dfac188a2c8c7b7959bd5d73be51b59d5adce02841cd2d64872c4cb",
+        "runtime_class_sha256": "1a52838dd23fc0b0cb6efec36882d31569a6fc9a5167073ec0814a905ec6188b"
       }
     },
     "src/cn/ssjjdark/DarkWrathRules.java": {
@@ -2356,10 +2362,11 @@
       }
     },
     "src/cn/ssjjdimension/DimensionDecoy.java": {
-      "sha256": "bfc77b08b37c2154865e0e09752cfc70d0a8cc70a202913c37264a870e93e4c6",
+      "sha256": "7faf550d5a952be52a1948eaf0913ea088c1a0e0cb5f0eda78a6cc5948df1962",
       "origin": {
-        "path": "github/mods/src/cn/ssjjdimension/DimensionDecoy.java",
-        "runtime_class_sha256": "96b59e44ab3ab0bfdf932ce11076fe37d9df11c52062115258701026f86920f8"
+        "path": "mods/src/cn/ssjjdimension/DimensionDecoy.java",
+        "source_sha256": "7faf550d5a952be52a1948eaf0913ea088c1a0e0cb5f0eda78a6cc5948df1962",
+        "runtime_class_sha256": "cd34814b5b56cc3cf6162b72069bef49f03d8a152509f6aba66e38de89366f03"
       }
     },
     "src/cn/ssjjdimension/DimensionDecoyNetwork.java": {
@@ -3354,6 +3361,21 @@
       "origin": {
         "path": "mods/patches/dimension_field_air_20261120/OverlayField.java",
         "scope": "Retain existing ASM changes outside DimensionField.cast and DimensionField.aim"
+      }
+    },
+    "src/cn/judgfire/CommandSelfKill.java": {
+      "sha256": "c127bd4afac9ea811c68d1aeac22da563ee5e1f882380646ee93c63db53d31ac",
+      "origin": {
+        "path": "mods/src/cn/judgfire/CommandSelfKill.java",
+        "source_sha256": "c127bd4afac9ea811c68d1aeac22da563ee5e1f882380646ee93c63db53d31ac",
+        "runtime_class_sha256": "1140219b749fc8be84a8d8842f46ece9e6112cb81a5d18460b329966b442e917"
+      }
+    },
+    "patches/spark_performance_20261202/ReplaceMethods.java": {
+      "sha256": "42c41340d42cb444d09c65ca616803528dc456d2076689884e10360934d08131",
+      "origin": {
+        "path": "mods/patches/spark_performance_20261202/ReplaceMethods.java",
+        "scope": "Production method transplant for BarrierHealth.readHealth and EnergyAttributes.value; baseline methods outside these targets are retained"
       }
     }
   }

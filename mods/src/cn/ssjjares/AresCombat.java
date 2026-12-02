@@ -1,5 +1,6 @@
 package cn.ssjjares;
 
+import cn.judgfire.CommandSelfKill;
 import cn.judgfire.EnergyAttributes;
 import cn.ssjjares.AresAccessoryConfig.Stat;
 import com.google.common.collect.ImmutableMultimap;
@@ -108,7 +109,8 @@ public final class AresCombat {
     public static void hurt(LivingHurtEvent event) {
         var target = event.getEntity();
         float amount = event.getAmount();
-        if (!(target.level() instanceof ServerLevel) || !Float.isFinite(amount) || amount <= 0) return;
+        if (!(target.level() instanceof ServerLevel) || !Float.isFinite(amount) || amount <= 0
+            || CommandSelfKill.applies(target, event.getSource())) return;
         double reduction = target instanceof ServerPlayer ? equipped(target).incomingMultiplier : 1;
         event.setAmount(scaledAmount(amount, outgoingBonus(target, event.getSource()), reduction));
     }

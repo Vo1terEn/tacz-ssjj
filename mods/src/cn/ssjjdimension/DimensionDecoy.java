@@ -1,5 +1,6 @@
 package cn.ssjjdimension;
 
+import cn.judgfire.CommandSelfKill;
 import java.util.*;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
@@ -79,7 +80,8 @@ public final class DimensionDecoy {
   if(cooldown(p)==0)READY.remove(p.getUUID());if(protection(p)==0)PROTECTED.remove(p.getUUID());
  }
  @SubscribeEvent(priority=EventPriority.HIGHEST) public static void reduce(LivingHurtEvent e){
-  if(e.getEntity() instanceof ServerPlayer p&&protection(p)>0&&Float.isFinite(e.getAmount())&&e.getAmount()>0)e.setAmount(DimensionDecoyRules.protectedDamage(e.getAmount()));
+  if(e.getEntity() instanceof ServerPlayer p&&protection(p)>0&&Float.isFinite(e.getAmount())&&e.getAmount()>0
+      &&!CommandSelfKill.applies(p,e.getSource()))e.setAmount(DimensionDecoyRules.protectedDamage(e.getAmount()));
  }
  /** React to the attempted hit, before shields, absorption, creative immunity and hurt cooldown. */
  @SubscribeEvent(priority=EventPriority.LOWEST) public static void attack(LivingAttackEvent e){

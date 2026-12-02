@@ -170,10 +170,11 @@ function dataTransform(node) {
 
 function itemTransform(node) {
     if (already(node)) return node;
-    var count = 0, reads = 0;
+    var count = 0, reads = 0, getter = null;
     for each (var method in node.methods) {
         if ((method.name === 'getValue' || method.name === 'm_135403_') && method.desc === '()Ljava/lang/Object;') {
             reads++;
+            getter = method.name;
             for each (var ret in method.instructions.toArray()) {
                 if (ret.getOpcode() !== Opcodes.ARETURN) continue;
                 var finish = new InsnList();
@@ -195,11 +196,48 @@ function itemTransform(node) {
         count++;
     }
     if (count !== 1 || reads !== 1) throw new Error('Barrier health: missing data item setter/getter');
+    // Packet snapshots and the initial-value comparison must reconcile raw writes before reading the pool.
+    var snapshots = 0;
+    for each (var method in node.methods) {
+        if (!((method.name === 'value' || method.name === 'm_253123_') &&
+              method.desc === '()Lnet/minecraft/network/syncher/SynchedEntityData$DataValue;') &&
+            !((method.name === 'isSetToDefault' || method.name === 'm_252838_') && method.desc === '()Z')) continue;
+        for each (var insn in method.instructions.toArray()) {
+            if (insn.getOpcode() !== Opcodes.GETFIELD || insn.owner !== node.name || insn.desc !== 'Ljava/lang/Object;' ||
+                (insn.name !== 'value' && insn.name !== 'f_135391_')) continue;
+            method.instructions.set(insn, new MethodInsnNode(Opcodes.INVOKEVIRTUAL, node.name, getter, '()Ljava/lang/Object;', false));
+            snapshots++;
+        }
+    }
+    if (snapshots !== 2) throw new Error('Barrier health: unexpected data item snapshot layout');
+    return node;
+}
+
+function killCommandTransform(node) {
+    var entity = 'net/minecraft/world/entity/Entity';
+    var command = 'Lnet/minecraft/commands/CommandSourceStack;';
+    var hook = 'cn/judgfire/CommandSelfKill';
+    var found = 0;
+    for each (var method in node.methods) {
+        if (method.desc !== '(' + command + 'Ljava/util/Collection;)I') continue;
+        for each (var insn in method.instructions.toArray()) {
+            if (insn.getOpcode() === Opcodes.INVOKESTATIC && insn.owner === hook && insn.name === 'kill') return node;
+            if (insn.getOpcode() !== Opcodes.INVOKEVIRTUAL || insn.owner !== entity || insn.desc !== '()V' ||
+                (insn.name !== 'kill' && insn.name !== 'm_6074_')) continue;
+            method.instructions.insertBefore(insn, new VarInsnNode(Opcodes.ALOAD, 0));
+            method.instructions.set(insn, new MethodInsnNode(Opcodes.INVOKESTATIC, hook, 'kill',
+                '(L' + entity + ';' + command + ')V', false));
+            found++;
+        }
+        method.maxStack = Math.max(method.maxStack, 2);
+    }
+    if (found !== 1) throw new Error('Barrier health: unexpected KillCommand layout');
     return node;
 }
 
 function initializeCoreMod() {
     return {
+        'kill_command': { 'target': { 'type': 'CLASS', 'name': 'net.minecraft.server.commands.KillCommand' }, 'transformer': killCommandTransform },
         'living': { 'target': { 'type': 'CLASS', 'name': 'net.minecraft.world.entity.LivingEntity' }, 'transformer': livingTransform },
         'player': { 'target': { 'type': 'CLASS', 'name': 'net.minecraft.world.entity.player.Player' }, 'transformer': livingTransform },
         'server_player': { 'target': { 'type': 'CLASS', 'name': 'net.minecraft.server.level.ServerPlayer' }, 'transformer': livingTransform },

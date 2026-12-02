@@ -1,5 +1,7 @@
 package cn.fusionarsenal;
 
+import cn.judgfire.BarrierHealth;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.LivingEntity;
 
@@ -23,8 +25,13 @@ public final class CreativeRuntimeHooks {
     public static boolean deathResult(Object target, boolean canceled) {
         return target instanceof LivingEntity living && CreativeHealthState.terminal(living) ? false : canceled;
     }
+    public static boolean blocksPlayerDeath(LivingEntity target) {
+        return target instanceof ServerPlayer && !CreativeHealthState.terminal(target)
+            && BarrierHealth.protectsFromDeath(target);
+    }
     public static boolean enterDeath(Object target, Object source, String method) {
-        return !(target instanceof LivingEntity living) || CreativeHealthState.enterDeath(living, method);
+        if (!(target instanceof LivingEntity living)) return true;
+        return !blocksPlayerDeath(living) && CreativeHealthState.enterDeath(living, method);
     }
     public static void exitDeath(Object target, String method) {
         if (target instanceof LivingEntity living) CreativeHealthState.exitDeath(living, method);

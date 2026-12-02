@@ -3,6 +3,7 @@ package cn.judgfire;
 import cn.ssjjdark.DarkLiberation;
 import cn.ssjjdimension.DimensionEnergyGrowth;
 import cn.ssjjparasite2.client.ParasiteDestructionDamage;
+import com.google.common.collect.MapMaker;
 import java.lang.ref.WeakReference;
 import java.util.ArrayDeque;
 import java.util.Collections;
@@ -22,8 +23,9 @@ public final class BarrierHealth {
 
   private static EntityDataAccessor<Float> healthKey;
   private static final Map<Object, State> ITEMS = Collections.synchronizedMap(new WeakHashMap<>());
+  // Entity equality uses its network ID, shared by the client and server copies in single-player.
   private static final Map<LivingEntity, WeakReference<State>> OWNERS =
-      Collections.synchronizedMap(new WeakHashMap<>());
+      new MapMaker().weakKeys().makeMap();
   private static final ThreadLocal<ArrayDeque<Hit>> HITS = new ThreadLocal<>();
   private static final ThreadLocal<ArrayDeque<Write>> WRITES = new ThreadLocal<>();
   private static final ThreadLocal<ArrayDeque<Restore>> RESTORES = new ThreadLocal<>();
@@ -215,8 +217,9 @@ public final class BarrierHealth {
     state.busy = true;
     try {
       Hit current=hit(target);
-      return (current==null||!current.energyApplied||current.defenseDeferred)
-          && (resistance(target)>0 || offsetMultiplier(target)>1);
+      if (current != null && (CommandSelfKill.applies(target, current.source.get())
+          || current.energyApplied && !current.defenseDeferred)) return false;
+      return resistance(target) > 0 || offsetMultiplier(target) > 1;
     } finally {
       state.busy = false;
     }
@@ -399,6 +402,7 @@ public final class BarrierHealth {
   }
 
   private static float adjust(LivingEntity target, float old, float requested, boolean unbounded) {
+    if (selfKillHit(target)) return requested;
     boolean restore = restoring(target);
     float result = requested;
     if (server(target) && !restore && old > 0 && Float.isFinite(old) && !(requested >= old)) {
@@ -408,6 +412,8 @@ public final class BarrierHealth {
         if (old > 0 && Float.isFinite(old) && !(requested >= old)) {
           if (Float.isNaN(requested) || multiplier == 0) result = old;
           else {
+            // Some direct-damage mods write -infinity as a forced-zero sentinel.
+            if (requested == Float.NEGATIVE_INFINITY && multiplier < 1) requested = 0;
             double reduced = old - ((double) old - requested) * multiplier;
             result = (float) (unbounded ? reduced : Math.max(0, reduced));
           }
@@ -418,9 +424,19 @@ public final class BarrierHealth {
   }
 
   public static double offsetMultiplier(LivingEntity target) {
-    if (!server(target) || restoring(target)) return 1;
+    if (!server(target) || restoring(target) || selfKillHit(target)) return 1;
     double strength=strengthMultiplier(target,null);
     return EnergyScaling.multiplier(difference(target, null))*strength;
+  }
+
+  private static boolean selfKillHit(LivingEntity target) {
+    Hit current = hit(target);
+    return current != null && CommandSelfKill.applies(target, current.source.get());
+  }
+
+  public static boolean protectsFromDeath(LivingEntity target) {
+    // A third-party attack can call die even when its preceding health write was mitigated.
+    return resistance(target) > 0 && target.getHealth() > 0;
   }
 
   /** Covers direct and reflective setter calls, including writes that skip setHealth. */
@@ -479,10 +495,13 @@ public final class BarrierHealth {
 
   /** Ignore a changed getter result when the protected vanilla pool is still authoritative. */
   public static float readHealth(LivingEntity target, float returned) {
+    if (!server(target)) return returned;
     State state = state(target);
-    if (state == null || state.busy || !server(target) || restoring(target)) return returned;
-    float stored = target.getEntityData().get(healthKey);
-    if (defers(target)) return BarrierOffset.cap(target, stored);
+    if (state == null || state.busy || restoring(target)) return returned;
+    float stored = BarrierOffset.cap(target, target.getEntityData().get(healthKey));
+    // The data-item read already reconciled raw writes. An unchanged result needs no energy query.
+    if (Float.floatToIntBits(stored) == Float.floatToIntBits(returned)) return returned;
+    if (defers(target)) return stored;
     return returned;
   }
 }

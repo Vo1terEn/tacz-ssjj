@@ -1,5 +1,5 @@
 {
-  "version": "1.1.52",
+  "version": "1.1.53",
   "files": {
     "assets/eye_judgment_arsenal/config/screen.json": {
       "sha256": "794d407a02c392699dde3f1edff161df226d0b82954327103e3a59ce6d5b06f2",
@@ -78,8 +78,8 @@
       "origin": "SSJJRPG-1.1.50-gunpack.zip!/assets/eyeofpunishment/display/guns/notdistinguish_timetravel_display.json"
     },
     "assets/eyeofpunishment/gunpack_info.json": {
-      "sha256": "2bea70008f4d801464bffe665557c5c40fff120e251f9fb4e94578ef6b0877ae",
-      "origin": "SSJJRPG-1.1.52-gunpack.zip!/assets/eyeofpunishment/gunpack_info.json"
+      "sha256": "3d4cb454d59a4c62acfe8d9831eb9c53ff3bed704c58deb82541e74c6b824a08",
+      "origin": "SSJJRPG-1.1.53-gunpack.zip!/assets/eyeofpunishment/gunpack_info.json"
     },
     "assets/eyeofpunishment/lang/en_us.json": {
       "sha256": "dc5caf82f40a86e6dd02838ad077b41ca3b1ee4a262f074cf60368a22add3a7a",
@@ -178,8 +178,8 @@
       "origin": "SSJJRPG-1.1.50-gunpack.zip!/assets/judgfire/display/guns/judgment_flame_tier1_display.json"
     },
     "assets/judgfire/gunpack_info.json": {
-      "sha256": "61f9690a7ff1d305e1496cc12be2abb5255ef5a21befb0ff2041c7323b3d6e94",
-      "origin": "SSJJRPG-1.1.52-gunpack.zip!/assets/judgfire/gunpack_info.json"
+      "sha256": "d590c5e2a946ade87edcefe944a8d567fb9fc36e6f4b7d0c4adc81768d087089",
+      "origin": "SSJJRPG-1.1.53-gunpack.zip!/assets/judgfire/gunpack_info.json"
     },
     "assets/judgfire/lang/en_us.json": {
       "sha256": "28a58d431c1e232b2a677dbfedb7bac23a57ab8cc08fba24260c0c113bcb2cee",
@@ -326,8 +326,8 @@
       "origin": "SSJJRPG-1.1.50-gunpack.zip!/assets/ssjj_dark/display/guns/darkdiamond_pure_display.json"
     },
     "assets/ssjj_dark/gunpack_info.json": {
-      "sha256": "1409fbbfeb0961654a45d2bc232dd368bb3303a1a9e5e4a47f093ecf55c24b58",
-      "origin": "SSJJRPG-1.1.52-gunpack.zip!/assets/ssjj_dark/gunpack_info.json"
+      "sha256": "343b1a73d09559bd2cc61fbcc2fa0f34bba458c4d120bda2381d20790f98eac3",
+      "origin": "SSJJRPG-1.1.53-gunpack.zip!/assets/ssjj_dark/gunpack_info.json"
     },
     "assets/ssjj_dark/lang/en_us.json": {
       "sha256": "94a4a0df6a0f51a548bde53d5e4af6e23b489213ac97ddf22d2fe1cb5c957e1d",
@@ -442,8 +442,8 @@
       "origin": "SSJJRPG-1.1.50-gunpack.zip!/assets/ssjj_dimension/display/guns/dimension_star_royal_display.json"
     },
     "assets/ssjj_dimension/gunpack_info.json": {
-      "sha256": "9b16c73e5fa0eba34d1a0f407d721240d8e6c30b1e8ca3b6a1a684cd0be84dc8",
-      "origin": "SSJJRPG-1.1.52-gunpack.zip!/assets/ssjj_dimension/gunpack_info.json"
+      "sha256": "c127d8eb9d9996a0d918721ba85851232b9625c81c3010637851729798433878",
+      "origin": "SSJJRPG-1.1.53-gunpack.zip!/assets/ssjj_dimension/gunpack_info.json"
     },
     "assets/ssjj_dimension/lang/en_us.json": {
       "sha256": "7178ee46f365c89662a6814a6916a34eae5415cecdfe01055daabe59219f52ce",
@@ -566,8 +566,8 @@
       "origin": "SSJJRPG-1.1.50-gunpack.zip!/assets/ssjj_hyper/display/guns/hyper_revolver_totem_display.json"
     },
     "assets/ssjj_hyper/gunpack_info.json": {
-      "sha256": "0f25e6b24b5960bd012aeef260384995ddb49563fffbb9fc879d6b484fd86d49",
-      "origin": "SSJJRPG-1.1.52-gunpack.zip!/assets/ssjj_hyper/gunpack_info.json"
+      "sha256": "2c39cf494752fe75b8c4e0a9abcba98e96f2de12f75f5c2acd7844a60b910c37",
+      "origin": "SSJJRPG-1.1.53-gunpack.zip!/assets/ssjj_hyper/gunpack_info.json"
     },
     "assets/ssjj_hyper/lang/en_us.json": {
       "sha256": "b17aab76c81c6ead18348d632054b9814f6cb037ae77f86a83c0dde5cb3c106b",
@@ -598,8 +598,8 @@
       "origin": "SSJJRPG-1.1.50-gunpack.zip!/assets/ssjj_workbench/display/blocks/rongguang.json"
     },
     "assets/ssjj_workbench/gunpack_info.json": {
-      "sha256": "19067638f228a4a9e06e5a530a6b093667d9f3d55f1ac60278dc705edf9ea102",
-      "origin": "SSJJRPG-1.1.52-gunpack.zip!/assets/ssjj_workbench/gunpack_info.json"
+      "sha256": "102ee5e13f491b2bd8f3fd31896c67312c58369661ce60b2c5119155ad331650",
+      "origin": "SSJJRPG-1.1.53-gunpack.zip!/assets/ssjj_workbench/gunpack_info.json"
     },
     "assets/ssjj_workbench/lang/en_us.json": {
       "sha256": "28d54af73cede62addd1f1f4e563d77a7cd06c65116bf652e85c3791a2771654",
@@ -674,8 +674,8 @@
       "origin": "SSJJRPG-1.1.50-gunpack.zip!/assets/ssjj_zeus/display/guns/hand_of_zeuss_lava_display.json"
     },
     "assets/ssjj_zeus/gunpack_info.json": {
-      "sha256": "6f106a171e6995f0384cbb2ebb52aa0f6fe34e7718d2d2c0c5594429cc1a8c6d",
-      "origin": "SSJJRPG-1.1.52-gunpack.zip!/assets/ssjj_zeus/gunpack_info.json"
+      "sha256": "652973163b0ce60b98ca033ef82432f2266a09572305f6e6460a81cecb03130c",
+      "origin": "SSJJRPG-1.1.53-gunpack.zip!/assets/ssjj_zeus/gunpack_info.json"
     },
     "assets/ssjj_zeus/lang/en_us.json": {
       "sha256": "26e694a706c03b20a8818c3484e5ed6eef076a6a82be05a74a93a77b3bdc308c",
@@ -766,8 +766,8 @@
       "origin": "SSJJRPG-1.1.50-gunpack.zip!/assets/ssjjparasite2/display/guns/parasitic_sniper_ship_display.json"
     },
     "assets/ssjjparasite2/gunpack_info.json": {
-      "sha256": "7108af7988b05ec4bc5b4c2530cc4a0784529aeffaaa1f3e60270e5d4c6c8957",
-      "origin": "SSJJRPG-1.1.52-gunpack.zip!/assets/ssjjparasite2/gunpack_info.json"
+      "sha256": "2a7c00d5aecbeebd201b5b599effd338ea6f78d80e03153a1e162629c294df72",
+      "origin": "SSJJRPG-1.1.53-gunpack.zip!/assets/ssjjparasite2/gunpack_info.json"
     },
     "assets/ssjjparasite2/lang/en_us.json": {
       "sha256": "6f0b386ef4863aa50898b2524f7da0a10aa78bdc6eb76b71562f9bf2b149171c",
@@ -794,8 +794,8 @@
       "origin": "SSJJRPG-1.1.50-gunpack.zip!/assets/ssjjrpg/display/attachments/creative_upgrade_stone_display.json"
     },
     "assets/ssjjrpg/gunpack_info.json": {
-      "sha256": "19067638f228a4a9e06e5a530a6b093667d9f3d55f1ac60278dc705edf9ea102",
-      "origin": "SSJJRPG-1.1.52-gunpack.zip!/assets/ssjjrpg/gunpack_info.json"
+      "sha256": "102ee5e13f491b2bd8f3fd31896c67312c58369661ce60b2c5119155ad331650",
+      "origin": "SSJJRPG-1.1.53-gunpack.zip!/assets/ssjjrpg/gunpack_info.json"
     },
     "assets/ssjjrpg/lang/en_us.json": {
       "sha256": "27e6372f1d79f84924e7a39e88e2ee799eb7b54fddd13b68e99316923ad0b4e5",
@@ -2050,8 +2050,8 @@
       "origin": "SSJJRPG-1.1.50-gunpack.zip!/data/tacz/recipe_filters/default.json"
     },
     "gunpack.meta.json": {
-      "sha256": "9d60604984ee8bfd71f6c42b6c3f9706a1ca85b018ec6f2ad9c620fe7053afe3",
-      "origin": "SSJJRPG-1.1.52-gunpack.zip!/gunpack.meta.json"
+      "sha256": "c635ebea58e1ec2dd2e1a167aa4278869cd819513ec80b48909935b732b812af",
+      "origin": "SSJJRPG-1.1.53-gunpack.zip!/gunpack.meta.json"
     },
     "data/ssjj_ares/recipes/golden_charm_stone.json": {
       "sha256": "3015468b9858e1440a7964cda3af30e56bd1d13715f2e9c2252f5eed328c421e",

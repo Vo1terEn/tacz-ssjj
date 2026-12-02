@@ -39,6 +39,7 @@ public final class EnergyScaling {
 ) return;
     var target = event.getEntity();
     var source = event.getSource();
+    if (CommandSelfKill.applies(target, source)) return;
     boolean defendAtCommit = BarrierHealth.defenseAtCommit(target, source);
     double difference = BarrierHealth.eventDifference(target, source);
     double eventDifference = defendAtCommit ? Math.max(0, difference) : difference;

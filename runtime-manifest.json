@@ -1,27 +1,28 @@
 {
-  "version": "1.1.52",
-  "release": "https://github.com/Vo1terEn/tacz-ssjj/releases/tag/v1.1.52",
+  "version": "1.1.53",
+  "release": "https://github.com/Vo1terEn/tacz-ssjj/releases/tag/v1.1.53",
   "minecraft": "1.20.1",
   "source_delivery": {
-    "version": "1.1.51-shield1",
-    "public_baseline": "https://github.com/Vo1terEn/tacz-ssjj/releases/tag/v1.1.51",
+    "version": "1.1.52-spark1",
+    "public_baseline": "https://github.com/Vo1terEn/tacz-ssjj/releases/tag/v1.1.52",
+    "includes_local_increment": "1.1.52-ares-death1",
     "sha256": {
-      "mod": "385fe1edb0a7a077f43c7de5ed26337b1bc38734b8d1a4a0372befa2f82e9eed",
-      "pack": "cde8fa846fb9093673ab63b35a1e93c97ce5a77d487c80ba1d3532cc66a2c2bb"
+      "mod": "1dd67f07d5d32aad69388cb1b4475a7e41c095d604fca6f7f5b4e967cb11a326",
+      "pack": "df3a64f1626d3b022c7d75d71dd7d40f6290831c5027bc7d19a75cc68e38cbc7"
     }
   },
   "assets": {
-    "SSJJRPG-1.1.52.jar": {
-      "sha256": "f05a3017081fcb849c47200a6dd4caa81b6d47dfdebd5027dae3530f4bdbd063",
-      "bytes": 12155100
+    "SSJJRPG-1.1.53.jar": {
+      "sha256": "74deddc392983b0974d82e2f51f98d1805c02758dbd595d21a27b21898492f68",
+      "bytes": 12162313
     },
-    "SSJJRPG-1.1.52-gunpack.zip": {
-      "sha256": "97e68fa72edceb9c51444f6989acb5970170d574670daed8b6a0cf091c92641d",
-      "bytes": 220834597
+    "SSJJRPG-1.1.53-gunpack.zip": {
+      "sha256": "bbcf70e08ddb60572db38f96a43c41dd5ee8c62a2e218c81f9ade406c4a484c5",
+      "bytes": 220834602
     },
-    "SSJJRPG-1.1.52-MC1.20.1.zip": {
-      "sha256": "bca1d9878b8672bd3f021e5134dbf47d9efa2ab40b4d3a4b89dd234f25043968",
-      "bytes": 231719920
+    "SSJJRPG-1.1.53-MC1.20.1.zip": {
+      "sha256": "ec594919cb781198ab2ec68ecf64f177e60f5aa3e2c4cb02e7167b9e52c475b1",
+      "bytes": 233023395
     }
   },
   "versioned_metadata": {
@@ -47,7 +48,7 @@
       "README.md"
     ]
   },
-  "public_package_verification": "ZIP CRC and SHA-256 checked. Runtime classes and gameplay resources match the local delivery.",
+  "public_package_verification": "ZIP CRC, nested pair SHA-256, metadata consistency, source manifests and byte-preservation of runtime entries outside version metadata checked.",
   "compatibility_validation": {
     "issue": "https://github.com/Vo1terEn/tacz-ssjj/issues/5",
     "tacz": [
@@ -55,19 +56,41 @@
       "1.1.8-hotfix2",
       "1.1.5"
     ],
-    "scope": "TaCZ bytecode regression for the production coremod with a simulated Mixin redirect."
+    "scope": "Rechecked actual TaCZ bytecode with the shipped coremod and simulated redirect; real Forge event bus regression passed. Exact Arcana 1.4.2 modpack remains untested."
   },
-  "isolated_validation": {
-    "source": "1.1.51-shield1",
-    "minecraft": "1.20.1",
-    "forge": "47.4.28",
-    "tacz": "1.2.0",
-    "checks": [
-      "Dimension Star tier I and II airborne casts",
-      "Zeus phantom Wrath, custom target callback, and native forwarding",
-      "Wrath on 21 weapon IDs, ultimate state transitions, and creative settlement",
-      "Rongguang fragments-tab crafting and material consumption",
-      "Shield HUD full, partial, and zero via rendered status fixtures"
-    ]
+  "historical_validation": {
+    "1.1.52": {
+      "source": "1.1.51-shield1",
+      "minecraft": "1.20.1",
+      "forge": "47.4.28",
+      "tacz": "1.2.0",
+      "checks": [
+        "Dimension Star tier I and II airborne casts",
+        "Zeus phantom Wrath, custom target callback, and native forwarding",
+        "Wrath on 21 weapon IDs, ultimate state transitions, and creative settlement",
+        "Rongguang fragments-tab crafting and material consumption",
+        "Shield HUD full, partial, and zero via rendered status fixtures"
+      ]
+    }
+  },
+  "current_validation": {
+    "jdk": [
+      17,
+      21
+    ],
+    "mode": "headless regression with adapted entity/world access and real Minecraft attributes",
+    "compiled_delta": [
+      "cn/judgfire/BarrierHealth.readHealth",
+      "cn/judgfire/EnergyAttributes.value"
+    ],
+    "runtime_links": {
+      "forge": "47.4.28",
+      "tacz": "1.2.0",
+      "classes": 2,
+      "methods": 144,
+      "fields": 45,
+      "errors": 0
+    },
+    "full_modpack_or_original_world_tested": false
   }
 }
