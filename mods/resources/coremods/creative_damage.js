@@ -9,6 +9,7 @@ var CD_Call = Java.type('org.objectweb.asm.tree.MethodInsnNode');
 var CD_Cast = Java.type('org.objectweb.asm.tree.TypeInsnNode');
 var CD_Jump = Java.type('org.objectweb.asm.tree.JumpInsnNode');
 var CD_Label = Java.type('org.objectweb.asm.tree.LabelNode');
+var CD_TryCatch = Java.type('org.objectweb.asm.tree.TryCatchBlockNode');
 var CD_HOOK = 'cn/fusionarsenal/CreativeDamage';
 var CD_LIVING = 'Lnet/minecraft/world/entity/LivingEntity;';
 var CD_ENTITY = 'Lnet/minecraft/world/entity/Entity;';
@@ -19,6 +20,9 @@ var CD_EVENT = 'Lnet/minecraftforge/eventbus/api/Event;';
 var CD_GUN_HURT_PRE = 'com/tacz/guns/api/event/common/EntityHurtByGunEvent$Pre';
 var CD_TARGET = 'com/tacz/guns/api/entity/ITargetEntity';
 var CD_TARGET_HIT = '(' + CD_ENTITY + 'Lnet/minecraft/world/phys/EntityHitResult;' + CD_SOURCE + 'F)V';
+var CD_WRATH = 'cn/ssjjdark/DarkWrath';
+var CD_CALLBACK = 'L' + CD_WRATH + '$ProjectileCallback;';
+var CD_BULLET_DAMAGE = '(Lnet/minecraft/world/phys/Vec3;)F';
 
 function cdCall(name, desc) {
     return new CD_Call(CD_O.INVOKESTATIC, CD_HOOK, name, desc, false);
@@ -78,10 +82,66 @@ function cdLiving(node) {
     return node;
 }
 
+function cdPrevious(insn) {
+    var previous = insn.getPrevious();
+    while (previous !== null && previous.getOpcode() < 0) previous = previous.getPrevious();
+    return previous;
+}
+
+function cdTargetCallback(node, method, callback) {
+    var damage = cdPrevious(callback);
+    var location = cdPrevious(damage);
+    var hit = cdPrevious(location);
+    var projectile = cdPrevious(hit);
+    var source = cdPrevious(projectile);
+    if (damage.getOpcode() !== CD_O.INVOKEVIRTUAL || damage.owner !== node.name ||
+        damage.name !== 'getDamage' || damage.desc !== CD_BULLET_DAMAGE ||
+        location.getOpcode() !== CD_O.INVOKEVIRTUAL || location.desc !== '()Lnet/minecraft/world/phys/Vec3;' ||
+        hit.getOpcode() !== CD_O.ALOAD || hit.var !== 1 || projectile.getOpcode() !== CD_O.ALOAD ||
+        projectile.var !== 0 || source.getOpcode() !== CD_O.ALOAD)
+        throw new Error('Creative damage: unsupported custom projectile damage arguments');
+
+    // Leave the direct getDamage result feeding onProjectileHit for TaCZ Tweaks.
+    var slot = method.maxLocals++;
+    var start = new CD_Label(), end = new CD_Label(), handler = new CD_Label(), done = new CD_Label();
+    var prefix = new CD_List();
+    prefix.add(new CD_Insn(CD_O.DUP));
+    prefix.add(new CD_Var(CD_O.ALOAD, 0));
+    prefix.add(new CD_Call(CD_O.INVOKESTATIC, CD_WRATH, 'beginProjectileCallback',
+        '(' + CD_SOURCE + CD_ENTITY + ')' + CD_CALLBACK, false));
+    prefix.add(new CD_Var(CD_O.ASTORE, slot));
+    prefix.add(start);
+    method.instructions.insertBefore(projectile, prefix);
+
+    var exit = new CD_List();
+    exit.add(end);
+    exit.add(new CD_Var(CD_O.ALOAD, slot));
+    exit.add(new CD_Call(CD_O.INVOKESTATIC, CD_WRATH, 'endProjectileCallback', '(' + CD_CALLBACK + ')V', false));
+    exit.add(new CD_Jump(CD_O.GOTO, done));
+    exit.add(handler);
+    exit.add(new CD_Var(CD_O.ALOAD, slot));
+    exit.add(new CD_Call(CD_O.INVOKESTATIC, CD_WRATH, 'endProjectileCallback', '(' + CD_CALLBACK + ')V', false));
+    exit.add(new CD_Insn(CD_O.ATHROW));
+    exit.add(done);
+    method.instructions.insert(callback, exit);
+    method.tryCatchBlocks.add(new CD_TryCatch(start, end, handler, null));
+}
+
 function cdBullet(node) {
     if (cdAlready(node)) return node;
-    var captures = 0, impacts = 0, attacks = 0, posts = 0, custom = 0, callbacks = 0;
+    var captures = 0, impacts = 0, attacks = 0, posts = 0, custom = 0, callbacks = 0, damageGetters = 0;
     for each (var method in node.methods) {
+        if (method.name === 'getDamage' && method.desc === CD_BULLET_DAMAGE) {
+            damageGetters++;
+            for each (var ret in method.instructions.toArray()) if (ret.getOpcode() === CD_O.FRETURN) {
+                var scale = new CD_List();
+                scale.add(new CD_Var(CD_O.ALOAD, 0));
+                scale.add(new CD_Call(CD_O.INVOKESTATIC, CD_WRATH, 'projectileCallbackDamage',
+                    '(F' + CD_ENTITY + ')F', false));
+                method.instructions.insertBefore(ret, scale);
+            }
+            method.maxStack = Math.max(method.maxStack, 2);
+        }
         if ((method.name === 'shoot' || method.name === 'shootFromRotation') &&
             method.desc.endsWith(')V') && (method.access & CD_O.ACC_STATIC) === 0) {
             var freeze = new CD_List();
@@ -122,8 +182,7 @@ function cdBullet(node) {
                 }
                 if (insn.getOpcode() === CD_O.INVOKEINTERFACE && insn.owner === CD_TARGET &&
                     insn.name === 'onProjectileHit' && insn.desc === CD_TARGET_HIT) {
-                    method.instructions.set(insn, new CD_Call(CD_O.INVOKESTATIC, 'cn/ssjjdark/DarkWrath',
-                        'projectileTarget', '(L' + CD_TARGET + ';' + CD_TARGET_HIT.slice(1), false));
+                    cdTargetCallback(node, method, insn);
                     callbacks++;
                 }
                 if (insn.getOpcode() === CD_O.INVOKESPECIAL && insn.owner === CD_GUN_HURT_PRE && insn.name === '<init>')
@@ -167,8 +226,8 @@ function cdBullet(node) {
         }
     }
     // 1.1.5, 1.1.8-hotfix2 and 1.2.0 all have these native entry points.
-    if (captures < 1 || impacts !== 1 || attacks !== 1 || posts !== 1 || custom !== 1 || callbacks !== 1)
-        throw new Error('Creative damage: unsupported TaCZ layout (' + captures + '/' + impacts + '/' + attacks + '/' + posts + '/' + custom + '/' + callbacks + ')');
+    if (captures < 1 || impacts !== 1 || attacks !== 1 || posts !== 1 || custom !== 1 || callbacks !== 1 || damageGetters !== 1)
+        throw new Error('Creative damage: unsupported TaCZ layout (' + captures + '/' + impacts + '/' + attacks + '/' + posts + '/' + custom + '/' + callbacks + '/' + damageGetters + ')');
     return node;
 }
 

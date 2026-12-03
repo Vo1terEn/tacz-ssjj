@@ -35,6 +35,7 @@ public final class DarkWrath {
     @Deprecated public static final MobEffect EFFECT=new WrathEffect();
     public static final Snapshot NONE=new Snapshot(0,0,0);
     private static final ThreadLocal<DamageSource> SCALED_CALLBACK = new ThreadLocal<>();
+    private static final ThreadLocal<ProjectileCallback> PROJECTILE_CALLBACK = new ThreadLocal<>();
     public record Snapshot(int layers,double damageBonus,double damageReduction){
         public Snapshot {damageReduction=Double.isFinite(damageReduction)?Math.max(0,Math.min(1,damageReduction)):0;}
         public double damageMultiplier(){return 1+damageBonus;}
@@ -109,6 +110,53 @@ public final class DarkWrath {
         if(!(amount>0)||!Float.isFinite(amount))return amount;
         return (float)Math.min(Float.MAX_VALUE,amount*outgoingMultiplier(source));
     }
+
+    public static final class ProjectileCallback {
+        private final ProjectileCallback previous;
+        private final Entity projectile;
+        private final DamageSource source;
+        private final DamageSource previousScaled;
+        private boolean pending = true;
+        private boolean scaled;
+
+        private ProjectileCallback(Entity projectile, DamageSource source) {
+            this.previous = PROJECTILE_CALLBACK.get();
+            this.projectile = projectile;
+            this.source = source;
+            this.previousScaled = SCALED_CALLBACK.get();
+        }
+    }
+
+    /** Preserve TaCZ's native callback expression for mixins targeting the computed damage. */
+    public static ProjectileCallback beginProjectileCallback(DamageSource source, Entity projectile) {
+        if (projectile.level().isClientSide) return null;
+        var callback = new ProjectileCallback(projectile, source);
+        PROJECTILE_CALLBACK.set(callback);
+        return callback;
+    }
+
+    public static float projectileCallbackDamage(float amount, Entity projectile) {
+        var callback = PROJECTILE_CALLBACK.get();
+        if (callback == null || !callback.pending || callback.projectile != projectile) return amount;
+        callback.pending = false;
+        float scaled = scaleOutgoing(callback.source, amount);
+        callback.scaled = Float.compare(scaled, amount) != 0;
+        if (callback.scaled) SCALED_CALLBACK.set(callback.source);
+        return scaled;
+    }
+
+    public static void endProjectileCallback(ProjectileCallback callback) {
+        if (callback == null) return;
+        if (callback.previous == null) PROJECTILE_CALLBACK.remove();
+        else PROJECTILE_CALLBACK.set(callback.previous);
+        if (callback.scaled) restoreScaledCallback(callback.previousScaled);
+    }
+
+    private static void restoreScaledCallback(DamageSource previous) {
+        if (previous == null) SCALED_CALLBACK.remove();
+        else SCALED_CALLBACK.set(previous);
+    }
+
     /** TaCZ custom targets may consume the projectile hit without publishing LivingHurtEvent. */
     public static void projectileTarget(ITargetEntity target,Entity projectile,EntityHitResult hit,DamageSource source,float amount) {
         float scaled=projectile.level().isClientSide?amount:scaleOutgoing(source,amount);
@@ -119,10 +167,7 @@ public final class DarkWrath {
         var previous=SCALED_CALLBACK.get();
         SCALED_CALLBACK.set(source);
         try { target.onProjectileHit(projectile,hit,source,scaled); }
-        finally {
-            if(previous==null)SCALED_CALLBACK.remove();
-            else SCALED_CALLBACK.set(previous);
-        }
+        finally { restoreScaledCallback(previous); }
     }
     /** Native hurts only: never amplify or defend a replay whose constituent losses were already settled. */
     @SubscribeEvent(priority=EventPriority.LOWEST)

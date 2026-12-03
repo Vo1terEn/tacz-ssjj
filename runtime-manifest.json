@@ -23,6 +23,18 @@
     "SSJJRPG-1.1.53-MC1.20.1.zip": {
       "sha256": "ec594919cb781198ab2ec68ecf64f177e60f5aa3e2c4cb02e7167b9e52c475b1",
       "bytes": 233023395
+    },
+    "SSJJRPG-1.1.53-compat-MC1.20.1.zip": {
+      "sha256": "7c05f929e45ec95ed4541a555239aefa8dc73d40ff3c611e16d731348952fb7e",
+      "bytes": 233027490
+    },
+    "SSJJRPG-1.1.53-compat.jar": {
+      "sha256": "1b87098d45eed6acc7f0a76a9f3e831fc62946ddd6e4e33327fea0c85e18a748",
+      "bytes": 12167474
+    },
+    "SHA256SUMS-compat.txt": {
+      "sha256": "8a9b82d901012d6b46dab0d26d35b3fcc780ecf3c77b0fc644d738456c593d23",
+      "bytes": 286
     }
   },
   "versioned_metadata": {
@@ -92,5 +104,19 @@
       "errors": 0
     },
     "full_modpack_or_original_world_tested": false
+  },
+  "compatibility_update": {
+    "version": "1.1.53",
+    "source_increment": "1.1.52-spark1-compat2",
+    "source_mod_sha256": "5e36d010f22bcd862f4a12d8ac92cccb2a1eeea44d3d01d46ce98cc6d4248595",
+    "mod_asset": "SSJJRPG-1.1.53-compat.jar",
+    "paired_asset": "SSJJRPG-1.1.53-compat-MC1.20.1.zip",
+    "pack_asset": "SSJJRPG-1.1.53-gunpack.zip",
+    "checksums": "SHA256SUMS-compat.txt",
+    "issues": [
+      "https://github.com/Vo1terEn/tacz-ssjj/issues/6",
+      "https://github.com/Vo1terEn/tacz-ssjj/issues/7"
+    ],
+    "validation": "Apothic Attributes 1.3.7、TaCZ 1.2.0-hotfix 和 TaCZ Tweaks 3.0.0-alpha.12 同时加载的隔离回归通过。RevelationFix 4.9 的整合包副本通过创建世界界面测试。另在隔离 Forge 世界验证授权自杀、控制台点名、高抗性、阿瑞斯满减伤与重生。Arcana 的原生命中前事件注入点通过 TaCZ 字节码和模拟重定向复核，Arcana 1.4.2 的完整整合包仍待实测。"
   }
 }

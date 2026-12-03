@@ -2,9 +2,19 @@
 
 Minecraft 1.20.1。沿用 Forge 47.4.28 / TaCZ 1.2.0 的项目基线，可选 Cloth Config 11 和 Yes Steve Model 2.6.5。
 
+## 1.1.53 兼容修复
+
+新安装请用兼容修复配对包。已安装 1.1.53 枪包的玩家可以直接替换主模组。[兼容修复安装包](https://github.com/Vo1terEn/tacz-ssjj/releases/download/v1.1.53/SSJJRPG-1.1.53-compat-MC1.20.1.zip) · [主模组 JAR](https://github.com/Vo1terEn/tacz-ssjj/releases/download/v1.1.53/SSJJRPG-1.1.53-compat.jar) · [SHA-256](https://github.com/Vo1terEn/tacz-ssjj/releases/download/v1.1.53/SHA256SUMS-compat.txt)
+
+- 延后屏障血量初始化，临时生物预览可以与 Apothic Attributes 共存。
+- 保留 TaCZ 的原生弹丸回调与命中前事件，修复 TaCZ Tweaks 爆炸伤害注入冲突，并维持 Arcana 的事件重定向兼容。
+- `/kill` 在原版命令入口为已选目标开启临时豁免，保留 RevelationFix 使用的原版调用。高抗性和阿瑞斯满减伤玩家可以正常死亡、重生。
+
+Apothic Attributes 1.3.7、TaCZ 1.2.0-hotfix 和 TaCZ Tweaks 3.0.0-alpha.12 同时加载的隔离回归通过。RevelationFix 4.9 的整合包副本通过创建世界界面测试。另在隔离 Forge 世界验证授权自杀、控制台点名、高抗性、阿瑞斯满减伤与重生。Arcana 的原生命中前事件注入点通过 TaCZ 字节码和模拟重定向复核，Arcana 1.4.2 的完整整合包仍待实测。
+
 ## 安装
 
-退出游戏并备份旧版文件和自定义配置。解压 `SSJJRPG-1.1.53-MC1.20.1.zip`，将 `mods/SSJJRPG-1.1.53.jar` 与 `tacz/SSJJRPG-1.1.53-gunpack.zip` 成对放入实例对应目录，移走本项目旧版文件。枪包保持 ZIP 格式。已有实例可继续使用自己的配置，首次安装可使用随包模板。联机双方使用同版配对文件。
+退出游戏并备份旧版文件和自定义配置。解压 `SSJJRPG-1.1.53-compat-MC1.20.1.zip`，将 `mods/SSJJRPG-1.1.53-compat.jar` 与 `tacz/SSJJRPG-1.1.53-gunpack.zip` 成对放入实例对应目录，移走本项目旧版文件。枪包保持 ZIP 格式。已有实例可继续使用自己的配置，首次安装可使用随包模板。联机双方使用同版配对文件。
 
 ## 本版变化
 

@@ -1,5 +1,6 @@
 package cn.judgfire;
 
+import cn.fusionarsenal.FusionArsenal;
 import cn.ssjjdark.DarkLiberation;
 import cn.ssjjdimension.DimensionEnergyGrowth;
 import cn.ssjjparasite2.client.ParasiteDestructionDamage;
@@ -14,10 +15,16 @@ import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraftforge.event.entity.EntityJoinLevelEvent;
+import net.minecraftforge.event.entity.living.MobSpawnEvent;
+import net.minecraftforge.eventbus.api.EventPriority;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
 
 /**
  * Server health boundary. The observation is tied to the vanilla data item, never a second life.
  */
+@Mod.EventBusSubscriber(modid = FusionArsenal.MOD_ID)
 public final class BarrierHealth {
   private BarrierHealth() {}
 
@@ -29,6 +36,7 @@ public final class BarrierHealth {
   private static final ThreadLocal<ArrayDeque<Hit>> HITS = new ThreadLocal<>();
   private static final ThreadLocal<ArrayDeque<Write>> WRITES = new ThreadLocal<>();
   private static final ThreadLocal<ArrayDeque<Restore>> RESTORES = new ThreadLocal<>();
+  private static final Write VANILLA_WRITE = new Write(null, 0, 0, 0, 1);
 
   private record Restore(LivingEntity target, Hit hit) {}
 
@@ -36,6 +44,8 @@ public final class BarrierHealth {
     final WeakReference<LivingEntity> owner;
     float observed;
     boolean busy;
+    boolean constructed;
+    boolean initialized;
     WeakReference<Object> item;
 
     State(LivingEntity owner, float value) {
@@ -119,7 +129,7 @@ public final class BarrierHealth {
   static boolean defenseAtCommit(LivingEntity target, DamageSource source) {
     Hit current = hit(target);
     State state = state(target);
-    return current != null && current.source.get() == source && state != null && !state.busy
+    return current != null && current.source.get() == source && state != null && state.constructed && !state.busy
         && server(target) && !restoring(target);
   }
 
@@ -179,7 +189,7 @@ public final class BarrierHealth {
 
   public static void registerData(Entity entity, EntityDataAccessor<?> key, Object item) {
     if (key != healthKey
-        || !(entity instanceof LivingEntity living)
+        || !(entity instanceof LivingEntity living) || !server(living)
         || !(item instanceof SynchedEntityData.DataItem<?> data)) return;
     State state = state(living);
     Object previous = state == null || state.item == null ? null : state.item.get();
@@ -190,6 +200,34 @@ public final class BarrierHealth {
     state.item = new WeakReference<>(item);
     ITEMS.put(item, state);
     OWNERS.put(living, new WeakReference<>(state));
+  }
+
+  /** Construction records readiness only. The first health write follows vanilla rules. */
+  public static void finishConstruction(LivingEntity target) {
+    State state = state(target);
+    if (state != null) state.constructed = true;
+  }
+
+  @SubscribeEvent(priority = EventPriority.LOWEST)
+  public static void finalizeSpawn(MobSpawnEvent.FinalizeSpawn event) {
+    if (!event.isSpawnCancelled()) initialize(state(event.getEntity()));
+  }
+
+  @SubscribeEvent(priority = EventPriority.LOWEST)
+  public static void joinLevel(EntityJoinLevelEvent event) {
+    if (!event.getLevel().isClientSide && event.getEntity() instanceof LivingEntity living)
+      initialize(state(living));
+  }
+
+  private static void initialize(State state) {
+    if (state != null && state.constructed) state.initialized = true;
+  }
+
+  private static boolean tracks(State state, LivingEntity target) {
+    if (state == null) return false;
+    // Some integrations write health on completed server entities before adding them to the level.
+    if (!state.initialized && state.constructed && !restoring(target)) initialize(state);
+    return state.initialized;
   }
 
   private static State state(LivingEntity target) {
@@ -213,7 +251,7 @@ public final class BarrierHealth {
   /** Only defer events when the vanilla health observation has actually been registered. */
   static boolean defers(LivingEntity target) {
     State state = state(target);
-    if (state == null || state.busy || !server(target) || restoring(target)) return false;
+    if (state == null || !state.constructed || state.busy || !server(target) || restoring(target)) return false;
     state.busy = true;
     try {
       Hit current=hit(target);
@@ -292,6 +330,11 @@ public final class BarrierHealth {
   }
 
   private static float beginHealth(LivingEntity target, float requested, boolean override) {
+    State state = state(target);
+    if (!tracks(state, target)) {
+      pushWrite(VANILLA_WRITE);
+      return requested;
+    }
     Write parent=write(target);
     if(!override&&parent!=null&&parent.override&&!parent.consumed
         &&(Float.floatToIntBits(requested)==Float.floatToIntBits(parent.adjustedRequest)
@@ -305,12 +348,11 @@ public final class BarrierHealth {
       WRITES.get().push(delegated);
       return requested;
     }
-    State state = state(target);
     double resistance = resistance(target);
     double difference = difference(target, null);
     float adjusted = requested;
     float before = requested;
-    boolean tracked = state != null && !state.busy;
+    boolean tracked = !state.busy;
     if (tracked) {
       // This read also reconciles a preceding direct field edit.
       float old = target.getEntityData().get(healthKey);
@@ -324,8 +366,6 @@ public final class BarrierHealth {
         state.busy = false;
       }
     }
-    var stack = WRITES.get();
-    if (stack == null) WRITES.set(stack = new ArrayDeque<>());
     Write write =
         new Write(
             target, Math.max(0, Math.min(target.getMaxHealth(), adjusted)), resistance, difference, strengthMultiplier(target,null));
@@ -333,8 +373,14 @@ public final class BarrierHealth {
     write.before = before;
     write.tracked = tracked;
     write.override=override;write.adjustedRequest=adjusted;
-    stack.push(write);
+    pushWrite(write);
     return adjusted;
+  }
+
+  private static void pushWrite(Write write) {
+    var stack = WRITES.get();
+    if (stack == null) WRITES.set(stack = new ArrayDeque<>());
+    stack.push(write);
   }
 
   static EntityDataAccessor<Float> key() {
@@ -447,6 +493,10 @@ public final class BarrierHealth {
     if (state == null || state.busy) return requested;
     LivingEntity target = state.owner.get();
     if (target == null) return requested;
+    if (!tracks(state, target)) {
+      state.observed = value;
+      return requested;
+    }
     state.busy = true;
     try {
       float baseline = state.observed;
@@ -469,6 +519,10 @@ public final class BarrierHealth {
         || Float.floatToIntBits(value) == Float.floatToIntBits(state.observed)) return raw;
     LivingEntity target = state.owner.get();
     if (target == null) return raw;
+    if (!tracks(state, target)) {
+      state.observed = value;
+      return raw;
+    }
     state.busy = true;
     try {
       float baseline = state.observed;

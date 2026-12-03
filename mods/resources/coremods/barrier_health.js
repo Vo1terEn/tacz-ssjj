@@ -7,6 +7,7 @@ var VarInsnNode = Java.type('org.objectweb.asm.tree.VarInsnNode');
 var FieldInsnNode = Java.type('org.objectweb.asm.tree.FieldInsnNode');
 var MethodInsnNode = Java.type('org.objectweb.asm.tree.MethodInsnNode');
 var LabelNode = Java.type('org.objectweb.asm.tree.LabelNode');
+var JumpInsnNode = Java.type('org.objectweb.asm.tree.JumpInsnNode');
 var TryCatchBlockNode = Java.type('org.objectweb.asm.tree.TryCatchBlockNode');
 var HOOK = 'cn/judgfire/BarrierHealth';
 var LIVING = 'Lnet/minecraft/world/entity/LivingEntity;';
@@ -60,8 +61,18 @@ function already(node) {
 
 function livingTransform(node) {
     if (already(node)) return node;
-    var hurtCount = 0, healthCount = 0, registered = 0, readCount = 0;
+    var hurtCount = 0, healthCount = 0, registered = 0, readCount = 0, constructors = 0;
     for each (var method in node.methods) {
+        if (node.name === 'net/minecraft/world/entity/LivingEntity' && method.name === '<init>') {
+            for each (var ret in method.instructions.toArray()) {
+                if (ret.getOpcode() !== Opcodes.RETURN) continue;
+                var finish = new InsnList();
+                finish.add(new VarInsnNode(Opcodes.ALOAD, 0));
+                finish.add(call('finishConstruction', '(' + LIVING + ')V'));
+                method.instructions.insertBefore(ret, finish);
+                constructors++;
+            }
+        }
         if (((method.name === 'readAdditionalSaveData' || method.name === 'm_7378_') &&
              method.desc === '(Lnet/minecraft/nbt/CompoundTag;)V') ||
             ((method.name === 'restoreFrom' || method.name === 'm_9015_') &&
@@ -101,7 +112,7 @@ function livingTransform(node) {
         }
     }
     if (node.name === 'net/minecraft/world/entity/LivingEntity' &&
-        (hurtCount !== 2 || healthCount !== 1 || registered !== 1 || readCount !== 1))
+        (hurtCount !== 2 || healthCount !== 1 || registered !== 1 || readCount !== 1 || constructors !== 1))
         throw new Error('Barrier health: unexpected LivingEntity layout; refusing an incomplete patch');
     return node;
 }
@@ -214,24 +225,46 @@ function itemTransform(node) {
 }
 
 function killCommandTransform(node) {
-    var entity = 'net/minecraft/world/entity/Entity';
-    var command = 'Lnet/minecraft/commands/CommandSourceStack;';
     var hook = 'cn/judgfire/CommandSelfKill';
+    var scope = 'L' + hook + '$Scope;';
+    var args = '(Lnet/minecraft/commands/CommandSourceStack;Ljava/util/Collection;)';
     var found = 0;
     for each (var method in node.methods) {
-        if (method.desc !== '(' + command + 'Ljava/util/Collection;)I') continue;
+        if (method.desc !== '(Lcom/mojang/brigadier/context/CommandContext;)I') continue;
         for each (var insn in method.instructions.toArray()) {
-            if (insn.getOpcode() === Opcodes.INVOKESTATIC && insn.owner === hook && insn.name === 'kill') return node;
-            if (insn.getOpcode() !== Opcodes.INVOKEVIRTUAL || insn.owner !== entity || insn.desc !== '()V' ||
-                (insn.name !== 'kill' && insn.name !== 'm_6074_')) continue;
-            method.instructions.insertBefore(insn, new VarInsnNode(Opcodes.ALOAD, 0));
-            method.instructions.set(insn, new MethodInsnNode(Opcodes.INVOKESTATIC, hook, 'kill',
-                '(L' + entity + ';' + command + ')V', false));
+            if (insn.getOpcode() === Opcodes.INVOKESTATIC && insn.owner === hook && insn.name === 'open') return node;
+            if (insn.getOpcode() !== Opcodes.INVOKESTATIC || insn.owner !== node.name || insn.desc !== args + 'I' ||
+                (insn.name !== 'kill' && insn.name !== 'm_137813_')) continue;
+
+            // The callers already resolved the targets. Leave the vanilla kill body and its
+            // Entity.kill invocation intact for mixins that capture the vanilla loop locals.
+            var slot = method.maxLocals++;
+            var start = new LabelNode(), end = new LabelNode(), handler = new LabelNode(), done = new LabelNode();
+            var prefix = new InsnList();
+            prefix.add(new InsnNode(Opcodes.DUP2));
+            prefix.add(new MethodInsnNode(Opcodes.INVOKESTATIC, hook, 'open', args + scope, false));
+            prefix.add(new VarInsnNode(Opcodes.ASTORE, slot));
+            prefix.add(start);
+            method.instructions.insertBefore(insn, prefix);
+
+            var exit = new InsnList();
+            exit.add(end);
+            exit.add(new VarInsnNode(Opcodes.ALOAD, slot));
+            exit.add(new MethodInsnNode(Opcodes.INVOKESTATIC, hook, 'close', '(' + scope + ')V', false));
+            exit.add(new JumpInsnNode(Opcodes.GOTO, done));
+            exit.add(handler);
+            exit.add(new InsnNode(Opcodes.DUP));
+            exit.add(new VarInsnNode(Opcodes.ALOAD, slot));
+            exit.add(new MethodInsnNode(Opcodes.INVOKESTATIC, hook, 'closeAfterFailure', '(Ljava/lang/Throwable;' + scope + ')V', false));
+            exit.add(new InsnNode(Opcodes.ATHROW));
+            exit.add(done);
+            method.instructions.insert(insn, exit);
+            method.tryCatchBlocks.add(new TryCatchBlockNode(start, end, handler, null));
+            method.maxStack = Math.max(method.maxStack, 4);
             found++;
         }
-        method.maxStack = Math.max(method.maxStack, 2);
     }
-    if (found !== 1) throw new Error('Barrier health: unexpected KillCommand layout');
+    if (found !== 2) throw new Error('Barrier health: unexpected KillCommand callers');
     return node;
 }
 

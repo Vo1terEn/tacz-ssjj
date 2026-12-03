@@ -94,8 +94,8 @@
       "origin": "SSJJRPG-1.1.50.jar!/coremods/attachment_bonuses.js"
     },
     "resources/coremods/barrier_health.js": {
-      "sha256": "ad6ed785406ce5de933927dc2250f42a5a619c9e8f81f34b480f0cbc4a99a161",
-      "origin": "SSJJRPG-1.1.53.jar!/coremods/barrier_health.js"
+      "sha256": "3721e623b25a0d3336aba8086fb20a5c83246266b8468e2ae03e5e29844af68e",
+      "origin": "SSJJRPG-1.1.53-compat.jar!/coremods/barrier_health.js"
     },
     "resources/coremods/client_api_mount.js": {
       "sha256": "56b1c934a96dc113d19aca53730f19854627415f182eee2f3e57e02dfbcd9439",
@@ -110,8 +110,8 @@
       "origin": "SSJJRPG-1.1.50.jar!/coremods/cosmetic_skin.js"
     },
     "resources/coremods/creative_damage.js": {
-      "sha256": "dd8602b9607cd46432eaac247fb9bebd31af88c40c783a909079672cf8ed01c9",
-      "origin": "SSJJRPG-1.1.52.jar!/coremods/creative_damage.js"
+      "sha256": "26a0a78bc05032a3426bd5e13c0662d7ceec46140aae56c667e18f48de16ffd0",
+      "origin": "SSJJRPG-1.1.53-compat.jar!/coremods/creative_damage.js"
     },
     "resources/coremods/creative_targets.js": {
       "sha256": "43d3cdbdb74cc6f611e30a3f5ec5b4cdc2334e8857bd1781327b24c6fa00cdcd",
@@ -502,11 +502,11 @@
       }
     },
     "src/cn/judgfire/BarrierHealth.java": {
-      "sha256": "040f414c6f9b6b8960f833007c74cfd423e43848b34220896da8da8e571485ee",
+      "sha256": "fc25d5b77266078f635ebbfd0e7fa26a108fa66600eef22e89ede76ea60c2e4a",
       "origin": {
         "path": "mods/src/cn/judgfire/BarrierHealth.java",
-        "source_sha256": "040f414c6f9b6b8960f833007c74cfd423e43848b34220896da8da8e571485ee",
-        "runtime_class_sha256": "cee42eb1e2d7795775d57d6ce5a4eda39eabd7987e1075493eb5e1621d944efc"
+        "source_sha256": "fc25d5b77266078f635ebbfd0e7fa26a108fa66600eef22e89ede76ea60c2e4a",
+        "runtime_class_sha256": "764f03f3153d040673a85c6e34d617aed2ad066801f41b4d3ead60b6226f05bb"
       }
     },
     "src/cn/judgfire/BarrierOffset.java": {
@@ -2179,11 +2179,11 @@
       }
     },
     "src/cn/ssjjdark/DarkWrath.java": {
-      "sha256": "c106a51d4dfac188a2c8c7b7959bd5d73be51b59d5adce02841cd2d64872c4cb",
+      "sha256": "5ebfc55276b147901188d227df7a0642db3446a6924e7340692718df7a848a27",
       "origin": {
         "path": "mods/src/cn/ssjjdark/DarkWrath.java",
-        "source_sha256": "c106a51d4dfac188a2c8c7b7959bd5d73be51b59d5adce02841cd2d64872c4cb",
-        "runtime_class_sha256": "1a52838dd23fc0b0cb6efec36882d31569a6fc9a5167073ec0814a905ec6188b"
+        "source_sha256": "5ebfc55276b147901188d227df7a0642db3446a6924e7340692718df7a848a27",
+        "runtime_class_sha256": "39b649b23e0e8e512e0034485e1bf3970d8874cd62cf0d1c5e7a18a1e54bc3ea"
       }
     },
     "src/cn/ssjjdark/DarkWrathRules.java": {
@@ -3364,11 +3364,11 @@
       }
     },
     "src/cn/judgfire/CommandSelfKill.java": {
-      "sha256": "c127bd4afac9ea811c68d1aeac22da563ee5e1f882380646ee93c63db53d31ac",
+      "sha256": "ba22d21cf38db44b01b54005ce6f92da5321d7711f9ef570835d65cb91de5636",
       "origin": {
         "path": "mods/src/cn/judgfire/CommandSelfKill.java",
-        "source_sha256": "c127bd4afac9ea811c68d1aeac22da563ee5e1f882380646ee93c63db53d31ac",
-        "runtime_class_sha256": "1140219b749fc8be84a8d8842f46ece9e6112cb81a5d18460b329966b442e917"
+        "source_sha256": "ba22d21cf38db44b01b54005ce6f92da5321d7711f9ef570835d65cb91de5636",
+        "runtime_class_sha256": "70957b6fd2d23f8c1c92f74315713bfdb00e9cb1a50097f8dcb0769cc216c022"
       }
     },
     "patches/spark_performance_20261202/ReplaceMethods.java": {
