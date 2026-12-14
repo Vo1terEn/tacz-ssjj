@@ -1,76 +1,156 @@
 {
-  "version": "1.1.54",
+  "version": "1.1.56",
   "minecraft": "1.20.1",
-  "source_base": "38190816a65a87dc795bd3cffb975bad9a710357",
+  "source_base": "5a404ad33ab85de47559b4dc84ab457c6a1d74d0",
   "format": "single-forge-jar",
   "assets": {
-    "[SSJJRPG]生死狙击冒险枪包-1.1.54.jar": {
-      "sha256": "b4fb4b95017acda4af63da6ae45e19185dface5259d6f0965874944586e203d9",
-      "bytes": 249665279
+    "SSJJRPG-1.1.56.jar": {
+      "sha256": "ed82b358a18c7832c3846208f5be28979c54424f740c27e8769b802b457344ae",
+      "bytes": 249683100
     }
   },
   "build": {
     "java": 17,
     "code_layer_sha256": "a5a8e1502600b0265583365a9b92c3dc688ecdd51ac09794aafbc88c3c391d22",
     "overlay": [
-      "cn/ssjjshield/ShieldAccessoryEnergy",
-      "cn/ssjjshield/client/ShieldMeshRenderer"
+      "cn/judgfire/EndpointProjection",
+      "cn/judgfire/JudgmentWorldBeam",
+      "cn/judgfire/MaterialBlendShader",
+      "cn/ssjjcompat/photon/HeldPhoton",
+      "cn/ssjjdark/client/DarkLiberationMotion",
+      "cn/ssjjdark/client/DarkLiberationPresentation",
+      "cn/ssjjshield/client/ShieldMeshRenderer",
+      "cn/ssjjshield/ShieldAccessoryEnergy"
     ],
-    "asm": "mods/patches/shield_accessory_energy/PatchShieldEnergy.java",
+    "asm": [
+      "mods/patches/shield_accessory_energy/PatchShieldEnergy.java",
+      "mods/patches/judgment_fx/PatchJudgmentFx.java"
+    ],
     "rebuild_matches_delivery": true
   },
   "resources": {
     "assets": 2425,
     "data": 344,
     "gunpack_versions": {
-      "assets/eyeofpunishment/gunpack_info.json": "1.1.54",
-      "assets/judgfire/gunpack_info.json": "1.1.54",
-      "assets/ssjj_dark/gunpack_info.json": "1.1.54",
-      "assets/ssjj_dimension/gunpack_info.json": "1.1.54",
-      "assets/ssjj_hyper/gunpack_info.json": "1.1.54",
-      "assets/ssjj_shield/gunpack_info.json": "1.1.54",
-      "assets/ssjj_workbench/gunpack_info.json": "1.1.54",
-      "assets/ssjj_zeus/gunpack_info.json": "1.1.54",
-      "assets/ssjjparasite2/gunpack_info.json": "1.1.54",
-      "assets/ssjjrpg/gunpack_info.json": "1.1.54"
+      "assets/eyeofpunishment/gunpack_info.json": "1.1.56",
+      "assets/judgfire/gunpack_info.json": "1.1.56",
+      "assets/ssjj_dark/gunpack_info.json": "1.1.56",
+      "assets/ssjj_dimension/gunpack_info.json": "1.1.56",
+      "assets/ssjj_hyper/gunpack_info.json": "1.1.56",
+      "assets/ssjj_shield/gunpack_info.json": "1.1.56",
+      "assets/ssjj_workbench/gunpack_info.json": "1.1.56",
+      "assets/ssjj_zeus/gunpack_info.json": "1.1.56",
+      "assets/ssjjparasite2/gunpack_info.json": "1.1.56",
+      "assets/ssjjrpg/gunpack_info.json": "1.1.56"
     }
   },
   "tested": [
     {
       "forge": "47.4.28",
-      "mode": "full",
-      "checks": [
-        "energy PASS shield_cannon stock=300 muzzle=300 both=600 removed=0",
-        "energy PASS shield_cannon1 stock=300 muzzle=300 both=600 removed=0",
-        "energy PASS shield_cannon2 stock=300 muzzle=300 both=600 removed=0",
-        "catalog guns=24 recipes=114 ids=211 missing=[]",
-        "flight tick PASS",
-        "PASS active=false gun=ssjjparasite2:parasitic_sniper2"
-      ]
-    },
-    {
-      "forge": "47.4.28",
       "mode": "photon",
       "checks": [
-        "energy PASS shield_cannon stock=300 muzzle=300 both=600 removed=0",
-        "energy PASS shield_cannon1 stock=300 muzzle=300 both=600 removed=0",
-        "energy PASS shield_cannon2 stock=300 muzzle=300 both=600 removed=0",
+        "liberation 188 us=305",
+        "liberation 218 us=161",
         "catalog guns=24 recipes=114 ids=211 missing=[]",
         "flight tick PASS",
         "PASS active=true gun=ssjjparasite2:parasitic_sniper2"
-      ]
+      ],
+      "pixels": {
+        "forward": 4617,
+        "turned": 4220,
+        "fallback": 4561,
+        "remote": 10722,
+        "third": 4820,
+        "impact": 2543,
+        "wall": 5,
+        "reticle": 1488,
+        "marker": 367,
+        "remoteSky": 5178,
+        "thirdSky": 2734,
+        "impactSky": 1353,
+        "nativeTurn": 2867,
+        "hidden": 4689,
+        "nativeLaser": 476,
+        "beam": 679,
+        "thirdBeam": 272,
+        "turnTrail": 3,
+        "turnCenter": 693,
+        "sweepCenter": 1397,
+        "skin1": 955,
+        "skin1Turn": 1583,
+        "skin2": 743,
+        "skin2Turn": 1596,
+        "skin3": 1459,
+        "skin3Turn": 1584,
+        "laserWall": 14,
+        "reticleWall": 0
+      }
+    },
+    {
+      "forge": "47.4.28",
+      "mode": "full",
+      "checks": [
+        "liberation 188 us=281",
+        "liberation 218 us=146",
+        "catalog guns=24 recipes=114 ids=211 missing=[]",
+        "flight tick PASS",
+        "PASS active=false gun=ssjjparasite2:parasitic_sniper2"
+      ],
+      "pixels": {
+        "forward": 5768,
+        "turned": 3838,
+        "fallback": 6498,
+        "remote": 10258,
+        "third": 5445,
+        "impact": 1948,
+        "wall": 0,
+        "reticle": 1538,
+        "marker": 330,
+        "remoteSky": 6672,
+        "thirdSky": 3234,
+        "impactSky": 1747,
+        "nativeTurn": 1351,
+        "hidden": 6589,
+        "nativeLaser": 479,
+        "beam": 610,
+        "thirdBeam": 366,
+        "turnTrail": 0,
+        "turnCenter": 705,
+        "sweepCenter": 772
+      }
     },
     {
       "forge": "47.4.16",
       "mode": "legacy",
       "checks": [
-        "energy PASS shield_cannon stock=300 muzzle=300 both=600 removed=0",
-        "energy PASS shield_cannon1 stock=300 muzzle=300 both=600 removed=0",
-        "energy PASS shield_cannon2 stock=300 muzzle=300 both=600 removed=0",
+        "liberation 188 us=251",
+        "liberation 218 us=204",
         "catalog guns=24 recipes=114 ids=211 missing=[]",
         "flight tick PASS",
         "PASS active=false gun=ssjjparasite2:parasitic_sniper2"
-      ]
+      ],
+      "pixels": {
+        "forward": 5433,
+        "turned": 3917,
+        "fallback": 6632,
+        "remote": 10351,
+        "third": 4833,
+        "impact": 1906,
+        "wall": 0,
+        "reticle": 1477,
+        "marker": 359,
+        "remoteSky": 6704,
+        "thirdSky": 3204,
+        "impactSky": 1770,
+        "nativeTurn": 1821,
+        "hidden": 6587,
+        "nativeLaser": 516,
+        "beam": 571,
+        "thirdBeam": 365,
+        "turnTrail": 0,
+        "turnCenter": 677,
+        "sweepCenter": 622
+      }
     }
   ]
 }

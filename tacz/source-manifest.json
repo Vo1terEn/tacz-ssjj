@@ -1,5 +1,5 @@
 {
-  "version": "1.1.54",
+  "version": "1.1.56",
   "files": {
     "assets/eye_judgment_arsenal/config/screen.json": {
       "sha256": "794d407a02c392699dde3f1edff161df226d0b82954327103e3a59ce6d5b06f2",
@@ -78,7 +78,7 @@
       "origin": "dev/src/main/resources/assets/eyeofpunishment/display/guns/notdistinguish_timetravel_display.json"
     },
     "assets/eyeofpunishment/gunpack_info.json": {
-      "sha256": "cf2330a82c12dd20dbc2e1972c8d4f462829b8095615c68cd28c69068fde0360",
+      "sha256": "54255b62a14200b3034e152e7e7eb9afbec45eb6da7ac5de75194f4dfe4cf0a3",
       "origin": "dev/src/main/resources/assets/eyeofpunishment/gunpack_info.json"
     },
     "assets/eyeofpunishment/lang/en_us.json": {
@@ -182,7 +182,7 @@
       "origin": "dev/src/main/resources/assets/judgfire/display/guns/judgment_flame_tier1_display.json"
     },
     "assets/judgfire/gunpack_info.json": {
-      "sha256": "7169b9e216e7b1c7aa7ff021bfcace74dafdd9f977de4aaddad389d122bb3d20",
+      "sha256": "c1b9b1b9a91c7ee8eb09f77b6e06f64c83c789480690277a3df633bd897e4792",
       "origin": "dev/src/main/resources/assets/judgfire/gunpack_info.json"
     },
     "assets/judgfire/lang/en_us.json": {
@@ -334,7 +334,7 @@
       "origin": "dev/src/main/resources/assets/ssjj_dark/display/guns/darkdiamond_pure_display.json"
     },
     "assets/ssjj_dark/gunpack_info.json": {
-      "sha256": "fa1660575aca6b47afdc495c05ecb7193e63f6d403fa5d0223ef6d54a3c12f7d",
+      "sha256": "d1d9caaf291239303c895311d7298ed0df53385c60b25e899e7212dbe044cc47",
       "origin": "dev/src/main/resources/assets/ssjj_dark/gunpack_info.json"
     },
     "assets/ssjj_dark/lang/en_us.json": {
@@ -454,7 +454,7 @@
       "origin": "dev/src/main/resources/assets/ssjj_dimension/display/guns/dimension_star_royal_display.json"
     },
     "assets/ssjj_dimension/gunpack_info.json": {
-      "sha256": "13a7b7e9e066dd69580ca778a173056b77bbbe3c1c7864103407f6ff6956398c",
+      "sha256": "dfcaa7cf01c3ef9708ed8c764fd4d5f67bda44892cc39059e3b425961d26cf9d",
       "origin": "dev/src/main/resources/assets/ssjj_dimension/gunpack_info.json"
     },
     "assets/ssjj_dimension/lang/en_us.json": {
@@ -584,7 +584,7 @@
       "origin": "dev/src/main/resources/assets/ssjj_hyper/display/guns/hyper_revolver_totem_display.json"
     },
     "assets/ssjj_hyper/gunpack_info.json": {
-      "sha256": "1f84e1b716c6176f634a2ae8d9dc69ce6b2ade0e606a1f9b039b7320e012e940",
+      "sha256": "2a58af610524fbe89384af28c53f5206a785882ba9f7e95e98dd21e444cac6a4",
       "origin": "dev/src/main/resources/assets/ssjj_hyper/gunpack_info.json"
     },
     "assets/ssjj_hyper/lang/en_us.json": {
@@ -632,31 +632,31 @@
       "origin": "dev/src/main/resources/assets/ssjj_photon/shaders/core/eyeofpunishment_muzzle_alpha.json"
     },
     "assets/ssjj_photon/shaders/core/judgfire_flame_hdr.json": {
-      "sha256": "a391cc71042aee984f1b68becda8f4a730c610afa94138674e52db42b2967236",
+      "sha256": "b06d33f99f811b8125f344a600938e1c5ee03dbd6dbf586d7812d85cdb88fad1",
       "origin": "dev/src/main/resources/assets/ssjj_photon/shaders/core/judgfire_flame_hdr.json"
     },
     "assets/ssjj_photon/shaders/core/judgfire_flame_native.fsh": {
-      "sha256": "a9933ccf44d2274e5649c0a3a155922ee2cb12ca8bcf6ffb4a047c7807d737a2",
+      "sha256": "8e9ea9ac2c3588157fd387f7e95efece9622f896b18100bb2af1dc27e876f44f",
       "origin": "dev/src/main/resources/assets/ssjj_photon/shaders/core/judgfire_flame_native.fsh"
     },
     "assets/ssjj_photon/shaders/core/judgfire_flame_native.json": {
-      "sha256": "c6e7ae5e0af3bc4796f741233a76068ef53b9ca2a953a5cc6ccb12d8fe480c6e",
+      "sha256": "019c7fa7d51cc0d52dbb3e889ea55bb5e9b087e9279d4460e453f83b21c072b5",
       "origin": "dev/src/main/resources/assets/ssjj_photon/shaders/core/judgfire_flame_native.json"
     },
     "assets/ssjj_photon/shaders/core/judgfire_flame_native.vsh": {
-      "sha256": "364ad882aaf553fb651ad3cb874f9ae4ec2cd96598d30c6ea801f35eb9995f80",
+      "sha256": "0ff52457c1a1ad8a62a24c1c609ff0af9d473486ab60f1a3063216d0c50aed46",
       "origin": "dev/src/main/resources/assets/ssjj_photon/shaders/core/judgfire_flame_native.vsh"
     },
     "assets/ssjj_photon/shaders/core/judgfire_skin_world_hdr.json": {
-      "sha256": "e0e8aa35dd5ef887c307f4ac53024c628b01ce54aef1bd347c88840a8ef73618",
+      "sha256": "c2c028ab1348412a5ab0a4db7fc6bd5653dfacc84a4f3829db84ed1d908da825",
       "origin": "dev/src/main/resources/assets/ssjj_photon/shaders/core/judgfire_skin_world_hdr.json"
     },
     "assets/ssjj_photon/shaders/core/judgfire_skin_world_native.fsh": {
-      "sha256": "d0af707b10a12b074178227e20f5d592cc5490a88fd85da0f295ef187ac4b59c",
+      "sha256": "0fcb50cbf3a8d913204021a61c222d3d183786745a360caf7ed136bce36df2fd",
       "origin": "dev/src/main/resources/assets/ssjj_photon/shaders/core/judgfire_skin_world_native.fsh"
     },
     "assets/ssjj_photon/shaders/core/judgfire_skin_world_native.json": {
-      "sha256": "0fd94cd158fdd3e41183a20e6830a14e60797e16cdcd578bbe3972c7099b7933",
+      "sha256": "f45d0fd580a445f3e701b89c9cd4584a46197fd40df9c35e760d26028759cc5c",
       "origin": "dev/src/main/resources/assets/ssjj_photon/shaders/core/judgfire_skin_world_native.json"
     },
     "assets/ssjj_photon/shaders/core/judgfire_skin_world_native.vsh": {
@@ -664,11 +664,11 @@
       "origin": "dev/src/main/resources/assets/ssjj_photon/shaders/core/judgfire_skin_world_native.vsh"
     },
     "assets/ssjj_photon/shaders/core/judgfire_world_native.fsh": {
-      "sha256": "2254828ad4e8cf1dc9b81cfb89450bea648547abd8cfa10ba7f274eec6c2b60e",
+      "sha256": "a2dc30602353dd52c64208b37fd357e1815a61cdfdf966dff01be4a90c1ec3a0",
       "origin": "dev/src/main/resources/assets/ssjj_photon/shaders/core/judgfire_world_native.fsh"
     },
     "assets/ssjj_photon/shaders/core/judgfire_world_native.json": {
-      "sha256": "725cd574f9565ae41ff57ae2f54ee03677a1e4c53b69b243ac20b1014dd08f12",
+      "sha256": "3b3d8be99930b3d09e2c4041376a7d3fbc3535ba242259761debcbbf42595c08",
       "origin": "dev/src/main/resources/assets/ssjj_photon/shaders/core/judgfire_world_native.json"
     },
     "assets/ssjj_photon/shaders/core/judgfire_world_native.vsh": {
@@ -860,7 +860,7 @@
       "origin": "dev/src/main/resources/assets/ssjj_shield/display/guns/shield_cannon_ship_display.json"
     },
     "assets/ssjj_shield/gunpack_info.json": {
-      "sha256": "79f4ca1dc5cbee991f602f63638b39acb95f4c9ff849d7e6555bd4b88fd4b916",
+      "sha256": "605d402f12c34dad15e2c30c17461b9c541b031b7853756f85cb64d322dbaaef",
       "origin": "dev/src/main/resources/assets/ssjj_shield/gunpack_info.json"
     },
     "assets/ssjj_shield/lang/en_us.json": {
@@ -884,7 +884,7 @@
       "origin": "dev/src/main/resources/assets/ssjj_workbench/display/blocks/rongguang.json"
     },
     "assets/ssjj_workbench/gunpack_info.json": {
-      "sha256": "42f9e68860870a360a4dd625b31ac8b52c046b6a73f38041fe242600528690bc",
+      "sha256": "b414eaf707db43c531ee6aab58c73cabe9b10e8bc16de37e871baac97f6c61a5",
       "origin": "dev/src/main/resources/assets/ssjj_workbench/gunpack_info.json"
     },
     "assets/ssjj_workbench/lang/en_us.json": {
@@ -964,7 +964,7 @@
       "origin": "dev/src/main/resources/assets/ssjj_zeus/display/guns/hand_of_zeuss_lava_display.json"
     },
     "assets/ssjj_zeus/gunpack_info.json": {
-      "sha256": "8da9f31904b3057d48936f48d1826a932af10226297567ba39183c236493ffcf",
+      "sha256": "943b7120bbf6ea97c5c991280072bcec9fc6efa1ba48646b440d0121da2d831d",
       "origin": "dev/src/main/resources/assets/ssjj_zeus/gunpack_info.json"
     },
     "assets/ssjj_zeus/lang/en_us.json": {
@@ -1060,7 +1060,7 @@
       "origin": "dev/src/main/resources/assets/ssjjparasite2/display/guns/parasitic_sniper_ship_display.json"
     },
     "assets/ssjjparasite2/gunpack_info.json": {
-      "sha256": "4c0b3614b82180f4047eb90c3b3e996f8d020c3b7dc61757fb20d980274fd609",
+      "sha256": "babbb149b104b05a981b0eda69e5b3aac71d1c6b1c5c50a1642cd3ad711f2da8",
       "origin": "dev/src/main/resources/assets/ssjjparasite2/gunpack_info.json"
     },
     "assets/ssjjparasite2/lang/en_us.json": {
@@ -1104,7 +1104,7 @@
       "origin": "dev/src/main/resources/assets/ssjjrpg/display/attachments/creative_upgrade_stone_display.json"
     },
     "assets/ssjjrpg/gunpack_info.json": {
-      "sha256": "42f9e68860870a360a4dd625b31ac8b52c046b6a73f38041fe242600528690bc",
+      "sha256": "b414eaf707db43c531ee6aab58c73cabe9b10e8bc16de37e871baac97f6c61a5",
       "origin": "dev/src/main/resources/assets/ssjjrpg/gunpack_info.json"
     },
     "assets/ssjjrpg/item_presentation.json": {
@@ -3522,8 +3522,8 @@
       "sha256": "6736403e3ea9e1bd8a003aa06a33ad38629b0827ae66aea65760ba98086907ae"
     },
     "assets/judgfire/fx/default_native.json": {
-      "bytes": 1217837,
-      "sha256": "1475978872a7257fb29434c8741fb419e1376656ea1adad6d23f23d9d06484c3"
+      "bytes": 1220635,
+      "sha256": "edfca40b69b43b0fe7bfd2a96e5f99f2f97f5534a8cce63cbefaed0aefc26fbc"
     },
     "assets/judgfire/fx/frozen_models.json": {
       "bytes": 104751,
@@ -3590,12 +3590,12 @@
       "sha256": "35fb4ea184156353e8757bdb2eb939619c719f06d865a3ea2081c9fb659bd0c1"
     },
     "assets/judgfire/fx/tiers/base_native.json": {
-      "bytes": 1217733,
-      "sha256": "95b1a532fbee131889c06c8ae285df5700ee21deaf4ab4b834db3d0c52f6b45a"
+      "bytes": 1220531,
+      "sha256": "8f5a6af5691b6d2da5f0dd1a25ec9b64ff9ed1ec307b58597b6063771f763f1e"
     },
     "assets/judgfire/fx/tiers/tier1_native.json": {
-      "bytes": 1217735,
-      "sha256": "f75260b694525410405775c169861eb2d4ca92abf46b5b9fb60624b9fee840fd"
+      "bytes": 1220533,
+      "sha256": "f795275800c149f29772097f88a3614d2744f13e3e578dde39a15b462eaf27ae"
     },
     "assets/judgfire/fx/world_native.json": {
       "bytes": 1462422,

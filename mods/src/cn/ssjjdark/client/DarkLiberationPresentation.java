@@ -3,6 +3,8 @@ package cn.ssjjdark.client;
 import cn.ssjjdark.DarkSkillPresentationNetwork.Cast;
 import com.google.gson.Gson;
 import com.google.gson.JsonParser;
+import com.google.gson.JsonObject;
+import net.minecraft.util.profiling.ProfilerFiller;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.*;
 import com.mojang.logging.LogUtils;
@@ -42,9 +44,8 @@ public final class DarkLiberationPresentation {
     public record Anchors(Vec3 burst,Vec3 buff) {}
     private static final LinkedHashMap<UUID,Actor> ACTORS=new LinkedHashMap<>();
     private static volatile Map<String,Profile> profiles=Map.of();
-    private static final LinkedHashMap<String,Profile> LOADED=new LinkedHashMap<>(4,.75f,true);
-    private static final Set<String> FAILED=new HashSet<>();
-    private static ResourceManager resourceManager;
+    private static final Gson GSON = new Gson();
+    private static DarkLiberationMotion.Data motionData;
     private static volatile DarkLiberationAvatar.Data avatar;
     private static ClientLevel level;
     private static CameraType savedView;
@@ -56,44 +57,130 @@ public final class DarkLiberationPresentation {
     private DarkLiberationPresentation(){}
     @Mod.EventBusSubscriber(modid="eye_judgment_arsenal",value=Dist.CLIENT,bus=Mod.EventBusSubscriber.Bus.MOD)
     public static final class Resources {
-        @SubscribeEvent public static void register(RegisterClientReloadListenersEvent event){event.registerReloadListener((ResourceManagerReloadListener)DarkLiberationPresentation::read);}
-    }
-    public static void read(ResourceManager resources){
-        profiles=Map.of();avatar=null;LOADED.clear();FAILED.clear();DarkLiberationMaterial.reset();DarkYsmLiberation.reset();resourceManager=resources;
-        try {
-            var model=DarkLiberationAvatar.read(resources);Index index;
-            try(var in=resources.open(new ResourceLocation("ssjj_dark","effects/liberation/profiles.json"));var reader=new InputStreamReader(in,StandardCharsets.UTF_8)){index=new Gson().fromJson(reader,Index.class);}
-            if(index==null||index.schema!=1||index.profiles==null||index.profiles.size()!=4)throw new IOException("Expected four original liberation profiles");
-            for(var entry:index.profiles.entrySet()){
-                if(!cn.ssjjdark.DarkSkillPresentationNetwork.PROFILES.contains(entry.getKey()))throw new IOException("Foreign liberation profile");
-                var profile=entry.getValue();if(!Float.isFinite(profile.scale)||profile.scale<=0||profile.scale>4||!Float.isFinite(profile.burstOffsetY)||!Float.isFinite(profile.buffOffsetY)||!Float.isFinite(profile.groundOffsetY)||Math.abs(profile.burstOffsetY)>4||Math.abs(profile.buffOffsetY)>4||Math.abs(profile.groundOffsetY)>4||!effectPath(profile.burst)||!effectPath(profile.buff)||!List.of("native_remap","source_elapsed").contains(profile.clockMode))throw new IOException("Invalid original effect profile");
-            }
-            avatar=model;profiles=Map.copyOf(index.profiles);LogUtils.getLogger().info("DARK_LIBERATION loaded original avatar and four source skill profile references");
-        }catch(Exception failure){LogUtils.getLogger().error("Cannot load original Dark Crystal skill presentation",failure);}
-    }
-    private static boolean effectPath(String name){return name!=null&&name.startsWith("ssjj_dark:effects/liberation/");}
-    private static Profile profile(String name){
-        var cached=LOADED.get(name);if(cached!=null)return cached;
-        var selected=profiles.get(name);if(selected==null||FAILED.contains(name)||resourceManager==null)return null;
-        try{
-            selected.burstData=effect(resourceManager,selected.burst,name);selected.buffData=effect(resourceManager,selected.buff,name);LOADED.put(name,selected);
-            trimProfiles();
-            return selected;
-        }catch(Exception failure){DarkLiberationMaterial.unbind(selected.burstData);DarkLiberationMaterial.unbind(selected.buffData);selected.burstData=selected.buffData=null;FAILED.add(name);LogUtils.getLogger().error("Cannot load original skill profile "+name,failure);return null;}
-    }
-    /** Two idle profiles; the at most four authored profiles can remain pinned by active casts. */
-    private static void trimProfiles(){
-        var active=new HashSet<String>();for(var actor:ACTORS.values())active.add(actor.cast.profile());
-        var iterator=LOADED.entrySet().iterator();while(LOADED.size()>2&&iterator.hasNext()){
-            var entry=iterator.next();if(active.contains(entry.getKey()))continue;var old=entry.getValue();iterator.remove();DarkLiberationMaterial.unbind(old.burstData);DarkLiberationMaterial.unbind(old.buffData);old.burstData=old.buffData=null;
+        private static final Reload LISTENER = new Reload();
+        private static RegisterClientReloadListenersEvent registered;
+        @SubscribeEvent public static void register(RegisterClientReloadListenersEvent event) {
+            if (registered == event) return;
+            registered = event;
+            event.registerReloadListener(LISTENER);
         }
     }
-    private static DarkSkinParticles.Data effect(ResourceManager resources,String name,String owner)throws IOException {
-        if(!effectPath(name))throw new IOException("Foreign liberation effect");
-        try(var original=resources.open(new ResourceLocation(name));var in=name.endsWith(".gz")?new GZIPInputStream(original):original;var reader=new InputStreamReader(in,StandardCharsets.UTF_8)){
-            var json=JsonParser.parseReader(reader).getAsJsonObject();var data=new Gson().fromJson(json,DarkSkinParticles.Data.class);DarkSkinParticles.validateDragon(data,"ssjj_dark:"+owner);
-            for(var emitter:data.emitters)if(resources.getResource(new ResourceLocation(emitter.texture)).isEmpty())throw new IOException("Missing original liberation texture "+emitter.texture);
-            DarkLiberationMaterial.bind(data,json,resources);return data;
+
+    private record Effect(DarkSkinParticles.Data data, JsonObject materials) {}
+    private record Prepared(Profile profile, Effect burst, Effect buff) {}
+    private record Assets(DarkLiberationAvatar.Data avatar, DarkLiberationMotion.Data motion,
+                          Map<String, Prepared> profiles) {}
+
+    // Prepare without touching the previous generation's render types, camera or actors.
+    private static final class Reload extends SimplePreparableReloadListener<Assets> {
+        @Override protected Assets prepare(ResourceManager resources, ProfilerFiller profiler) {
+            var next = new LinkedHashMap<String, Prepared>();
+            DarkLiberationAvatar.Data model = null;
+            DarkLiberationMotion.Data motion = null;
+            try {
+                model = DarkLiberationAvatar.read(resources);
+                Index index;
+                try (var reader = resources.openAsReader(ResourceLocation.tryBuild("ssjj_dark","effects/liberation/profiles.json"))) {
+                    index = GSON.fromJson(reader, Index.class);
+                }
+                if (index == null || index.schema != 1 || index.profiles == null
+                        || !index.profiles.keySet().equals(cn.ssjjdark.DarkSkillPresentationNetwork.PROFILES))
+                    throw new IOException("Expected four original liberation profiles");
+                index.profiles.forEach((name, profile) -> {
+                    try {
+                        validate(profile);
+                        next.put(name, new Prepared(profile, effect(resources, profile.burst, name),
+                            effect(resources, profile.buff, name)));
+                    } catch (Exception failure) {
+                        LogUtils.getLogger().error("Cannot prepare skill profile " + name, failure);
+                    }
+                });
+            } catch (Exception failure) {
+                LogUtils.getLogger().error("Cannot prepare Dark Crystal presentation", failure);
+            }
+            try {
+                motion = DarkLiberationMotion.prepare(resources);
+            } catch (Exception failure) {
+                LogUtils.getLogger().error("Cannot prepare Dark Crystal motion", failure);
+            }
+            return new Assets(model, motion, next);
+        }
+
+        @Override protected void apply(Assets assets, ResourceManager resources, ProfilerFiller profiler) {
+            DarkLiberationMaterial.reset();
+            DarkYsmLiberation.reset();
+            motionData = assets.motion;
+            DarkLiberationMotion.install(motionData);
+            avatar = assets.avatar;
+            var ready = new HashMap<String, Profile>();
+            var textures = new HashSet<ResourceLocation>();
+            assets.profiles.forEach((name, prepared) -> {
+                var profile = prepared.profile;
+                try {
+                    bind(prepared.burst, resources, textures);
+                    bind(prepared.buff, resources, textures);
+                    profile.burstData = prepared.burst.data;
+                    profile.buffData = prepared.buff.data;
+                    textures.add(ResourceLocation.tryBuild("ssjj_dark", "textures/thirdperson/" + name + ".png"));
+                    ready.put(name, profile);
+                } catch (Exception failure) {
+                    DarkLiberationMaterial.unbind(prepared.burst.data);
+                    DarkLiberationMaterial.unbind(prepared.buff.data);
+                    LogUtils.getLogger().error("Cannot bind skill profile " + name, failure);
+                }
+            });
+            // Register only referenced textures on the client thread, never during a cast.
+            var manager = Minecraft.getInstance().getTextureManager();
+            textures.forEach(manager::getTexture);
+            profiles = Map.copyOf(ready);
+            LogUtils.getLogger().info("DARK_LIBERATION ready profiles={} textures={}", ready.size(), textures.size());
+        }
+    }
+
+    private static void bind(Effect effect, ResourceManager resources, Set<ResourceLocation> textures) throws IOException {
+        DarkLiberationMaterial.bind(effect.data, effect.materials, resources);
+        for (var emitter : effect.data.emitters) textures.add(ResourceLocation.tryParse(emitter.texture));
+        for (var node : effect.materials.getAsJsonArray("emitters")) {
+            var source = node.getAsJsonObject().get("sourceMaterial");
+            if (source == null || source.isJsonNull()) continue;
+            for (var texture : source.getAsJsonObject().getAsJsonArray("textures"))
+                textures.add(ResourceLocation.tryParse(texture.getAsString()));
+        }
+    }
+
+    private static boolean effectPath(String name){return name!=null&&name.startsWith("ssjj_dark:effects/liberation/");}
+    private static void validate(Profile profile) throws IOException {
+        if (!Float.isFinite(profile.scale) || profile.scale <= 0 || profile.scale > 4
+                || !Float.isFinite(profile.burstOffsetY) || Math.abs(profile.burstOffsetY) > 4
+                || !Float.isFinite(profile.buffOffsetY) || Math.abs(profile.buffOffsetY) > 4
+                || !Float.isFinite(profile.groundOffsetY) || Math.abs(profile.groundOffsetY) > 4
+                || !effectPath(profile.burst) || !effectPath(profile.buff)
+                || !List.of("native_remap","source_elapsed").contains(profile.clockMode))
+            throw new IOException("Invalid original effect profile");
+    }
+
+    private static Effect effect(ResourceManager resources, String name, String owner) throws IOException {
+        try (var original = resources.open(ResourceLocation.tryParse(name));
+             var in = name.endsWith(".gz") ? new GZIPInputStream(original, 32768) : original;
+             var reader = new InputStreamReader(in, StandardCharsets.UTF_8)) {
+            var json = JsonParser.parseReader(reader).getAsJsonObject();
+            var data = GSON.fromJson(json, DarkSkinParticles.Data.class);
+            DarkSkinParticles.validateDragon(data, "ssjj_dark:" + owner);
+            for (var emitter : data.emitters)
+                if (resources.getResource(ResourceLocation.tryParse(emitter.texture)).isEmpty())
+                    throw new IOException("Missing original liberation texture " + emitter.texture);
+            // Keep only the two material fields needed on the client. Do not retain boxed
+            // JSON copies of the vertex and lifetime arrays across the reload barrier.
+            var metadata = new JsonObject();
+            var emitters = new com.google.gson.JsonArray();
+            for (var node : json.getAsJsonArray("emitters")) {
+                var material = new JsonObject();
+                for (String key : List.of("sourceMaterial", "presentationGround"))
+                    if (node.getAsJsonObject().has(key)) material.add(key, node.getAsJsonObject().get(key));
+                emitters.add(material);
+            }
+            metadata.add("emitters", emitters);
+            return new Effect(data, metadata);
         }
     }
     public static Clock clock(Cast cast,long now,float partial){
@@ -114,19 +201,18 @@ public final class DarkLiberationPresentation {
         var owner=level.getPlayerByUUID(cast.owner());boolean present=owner!=null&&owner.isAlive()&&owner.getId()==cast.entityId();
         return anchors(cast,present?owner.getPosition(partial):null);
     }
-    private static void world(){var next=Minecraft.getInstance().level;if(next!=level){restoreCamera();ACTORS.clear();DarkYsmLiberation.reset();trimProfiles();level=next;}}
+    private static void world(){var next=Minecraft.getInstance().level;if(next!=level){restoreCamera();ACTORS.clear();DarkYsmLiberation.reset();DarkLiberationMotion.install(motionData);level=next;}}
     public static void accept(Cast cast){
         world();var mc=Minecraft.getInstance();if(cast==null||!cast.valid()||level==null||!level.dimension().location().equals(cast.dimension()))return;
-        long now=level.getGameTime();if(cast.stopped()){ACTORS.remove(cast.id());DarkYsmLiberation.forget(cast.id());trimProfiles();return;}if(cast.startTick()>now+10||cast.activeUntil()<=now)return;
+        long now=level.getGameTime();if(cast.stopped()){ACTORS.remove(cast.id());DarkYsmLiberation.forget(cast.id());return;}if(cast.startTick()>now+10||cast.activeUntil()<=now)return;
         if(ACTORS.containsKey(cast.id()))return;
         var owner=level.getPlayerByUUID(cast.owner());var player=owner instanceof AbstractClientPlayer p?p:null;
         var texture=player==null?DefaultPlayerSkin.getDefaultSkin(cast.owner()):player.getSkinTextureLocation();
         ACTORS.put(cast.id(),new Actor(cast,texture,player!=null&&"slim".equals(player.getModelName())));
         if(player!=null)DarkYsmLiberation.capture(cast,player);
-        profile(cast.profile());
         while(ACTORS.size()>128){var it=ACTORS.keySet().iterator();var old=it.next();it.remove();DarkYsmLiberation.forget(old);}
         // A tracking snapshot joins the current clock silently; it never restarts the skill sound.
-        if(now-cast.startTick()<=10)level.playLocalSound(cast.origin().x,cast.origin().y,cast.origin().z,SoundEvent.createVariableRangeEvent(new ResourceLocation("ssjj_dark","darkdiamond2_skill")),SoundSource.PLAYERS,1,1,false);
+        if(now-cast.startTick()<=10)level.playLocalSound(cast.origin().x,cast.origin().y,cast.origin().z,SoundEvent.createVariableRangeEvent(ResourceLocation.tryBuild("ssjj_dark","darkdiamond2_skill")),SoundSource.PLAYERS,1,1,false);
     }
     private static Actor normal(float partial){
         var mc=Minecraft.getInstance();if(level==null||mc.player==null||!mc.player.isAlive())return null;
@@ -151,7 +237,7 @@ public final class DarkLiberationPresentation {
     }
     @SubscribeEvent public static void tick(TickEvent.ClientTickEvent event){
         if(event.phase!=TickEvent.Phase.END)return;world();var mc=Minecraft.getInstance();if(level==null)return;
-        long now=level.getGameTime();ACTORS.values().removeIf(actor->{var owner=level.getPlayerByUUID(actor.cast.owner());boolean remove=actor.cast.activeUntil()<=now||!actor.cast.phantom()&&owner!=null&&!owner.isAlive();if(remove)DarkYsmLiberation.forget(actor.cast.id());return remove;});trimProfiles();
+        long now=level.getGameTime();ACTORS.values().removeIf(actor->{var owner=level.getPlayerByUUID(actor.cast.owner());boolean remove=actor.cast.activeUntil()<=now||!actor.cast.phantom()&&owner!=null&&!owner.isAlive();if(remove)DarkYsmLiberation.forget(actor.cast.id());return remove;});
         var actor=normal(0);if(actor==null){if(cameraCast!=null)restoreCamera();return;}
         if(!actor.cast.id().equals(cameraCast)){
             restoreCamera();cameraCast=actor.cast.id();savedView=mc.options.getCameraType();cameraOwned=savedView==CameraType.FIRST_PERSON;
@@ -190,7 +276,7 @@ public final class DarkLiberationPresentation {
     private static void drawAvatar(Actor actor,Clock time,PoseStack pose,MultiBufferSource buffers,float alpha,int light){
         var data=avatar;if(data==null)return;var sample=DarkLiberationAvatar.pose(data,time.sourceSeconds,time.recovery);
         DarkLiberationAvatar.body(data,sample,pose.last().pose(),buffers.getBuffer(RenderType.entityTranslucent(actor.skin)),alpha,light,actor.slim);
-        var texture=new ResourceLocation("ssjj_dark","textures/thirdperson/"+actor.cast.profile()+".png");
+        var texture=ResourceLocation.tryBuild("ssjj_dark","textures/thirdperson/"+actor.cast.profile()+".png");
         DarkLiberationAvatar.weapon(data,sample,pose.last().pose(),buffers.getBuffer(RenderType.entityTranslucent(texture)),alpha,light);
     }
     @SubscribeEvent public static void render(RenderLevelStageEvent event){
@@ -202,7 +288,7 @@ public final class DarkLiberationPresentation {
             boolean burstVisible=time.body()&&anchors.burst.distanceToSqr(camera)<=128*128;
             boolean buffVisible=anchors.buff!=null&&anchors.buff.distanceToSqr(camera)<=128*128;
             if(!burstVisible&&!buffVisible)continue;
-            var profile=profile(cast.profile());var inverse=Axis.YP.rotationDegrees(cast.yaw());var r=inverse.transform(new Vector3f(right));var u=inverse.transform(new Vector3f(up));
+            var profile=profiles.get(cast.profile());var inverse=Axis.YP.rotationDegrees(cast.yaw());var r=inverse.transform(new Vector3f(right));var u=inverse.transform(new Vector3f(up));
             float effectClock=profile!=null&&"source_elapsed".equals(profile.clockMode)?time.elapsed:time.particleClock;
             var pose=event.getPoseStack();
             if(burstVisible){

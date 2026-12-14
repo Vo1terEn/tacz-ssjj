@@ -6,8 +6,14 @@ uniform mat4 ModelViewMat;
 uniform mat4 ProjMat;
 out vec4 vertexColor;
 out vec2 texCoord;
+uniform mat4 JudgmentWorld;
+out vec3 judgmentView;
+out vec2 judgmentZW;
 void ssjjSourceMain() {
-    gl_Position = ProjMat * ModelViewMat * vec4(Position,1.0);
+    vec4 view = ModelViewMat * vec4(Position, 1.0);
+    gl_Position = ProjMat * view;
+    judgmentView = view.xyz;
+    judgmentZW = (JudgmentWorld * view).zw;
     vertexColor = Color;
     texCoord = UV0;
 }

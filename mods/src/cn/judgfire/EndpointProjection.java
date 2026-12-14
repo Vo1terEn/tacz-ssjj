@@ -8,17 +8,19 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import org.joml.Matrix4f;
 import org.joml.Vector3f;
-import org.joml.Vector4f;
 import java.util.IdentityHashMap;
 import java.util.Map;
 
-/** Matches a world hit's screen position to the independently projected gun.
- * Minecraft/TaCZ use separate world and hand FOVs. Camera/pose inversion alone
- * therefore cannot place an off-centre hit correctly in the hand pass. */
+/** The hand delegate owns the current animated muzzle. As in Parasite's cannon
+ * pass, use only shot length and place the other end on this frame's reticle. */
 public final class EndpointProjection {
   private EndpointProjection() {}
   private static final long MAX_FRAME_AGE=2_000_000_000L;
-  private record Context(boolean firstPerson,long frame) {}
+  private static final class Context {
+    final long frame=worldFrame;
+    float distance;
+    Vector3f endpoint;
+  }
   private static final Map<Matrix4f,Context> CONTEXTS=new IdentityHashMap<>();
   private static Matrix4f worldProjection;
   private static long worldFrame,worldCaptured;
@@ -27,9 +29,14 @@ public final class EndpointProjection {
   public static void captureContext(Matrix4f pose,boolean firstPerson) {
     if(pose==null)return;
     if(CONTEXTS.size()>=128)CONTEXTS.clear();
-    CONTEXTS.put(pose,new Context(firstPerson,worldFrame));
+    if(firstPerson)CONTEXTS.put(pose,new Context());
+    else CONTEXTS.remove(pose);
   }
-  public static void finishContext(Matrix4f pose){CONTEXTS.remove(pose);}
+  static void bindRange(Matrix4f pose,JudgmentFlame.Shot shot) {
+    Context context=CONTEXTS.get(pose);
+    if(context!=null)context.distance=(float)shot.start().distanceTo(shot.end());
+  }
+  public static void finishContext(Matrix4f pose){JudgmentWorldBeam.finish(pose);CONTEXTS.remove(pose);}
   /** Keep the just-captured world frame when a held weapon changes this frame. */
   public static void clear(){CONTEXTS.clear();}
 
@@ -38,22 +45,32 @@ public final class EndpointProjection {
   public static void adjustViewEndpoint(Matrix4f pose,Vector3f target) {
     Context context=CONTEXTS.get(pose);
     long age=System.nanoTime()-worldCaptured;
-    if(context==null||!context.firstPerson||context.frame!=worldFrame||worldProjection==null
+    if(context==null||context.frame!=worldFrame||worldProjection==null
         ||age<0||age>MAX_FRAME_AGE)return;
-    compensate(target,worldProjection,RenderSystem.getProjectionMatrix(),true);
+    if(context.endpoint==null) {
+      float distance=context.distance>0 ? context.distance : target.length();
+      context.endpoint=reticle(distance,RenderSystem.getProjectionMatrix(),RenderSystem.getModelViewMatrix());
+    }
+    if(context.endpoint!=null)target.set(context.endpoint);
   }
 
-  /** Pure production math, shared with offline checks. Homogeneous projection
-   * also handles zoom offsets and projection-space camera effects. Both matrices
-   * are copied/guarded; failed or singular inputs leave the endpoint untouched. */
-  public static Vector3f compensate(Vector3f target,Matrix4f world,Matrix4f weapon,boolean firstPerson) {
-    if(!firstPerson||target==null||!target.isFinite()||!RenderPoseGuard.finite(world))return target;
-    Matrix4f inverse=RenderPoseGuard.inverse(weapon);if(inverse==null)return target;
-    Vector4f adjusted=inverse.mul(world).transform(new Vector4f(target,1));
-    if(!adjusted.isFinite()||Math.abs(adjusted.w)<1e-7f)return target;
-    Vector3f result=new Vector3f(adjusted.x/adjusted.w,adjusted.y/adjusted.w,adjusted.z/adjusted.w);
-    if(result.isFinite())target.set(result);
-    return target;
+  // Invert XY through the actual hand pass, including zoom offsets. Never
+  // transfer world clip Z to the independently compressed Oculus projection.
+  static Vector3f reticle(float distance,Matrix4f hand,Matrix4f view) {
+    if(!Float.isFinite(distance)||distance<1e-5f)return null;
+    Matrix4f projectionInverse=RenderPoseGuard.inverse(hand), viewInverse=RenderPoseGuard.inverse(view);
+    if(projectionInverse==null||viewInverse==null)return null;
+    Vector3f ray=projectionInverse.transformProject(new Vector3f());
+    if(!ray.isFinite()||ray.z>=-1e-6f)return null;
+    viewInverse.transformPosition(ray.normalize(distance));
+    return ray.isFinite()?ray:null;
+  }
+
+  public static float forwardDot(Vector3f direction,Vector3f original,Matrix4f pose) {
+    Context context=CONTEXTS.get(pose);
+    // A fast turn can put the old forward vector behind the camera. It is
+    // meaningful only in the world pass, where both endpoints are world fixed.
+    return context!=null&&context.endpoint!=null?direction.lengthSquared():direction.dot(original);
   }
 
   @Mod.EventBusSubscriber(modid="eye_judgment_arsenal",value=Dist.CLIENT)
@@ -63,7 +80,10 @@ public final class EndpointProjection {
      * immediately before renderItemInHand installs its independent projection. */
     @SubscribeEvent(priority=EventPriority.HIGHEST)
     public static void captureWorldProjection(RenderLevelStageEvent event) {
-      if(event.getStage()!=RenderLevelStageEvent.Stage.AFTER_LEVEL)return;
+      // Photon replays the hand during finalizeLevelRendering, before AFTER_LEVEL.
+      if(event.getStage()!=RenderLevelStageEvent.Stage.AFTER_LEVEL
+          &&event.getStage()!=RenderLevelStageEvent.Stage.AFTER_PARTICLES)return;
+      if(cn.ssjjcompat.photon.HeldPhoton.dropShadowBody())return;
       Matrix4f projection=event.getProjectionMatrix();
       worldProjection=RenderPoseGuard.finite(projection)?new Matrix4f(projection):null;
       worldCaptured=System.nanoTime();worldFrame++;CONTEXTS.clear();

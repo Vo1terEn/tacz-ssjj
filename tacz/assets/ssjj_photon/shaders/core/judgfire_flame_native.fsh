@@ -74,6 +74,11 @@ void ssjjSourceMain() {
 
 uniform vec4 SsjjPhotonClip;
 uniform vec4 SsjjPhotonOutput;
+uniform float JudgmentFog;
+uniform sampler2D JudgmentDepth;
+uniform vec4 JudgmentDepthUV;
+in vec3 judgmentView;
+in vec2 judgmentZW;
 
 vec3 ssjjWorkingColor(vec3 color) {
     float peak = max(1.0, max(color.r, max(color.g, color.b)));
@@ -88,11 +93,29 @@ void main() {
     float mode = SsjjPhotonOutput.x;
     if (mode < 0.0) discard;
     ssjjSourceMain();
+    if (JudgmentFog > 0.5) {
+        // Test the final sampled contribution, including the animated atlas,
+        // cutouts and tint. Refraction must not stamp the scene back into depth.
+        float light = max(fragColor.r, max(fragColor.g, fragColor.b)) * clamp(fragColor.a, 0.0, 1.0);
+        if (mode <= 0.0 || light < 0.035 || (Params.x > 4.5 && Params.x < 5.5)) discard;
+    }
+    if (mode == 0.0 && JudgmentDepthUV.z > 0.0 && -judgmentView.z > 1.0) {
+        vec2 uv = gl_FragCoord.xy / vec2(textureSize(JudgmentDepth, 0));
+        uv = uv * JudgmentDepthUV.z + 0.5 * JudgmentDepthUV.xy;
+        float scene = texture(JudgmentDepth, uv).r;
+        float depth = 0.5 * (judgmentZW.x / judgmentZW.y + 1.0);
+        if (depth > scene + 0.000002) discard;
+        float farDistance = JudgmentDepthUV.w;
+        if (farDistance > 2.0)
+            fragColor.a *= 1.0 - smoothstep(0.75 * farDistance, farDistance, length(judgmentView));
+    }
     if (mode > 0.0) {
         if (any(greaterThan(gl_FragCoord.xy, SsjjPhotonOutput.zw * SsjjPhotonClip.z))) discard;
         float alpha = clamp(fragColor.a, 0.0, 1.0);
         float weight = mode < 1.5 ? alpha : 1.0;
         vec3 radiance = ssjjWorkingColor(fragColor.rgb);
+        // Only world-space additive fire goes through Photon's exposure.
+        if (SsjjPhotonOutput.y == 0.0) radiance *= 3.0;
         fragColor = vec4(radiance * weight * max(1.0, SsjjPhotonClip.w), alpha * SsjjPhotonOutput.y);
     }
 }

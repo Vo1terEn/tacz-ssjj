@@ -1,5 +1,5 @@
 {
-  "version": "1.1.54",
+  "version": "1.1.56",
   "files": {
     "patches/ares_accessory_config_20261119/PatchAresAccessoryConfig.java": {
       "sha256": "9cf8c8752bb859fc72d57e7af58034f30e563482ef1da1592b94d57849a58ad1",
@@ -408,11 +408,11 @@
       "origin": "jar!/META-INF/licenses/GPL-3.0/LICENSE"
     },
     "resources/META-INF/MANIFEST.MF": {
-      "sha256": "a671864e386f5ac242b0093b3ca3b3cbc57017de882e6992646bbeaac5da1c5f",
+      "sha256": "24c66d8ac76373c1c080e37d9ef6472172eef9a56c670c093e74e17022febdfb",
       "origin": "jar!/META-INF/MANIFEST.MF"
     },
     "resources/META-INF/mods.toml": {
-      "sha256": "40bd7be76c30e6710dbe41708056fbea868aa1d73bbb01fed5d3c795fd75b17d",
+      "sha256": "bfc1947985aee0e3e856d335e1ca2a74a78920d6c84a647490de3d31c0dd8c7d",
       "origin": "jar!/META-INF/mods.toml"
     },
     "resources/META-INF/services/cpw.mods.modlauncher.api.ITransformationService": {
@@ -970,7 +970,8 @@
       "origin": {
         "path": "github/mods/src/cn/judgfire/DefaultFlameEffects.java"
       },
-      "runtime_class_sha256": "0a9a6dee1536585843ad9b501b08a7db1ef8a400cf97002d9e0f396ceb3ca130"
+      "runtime_class_sha256": "d735c0f9d379a45e58d165ad457b9b026667ea7626959d58ee5b7d8bc067509b",
+      "additional_patch": "patches/judgment_fx/PatchJudgmentFx.java"
     },
     "src/cn/judgfire/DefaultWorldFlames.java": {
       "sha256": "d79c350401187ba0bbacaa07f8fe3d8c3d3f66df04bd74efefe019ec68e06d88",
@@ -1015,11 +1016,9 @@
       "runtime_class_sha256": "54718c10167e980306015ce2a654b01f7352837c2635baeebfc8906a621a0ff3"
     },
     "src/cn/judgfire/EndpointProjection.java": {
-      "sha256": "cf95d9f6888078ace73472dc8e0f4604531c41fb6ed990ab699d9a00d89f857f",
-      "origin": {
-        "path": "github/mods/src/cn/judgfire/EndpointProjection.java"
-      },
-      "runtime_class_sha256": "d9ce22fbe9d90f96253d9c1b52afb04649a06f8b4e22f16ba33e4aebf90ce570"
+      "sha256": "f48a041974a76e13b6702913bda626d410226428141ba4a7f1f69832ab715594",
+      "origin": "dev/src/main/java/cn/judgfire/EndpointProjection.java",
+      "runtime_class_sha256": "7c1d844806dfd6f2b7342a80083f22d09609fe95fb004e12fde0bd9bd35aa05a"
     },
     "src/cn/judgfire/EnergyArmorPenetration.java": {
       "sha256": "1554631f96f48f282707094ca7fd83130fc04cd105d816cb9d1060b3fe6d6ed4",
@@ -1178,9 +1177,9 @@
       "runtime_class_sha256": "d221ac2614eb754e63dbce0b70a6bdcba184bdff693309b53215fb1569d1469f"
     },
     "src/cn/judgfire/MaterialBlendShader.java": {
-      "sha256": "499685625ccec9d0b23cd9e294413141f176d90a0599f8527155479117f8b3ad",
-      "origin": "photon_compat_20261203/src/cn/judgfire/MaterialBlendShader.java",
-      "runtime_class_sha256": "c9cfb80eea4b265e9efdb2d531f309433ffec8e2ef62a61313fb01a4fdadb95d"
+      "sha256": "2c5a351ea12ba05847dc0c4bc8c65370d809dc2176dfd73c1ed86ae9727e85dc",
+      "origin": "dev/src/main/java/cn/judgfire/MaterialBlendShader.java",
+      "runtime_class_sha256": "9324fb16400d180cfc2a1ba97b4346e86493c48455ebdb0c5116c7d8e5618d0b"
     },
     "src/cn/judgfire/MotionSkin.java": {
       "sha256": "3c12ff6a9f01abcc63c8a83e7fed448ed9e780ce8a17f1ae74e85bda6a51bca7",
@@ -2229,9 +2228,9 @@
       "runtime_class_sha256": "b609885f0aea985e53897fc243c9f406831937a45c0bbe5914e504c48e23d153"
     },
     "src/cn/ssjjcompat/photon/HeldPhoton.java": {
-      "sha256": "acd5840dce03667a9a02abc4629bad4acbbb6efc12f0317dec2d08c00f9f8168",
-      "origin": "photon_zeus_20261203/held/src/cn/ssjjcompat/photon/HeldPhoton.java",
-      "runtime_class_sha256": "17ac7a1c4429bc776b349132fbb5cd343be488b8a0004a87f770857b86c8944d"
+      "sha256": "f81f05657fb8142e6a621b2b26a91f3775d01d3f8304af7be9a9e2501dd2a463",
+      "origin": "dev/src/main/java/cn/ssjjcompat/photon/HeldPhoton.java",
+      "runtime_class_sha256": "d5f1083060d977db959090b4d49ae07c1485e15e3f46e533f38db48addb80ea5"
     },
     "src/cn/ssjjcompat/photon/NativeHandPass.java": {
       "sha256": "51b7c51d8469dd84b93bcdeadbb9d5168e8c62f258aa8fe7253972296feae094",
@@ -2388,11 +2387,9 @@
       "runtime_class_sha256": "977ee5e8ee53d442695db79b3cf36aa655e17ff93c015a321cd9091f1824a0e0"
     },
     "src/cn/ssjjdark/client/DarkLiberationMotion.java": {
-      "sha256": "0c189aa3f13b2cbad752a188bfb41ea156df87880c2e0bbbf7f0cef3a047b7fc",
-      "origin": {
-        "path": "交付/source/dark_crystal_crouch_passive_20261119/src/cn/ssjjdark/client/DarkLiberationMotion.java"
-      },
-      "runtime_class_sha256": "7ecfc4cbd758f478be0e8b016849f71631dcb1f6e7d678decc10f71720a6ed89"
+      "sha256": "b824c5ed675c297049c663da4895ec56dca34ab3d96b9ffa138857854e7bf28d",
+      "origin": "dev/src/main/java/cn/ssjjdark/client/DarkLiberationMotion.java",
+      "runtime_class_sha256": "3ea2c215c54850152997bea90fdb2ec93908764b3bf32977d292ca2153f8ceac"
     },
     "src/cn/ssjjdark/client/DarkLiberationParticles.java": {
       "sha256": "e08e88db453be1b327099a000f77a0e5922dd1495da5b65d918c65d3def12181",
@@ -2402,11 +2399,9 @@
       "runtime_class_sha256": "6c284b37bcde47923272a8d4283c429187c55189a712eb6d424e970dcb31ca1f"
     },
     "src/cn/ssjjdark/client/DarkLiberationPresentation.java": {
-      "sha256": "c51fd54b26e01f02f69b08c1e1b43b36c778e873f1596be94bfd94f3a1f3e50d",
-      "origin": {
-        "path": "交付/source/dark_crystal_follow_ysm_20261119/src/cn/ssjjdark/client/DarkLiberationPresentation.java"
-      },
-      "runtime_class_sha256": "5017e5e267d72f2be378552461898eb7b59d39a461c3a223712828814010b880"
+      "sha256": "10c3a2793454b3c247dc1f22920b8463ddf347ab34ceac601eb5c40e51d26c1b",
+      "origin": "dev/src/main/java/cn/ssjjdark/client/DarkLiberationPresentation.java",
+      "runtime_class_sha256": "4681a0982c8b012937dcd3d88871f8449d1b247f34946f4c399e08ac6589a093"
     },
     "src/cn/ssjjdark/client/DarkMeshRenderer.java": {
       "sha256": "8abd4f8a7f4d480c61b66f9ba64d57740b7102a12558a543688210fd5b13c7ef",
@@ -4242,6 +4237,15 @@
     "tools/zeus-production/source_import.py": {
       "sha256": "d1d836bbd35ee706b22c86675e0db33ce6499452794771f029ee3aa7ef583a41",
       "origin": "git:38190816a65a87dc795bd3cffb975bad9a710357:mods/tools/zeus-production/source_import.py"
+    },
+    "src/cn/judgfire/JudgmentWorldBeam.java": {
+      "sha256": "840aaa2414298fa661f4fd59e7cb83168580aef23d351204ee45ac4ac0ada2f4",
+      "origin": "dev/src/main/java/cn/judgfire/JudgmentWorldBeam.java",
+      "runtime_class_sha256": "dc7faaa34fb06b2a8f29f41196f970a371de43755db0efcbffa2e89e5dac4714"
+    },
+    "patches/judgment_fx/PatchJudgmentFx.java": {
+      "sha256": "f15e61e369773cdef55fc3a3539cba96e0db455c9e8cedfaf274ee503cfd3e18",
+      "origin": "dev/tools/PatchJudgmentFx.java"
     }
   }
 }

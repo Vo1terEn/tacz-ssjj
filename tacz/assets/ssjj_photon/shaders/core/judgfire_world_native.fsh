@@ -104,6 +104,7 @@ void ssjjSourceMain() {
 
 uniform vec4 SsjjPhotonClip;
 uniform vec4 SsjjPhotonOutput;
+uniform float JudgmentFog;
 
 vec3 ssjjWorkingColor(vec3 color) {
     float peak = max(1.0, max(color.r, max(color.g, color.b)));
@@ -118,6 +119,12 @@ void main() {
     float mode = SsjjPhotonOutput.x;
     if (mode < 0.0) discard;
     ssjjSourceMain();
+    if (JudgmentFog > 0.5) {
+        // Test the final sampled contribution, including the animated atlas,
+        // cutouts and tint. Refraction must not stamp the scene back into depth.
+        float light = max(fragColor.r, max(fragColor.g, fragColor.b)) * clamp(fragColor.a, 0.0, 1.0);
+        if (mode <= 0.0 || light < 0.20 || (Params.x > 4.5 && Params.x < 5.5)) discard;
+    }
     if (mode > 0.0) {
         if (any(greaterThan(gl_FragCoord.xy, SsjjPhotonOutput.zw * SsjjPhotonClip.z))) discard;
         float alpha = clamp(fragColor.a, 0.0, 1.0);

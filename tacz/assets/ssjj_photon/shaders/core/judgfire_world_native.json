@@ -300,6 +300,14 @@
         1,
         1
       ]
+    },
+    {
+      "name": "JudgmentFog",
+      "type": "float",
+      "count": 1,
+      "values": [
+        0
+      ]
     }
   ],
   "ssjjOriginalFiles": {

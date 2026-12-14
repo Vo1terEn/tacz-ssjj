@@ -15,6 +15,9 @@
     },
     {
       "name": "Sampler2"
+    },
+    {
+      "name": "JudgmentDepth"
     }
   ],
   "uniforms": [
@@ -220,6 +223,48 @@
         0,
         0,
         1,
+        1
+      ]
+    },
+    {
+      "name": "JudgmentFog",
+      "type": "float",
+      "count": 1,
+      "values": [
+        0
+      ]
+    },
+    {
+      "name": "JudgmentDepthUV",
+      "type": "float",
+      "count": 4,
+      "values": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "JudgmentWorld",
+      "type": "matrix4x4",
+      "count": 16,
+      "values": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
         1
       ]
     }

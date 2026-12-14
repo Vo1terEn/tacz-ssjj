@@ -1,4 +1,4 @@
-# 模组源码与制作链 1.1.54
+# 模组源码与制作链 1.1.56
 
 - `src/` 按 Java 包路径保存源码。`resources/` 包含 Forge 元数据、加载服务、Mixin 声明和核心脚本。枪械数据、Lua 和着色器位于 [tacz](../tacz/)。
 - `patches/` 存放 ASM 增量与方法移植工具。部分运行类经过多次修改，原始 Java 文件与最终字节码之间还隔着这些补丁。
@@ -7,7 +7,7 @@
 
 ## 本次构建
 
-先在包含 Photon 适配、能量防卫者、寄生者和飞行兼容修复的代码基线上，用 JDK 17 编译 `ShieldMeshRenderer` 和 [ShieldAccessoryEnergy](src/cn/ssjjshield/ShieldAccessoryEnergy.java)，再将命名映射重映射到 Forge 运行名称。[PatchShieldEnergy](patches/shield_accessory_energy/PatchShieldEnergy.java) 为 `EyeAccessoryEnergy` 的两个计算入口加入相同的配件增量。重复应用会导致重复加成。
+使用 JDK 17 编译 [清单](../runtime-manifest.json) 中的八个 Java 增量类并重映射。随后在固定基线上分别应用 [配件补丁](patches/shield_accessory_energy/PatchShieldEnergy.java) 和 [裁决之炎渲染补丁](patches/judgment_fx/PatchJudgmentFx.java)。后者将原有渲染事件交给 [JudgmentWorldBeam](src/cn/judgfire/JudgmentWorldBeam.java) 处理。
 
 打包时替换基线的 `assets/` 和 `data/`，加入此次编译及移植的类，统一清单、Forge 和枪包版本。发布 JAR 与通过客户端验证的交付文件 SHA-256 相同。构建输入见 [运行包清单](../runtime-manifest.json)。
 

@@ -22,7 +22,11 @@ public final class DarkLiberationMotion {
     public static void reset(){data=null;}
     public static boolean ready(){return data!=null;}
     public static Data read(ResourceManager resources)throws IOException {
-        try(var in=new GZIPInputStream(resources.open(new ResourceLocation("ssjj_dark","ysm/liberation_motion.json.gz")));var reader=new InputStreamReader(in,StandardCharsets.UTF_8)){
+        return data=prepare(resources);
+    }
+    static void install(Data motion){data=motion;}
+    static Data prepare(ResourceManager resources)throws IOException {
+        try(var in=new GZIPInputStream(resources.open(ResourceLocation.tryBuild("ssjj_dark","ysm/liberation_motion.json.gz")));var reader=new InputStreamReader(in,StandardCharsets.UTF_8)){
             Data d=new Gson().fromJson(reader,Data.class);
             if(d.schema!=2||d.fps!=30||d.frames!=91||d.duration!=3||d.generic.size()!=14||d.ares.size()!=38||d.genericMesh.length<40||d.genericMesh.length>200||d.genericScale!=.7f||d.genericPosition==null||d.aresPosition==null||!d.genericPosition.keySet().equals(Set.of("AllBody"))||!d.aresPosition.keySet().equals(Set.of("Bip01_Pelvis")))throw new IOException("Invalid complete source YSM liberation motion");
             for(var tracks:List.of(d.generic,d.ares))for(var frames:tracks.values()){
@@ -31,7 +35,7 @@ public final class DarkLiberationMotion {
             }
             for(int i=0;i<d.genericMesh.length;i++){var b=d.genericMesh[i];if(b.parent>=i||b.parent< -1||b.pivot.length!=3||b.baseRotation.length!=4||b.staticEuler.length!=3||b.vertices.length%4!=0)throw new IOException("Invalid original Default skeleton");for(var v:b.vertices){if(v.length!=5)throw new IOException("Invalid source Default vertex");for(float f:v)if(!Float.isFinite(f))throw new IOException("Nonfinite source Default vertex");}}
             for(var tracks:List.of(d.genericPosition,d.aresPosition))for(var frames:tracks.values()){if(frames.length!=91)throw new IOException("Invalid complete source positions");for(var p:frames){if(p.length!=3)throw new IOException("Invalid source translation");for(float f:p)if(!Float.isFinite(f))throw new IOException("Nonfinite source translation");}}
-            return data=d;
+            return d;
         }
     }
     public static Set<String> genericBones(){var d=data;return d==null?Set.of():d.generic.keySet();}
