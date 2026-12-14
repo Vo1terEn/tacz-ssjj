@@ -29,12 +29,17 @@ function patch(node, named, srg, descriptor) {
         }
         if (chest === null || checks !== 1) throw new Error('Unexpected elytra provider in ' + node.name);
         var call = new InsnList();
-        // Preserve the original stack assignment before selecting an alternate provider.
+        // Preserve the ASTORE and the following start-of-scope labels together. Brandon's
+        // Core captures this ItemStack at INVOKE_ASSIGN + AFTER in both flight methods.
+        var use = chest.getNext();
+        while (use !== null && use.getOpcode() < 0) use = use.getNext();
+        if (use === null || use.getOpcode() !== O.ALOAD || use.var !== chest.var)
+            throw new Error('Unexpected elytra stack use in ' + node.name);
         call.add(new VarInsnNode(O.ALOAD, chest.var));
         call.add(new VarInsnNode(O.ALOAD, 0));
         call.add(new MethodInsnNode(O.INVOKESTATIC, HOOK, 'vanillaFlightStack', '(' + STACK + LIVING + ')' + STACK, false));
         call.add(new VarInsnNode(O.ASTORE, chest.var));
-        method.instructions.insert(chest, call);
+        method.instructions.insertBefore(use, call);
         method.maxStack = Math.max(method.maxStack, 3);
         return node;
     }

@@ -9,6 +9,15 @@ public final class ZeusAdventRules {
     private ZeusAdventRules() {}
     public static int recharge(){return ZeusConfig.integer("summon_recharge_ticks");}
     public static int fireInterval(int nativeRpm){return Math.max(1,(int)Math.ceil(1200d/Math.max(1,nativeRpm)));}
+    static int fireIntervalHalfTicks(int nativeRpm,boolean upgraded){
+        int ticks=fireInterval(nativeRpm);
+        return upgraded?Math.max(2,ticks):2*ticks;
+    }
+    static long nextShotHalfTick(long scheduled,long now,int interval){
+        long current=2*now;
+        // Carry half a tick of rounding into the next shot. A missed tick resets the cadence.
+        return (current-scheduled>1?current:scheduled)+interval;
+    }
     public static int castInterval(){return Math.max(CAST_INTERVAL,ZeusConfig.integer("summon_interval_ticks"));}
     public static double range(){return ZeusConfig.number("phantom_range");}
     public static double focusRange(){return ZeusConfig.number("focus_range");}

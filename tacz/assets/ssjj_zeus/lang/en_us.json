@@ -28,5 +28,7 @@
   "attachment.ssjj_zeus.thunder_shock_grip.name": "Thunder Shock Grip",
   "attachment.ssjj_zeus.thunder_shock_grip.desc": "Improve energy attributes and the Electrified damage bonus.",
   "skill.ssjj_zeus.shock.name": "Electrified",
-  "skill.ssjj_zeus.shock.desc": "Thunder Energy chains apply Electrified for 5 seconds: Hand of Zeus damage increases by 15% (30% with the grip). Further hits refresh duration without stacking. A chain hit on an already Electrified target restores 20% of Zeus Advent recovery progress (8 seconds); initial application grants no recovery."
+  "skill.ssjj_zeus.shock.desc": "Thunder Energy chains apply Electrified for 5 seconds: Hand of Zeus damage increases by 15% (30% with the grip). Further hits refresh duration without stacking. A chain hit on an already Electrified target restores 20% of Zeus Advent recovery progress (8 seconds); initial application grants no recovery.",
+  "attachment.ssjj_zeus.ultimate_stone.name": "Hand of Zeus · Ultimate Upgrade Stone",
+  "attachment.ssjj_zeus.ultimate_stone.desc": "Doubles the fire rate of phantoms summoned by Zeus Advent."
 }

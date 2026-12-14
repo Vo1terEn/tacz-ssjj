@@ -1,0 +1,7 @@
+{
+  "model": "ssjj_zeus:attachment/ultimate_stone_empty_geo",
+  "texture": "ssjj_zeus:attachment/slot/ultimate_stone",
+  "slot": "ssjj_zeus:attachment/slot/ultimate_stone",
+  "show_muzzle": true,
+  "show_mount": false
+}

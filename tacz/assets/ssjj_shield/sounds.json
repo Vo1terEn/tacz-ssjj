@@ -1,0 +1,8 @@
+{
+  "beacon_tier_one": {
+    "sounds": ["ssjj_shield:skill/beacon_tier_one"]
+  },
+  "beacon_tier_two": {
+    "sounds": ["ssjj_shield:skill/beacon_tier_two"]
+  }
+}

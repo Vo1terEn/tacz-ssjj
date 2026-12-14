@@ -1,0 +1,232 @@
+{
+  "vertex": "ssjj_photon:judgfire_flame_native",
+  "fragment": "ssjj_photon:judgfire_flame_native",
+  "attributes": [
+    "Position",
+    "Color",
+    "UV0"
+  ],
+  "samplers": [
+    {
+      "name": "Sampler0"
+    },
+    {
+      "name": "Sampler1"
+    },
+    {
+      "name": "Sampler2"
+    }
+  ],
+  "uniforms": [
+    {
+      "name": "ModelViewMat",
+      "type": "matrix4x4",
+      "count": 16,
+      "values": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "name": "ProjMat",
+      "type": "matrix4x4",
+      "count": 16,
+      "values": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "name": "EffectTime",
+      "type": "float",
+      "count": 1,
+      "values": [
+        0
+      ]
+    },
+    {
+      "name": "MainST",
+      "type": "float",
+      "count": 4,
+      "values": [
+        1,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "MaskST",
+      "type": "float",
+      "count": 4,
+      "values": [
+        1,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "NoiseST",
+      "type": "float",
+      "count": 4,
+      "values": [
+        1,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Scroll",
+      "type": "float",
+      "count": 4,
+      "values": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Tint",
+      "type": "float",
+      "count": 4,
+      "values": [
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "Params",
+      "type": "float",
+      "count": 4,
+      "values": [
+        0,
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "name": "Force",
+      "type": "float",
+      "count": 2,
+      "values": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "HeatTime",
+      "type": "float",
+      "count": 1,
+      "values": [
+        0
+      ]
+    },
+    {
+      "name": "FlowOffset",
+      "type": "float",
+      "count": 1,
+      "values": [
+        0
+      ]
+    },
+    {
+      "name": "Custom",
+      "type": "float",
+      "count": 4,
+      "values": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "WrapMain",
+      "type": "float",
+      "count": 2,
+      "values": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "WrapMask",
+      "type": "float",
+      "count": 2,
+      "values": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "WrapNoise",
+      "type": "float",
+      "count": 2,
+      "values": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "SsjjPhotonClip",
+      "type": "float",
+      "count": 4,
+      "values": [
+        0,
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "name": "SsjjPhotonOutput",
+      "type": "float",
+      "count": 4,
+      "values": [
+        0,
+        0,
+        1,
+        1
+      ]
+    }
+  ],
+  "ssjjOriginalFiles": {
+    "judgfire:shaders/core/flame_hdr.json": "be4bf7eb62f76aff4350c9c1aa624dea37e1fda10eb3a29d6422c14d794fec9c",
+    "judgfire:shaders/core/flame_native.vsh": "b536accec94c13100f22016299b1651d4261c5859093fa0f7669a8b597dd8d29",
+    "judgfire:shaders/core/flame_native.fsh": "e6f20ad3aa849fbd5206d6a9af18e7e0f1780c4edb99c5f4a71da1fd00f46303"
+  }
+}

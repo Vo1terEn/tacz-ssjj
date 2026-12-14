@@ -1,0 +1,24 @@
+{
+  "model": "ssjj_shield:ammo/shield_energy_cell_geo",
+  "texture": "ssjj_shield:ammo/uv/shield_energy_cell",
+  "slot": "ssjj_shield:ammo/slot/shield_energy_cell",
+  "transform": {
+    "scale": {
+      "thirdperson": [
+        0.65,
+        0.65,
+        0.65
+      ],
+      "ground": [
+        0.65,
+        0.65,
+        0.65
+      ],
+      "fixed": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    }
+  }
+}

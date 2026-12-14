@@ -1,5 +1,6 @@
 package cn.ssjjzeus;
 
+import cn.fusionarsenal.api.UltimateStoneRegistry;
 import cn.judgfire.BurstStun;
 import com.tacz.guns.api.GunProperties;
 import com.tacz.guns.api.entity.IGunOperator;
@@ -33,14 +34,16 @@ public final class ZeusAdvent {
     private static final Map<UUID,FocusTarget> FOCUS=new HashMap<>();
     private static final class Phantom {
         final UUID id=UUID.randomUUID(),owner;final ServerLevel level;final Vec3 position;
-        final ItemStack weapon,sourceWeapon;final ZeusThunder.NativeBlast template;final long born;final int lifetime,fireInterval;
+        final ItemStack weapon,sourceWeapon;final ZeusThunder.NativeBlast template;final long born;final int lifetime,fireIntervalHalfTicks;
         Entity tracked;
-        long nextShot;float yaw,pitch,sentYaw,sentPitch;
+        long nextShotHalfTick;float yaw,pitch,sentYaw,sentPitch;
         Phantom(ServerPlayer player,ItemStack weapon,ItemStack sourceWeapon,ZeusThunder.NativeBlast template,long now){
             owner=player.getUUID();level=player.serverLevel();position=player.position();this.weapon=weapon;this.sourceWeapon=sourceWeapon;
             this.template=template;born=now;lifetime=ZeusAdventRules.lifetime(stock(weapon));
-            fireInterval=ZeusAdventRules.fireInterval(IGunOperator.fromLivingEntity(player).getCacheProperty().getCache(GunProperties.ROUNDS_PER_MINUTE));
-            nextShot=now;this.yaw=player.getYRot();pitch=player.getXRot();
+            int rpm=IGunOperator.fromLivingEntity(player).getCacheProperty().getCache(GunProperties.ROUNDS_PER_MINUTE);
+            boolean upgraded=UltimateStoneRegistry.installed(weapon,UltimateStoneRegistry.nativeStone(ZeusEnergy.GUN));
+            fireIntervalHalfTicks=ZeusAdventRules.fireIntervalHalfTicks(rpm,upgraded);
+            nextShotHalfTick=2*now;this.yaw=player.getYRot();pitch=player.getXRot();
         }
         Vec3 muzzle(){return position.add(0,1.4,0);}
     }
@@ -205,8 +208,8 @@ public final class ZeusAdvent {
                 if(aim!=null){Vec3 direction=aim.direction();
                     p.yaw=(float)(Math.toDegrees(Math.atan2(direction.z,direction.x))-90);p.pitch=(float)-Math.toDegrees(Math.asin(Math.max(-1,Math.min(1,direction.y))));
                 }
-                if(now>=p.nextShot){
-                    p.nextShot=now+p.fireInterval;
+                if(2*now>=p.nextShotHalfTick){
+                    p.nextShotHalfTick=ZeusAdventRules.nextShotHalfTick(p.nextShotHalfTick,now,p.fireIntervalHalfTicks);
                     if(aim!=null){
                         ZeusThunder.launchPhantom(p.level,owner,p.weapon,p.sourceWeapon,p.template,p.muzzle(),aim.direction());shot=true;
                     }

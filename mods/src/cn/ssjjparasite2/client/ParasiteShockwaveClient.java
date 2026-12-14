@@ -1,6 +1,8 @@
 package cn.ssjjparasite2.client;
 
 import com.google.gson.Gson;
+import cn.ssjjcompat.photon.ParasiteWavePass;
+import org.joml.Matrix4f;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.logging.LogUtils;
 import java.io.InputStreamReader;
@@ -48,7 +50,13 @@ public final class ParasiteShockwaveClient {
         }
     }
     public static void read(ResourceManager resources) {
-        flashes.clear();profiles=Map.of();
+        reset();profiles=Map.of();attachments=Map.of();
+        try(var stream=resources.open(ResourceLocation.tryParse("ssjjparasite2:effects/family.json"));
+            var reader=new InputStreamReader(stream,StandardCharsets.UTF_8)) {
+            var family=new Gson().fromJson(reader,ParasiteEffectsClient.Family.class);
+            for(String key:KEYS)EffectGeometry.validate(family.profiles.get(key));
+            attachments=Map.copyOf(family.profiles);
+        }catch(Exception error){LogUtils.getLogger().error("Cannot load Parasite muzzle profiles",error);}
         try(var stream=resources.open(new ResourceLocation("ssjjparasite2","effects/shockwave.json"));var reader=new InputStreamReader(stream,StandardCharsets.UTF_8)) {
             var fresh=new Gson().fromJson(reader,Assets.class);
             if(fresh==null||fresh.profiles==null||!fresh.profiles.keySet().equals(KEYS))throw new IllegalArgumentException("Missing shockwave profiles");
@@ -81,19 +89,45 @@ public final class ParasiteShockwaveClient {
         var mc=Minecraft.getInstance();return mc.level==null?0:(mc.level.getGameTime()%240000L+mc.getFrameTime())/20f;
     }
     private static float age(float now,float then) {float t=now-then;return t<0?t+12000:t;}
+
+    private static volatile Map<String,EffectGeometry.Data> attachments=Map.of();
+    private static final List<Flash> pending = new ArrayList<>();
+    private static long frame;
+    private static Matrix4f view;
+    private static Vec3 camera;
+    private static Vector3f muzzle, center;
+    private static String submitted;
+    private static float clock;
+
+    private static void reset() {
+        flashes.clear();
+        clearFrame();
+    }
+    private static void clearFrame() {
+        pending.clear();
+        view=null; camera=null; submitted=null; muzzle=null; center=null;
+        frame++;
+    }
+    static boolean waiting() { return !pending.isEmpty(); }
+    static long frame() { return frame; }
+    static EffectGeometry.Data attachment(String key) { return attachments.get(key); }
+
     public static void accept(ParasiteShockwave.Pulse pulse) {
         var mc=Minecraft.getInstance();
         if(mc.level==null||mc.player==null||pulse==null||!pulse.valid()||!profiles.containsKey(pulse.profile()))return;
-        Vec3 midpoint=pulse.start().add(pulse.end()).scale(.5);
-        if(mc.player.position().distanceToSqr(midpoint)>192*192)return;
+        if(mc.level!=lastLevel) { reset(); lastLevel=mc.level; }
+        if(mc.player.position().distanceToSqr(pulse.start().add(pulse.end()).scale(.5))>192*192)return;
+        for(var flash:flashes) if(flash.pulse.equals(pulse))return;
         while(flashes.size()>=32)flashes.removeFirst();
         flashes.addLast(new Flash(pulse,now()));
     }
+
     @SubscribeEvent public static void tick(TickEvent.ClientTickEvent event) {
         if(event.phase!=TickEvent.Phase.END)return;
         var mc=Minecraft.getInstance();
-        if(mc.level!=lastLevel) {lastLevel=mc.level;flashes.clear();}
-        float clock=now();flashes.removeIf(f->!profiles.containsKey(f.pulse.profile())||age(clock,f.born)>=profiles.get(f.pulse.profile()).duration);
+        if(mc.level!=lastLevel) { lastLevel=mc.level; reset(); }
+        float time=now();
+        flashes.removeIf(f->!profiles.containsKey(f.pulse.profile())||age(time,f.born)>=profiles.get(f.pulse.profile()).duration);
     }
 
     /** Source +Z is stretched only longitudinally; the radius follows the hit cylinder. */
@@ -159,25 +193,71 @@ public final class ParasiteShockwaveClient {
         }
     }
     @SubscribeEvent public static void world(RenderLevelStageEvent event) {
-        if(event.getStage()!=RenderLevelStageEvent.Stage.AFTER_PARTICLES||flashes.isEmpty())return;
-        var mc=Minecraft.getInstance();if(mc.level==null)return;
-        float clock=now();Vec3 camera=event.getCamera().getPosition();var buffers=mc.renderBuffers().bufferSource();
-        Vector3f worldRight=event.getCamera().getLeftVector().negate(new Vector3f()),worldUp=new Vector3f(event.getCamera().getUpVector());
+        if(event.getStage()!=RenderLevelStageEvent.Stage.AFTER_PARTICLES || cn.ssjjcompat.photon.HeldPhoton.dropShadowBody()) return;
+        clearFrame();
+        var mc=Minecraft.getInstance();
+        if(flashes.isEmpty() || mc.level==null || mc.level!=lastLevel || mc.player==null)return;
+        clock=now();
+        view=new Matrix4f(event.getPoseStack().last().pose());
+        camera=event.getCamera().getPosition();
+        boolean localView=mc.options.getCameraType().isFirstPerson() && event.getCamera().getEntity()==mc.player;
         for(var flash:flashes) {
-            var profile=profiles.get(flash.pulse.profile());if(profile==null)continue;
-            float elapsed=age(clock,flash.born);Vec3 vector=flash.pulse.end().subtract(flash.pulse.start());float length=(float)vector.length();
-            if(elapsed>=profile.duration||length<.001f)continue;
-            boolean firstPerson=mc.player!=null&&flash.pulse.shooter()==mc.player.getId()&&mc.options.getCameraType().isFirstPerson();
-            Vec3 start=flash.pulse.start();
-            // The native bullet begins near the eye. Keep the local muzzle glow ahead
-            // of the camera while retaining the server-confirmed far endpoint.
-            if(firstPerson){float advance=Math.min(1,length*.5f);start=start.add(vector.scale(advance/length));length-=advance;}
-            var rotation=new Quaternionf().rotationTo(new Vector3f(0,0,1),new Vector3f((float)vector.x,(float)vector.y,(float)vector.z).normalize());
-            var inverse=new Quaternionf(rotation).conjugate();
-            List<EffectGeometry.Batch> batches=sample(profile,elapsed,flash.pulse.seed(),length,inverse.transform(new Vector3f(worldRight)),inverse.transform(new Vector3f(worldUp)),firstPerson,(float)flash.pulse.radius());
-            PoseStack pose=event.getPoseStack();pose.pushPose();
-            pose.translate(start.x-camera.x,start.y-camera.y,start.z-camera.z);pose.mulPose(rotation);
-            ParasiteEffectsClient.draw(batches,pose,buffers);pose.popPose();
+            var profile=profiles.get(flash.pulse.profile());
+            if(profile==null || age(clock,flash.born)>=profile.duration) continue;
+            if(localView && flash.pulse.shooter()==mc.player.getId()) pending.add(flash);
+            else drawEvent(flash,false);
         }
+        if(waiting()) {
+            ParasiteWavePass.begin(event.getProjectionMatrix());
+            center=new Matrix4f(event.getProjectionMatrix()).invert().transformProject(new Vector3f()).normalize();
+        }
+    }
+
+    static void submit(String profile,Vector3f position,Matrix4f projection) {
+        if(!waiting() || submitted!=null || Minecraft.getInstance().level!=lastLevel)return;
+        var origin=ParasiteFirstPersonShockwave.origin(position,projection,ParasiteWavePass.inverseProjection());
+        if(origin!=null && origin.isFinite()) { submitted=profile; muzzle=origin; }
+    }
+
+    private static boolean drawHand(Flash flash) {
+        var pulse=flash.pulse;
+        var mc=Minecraft.getInstance();
+        if(!pulse.profile().equals(submitted) || mc.player==null || mc.getCameraEntity()!=mc.player
+                || !mc.options.getCameraType().isFirstPerson() || !ParasiteCannon.active(mc.player.getMainHandItem())
+                || !submitted.equals(ParasiteEffectProfiles.key(mc.player.getMainHandItem())))return false;
+        float distance=(float)pulse.start().distanceTo(pulse.end());
+        if(distance<.001f)return false;
+        // Only the length comes from the shot. The reticle ray and muzzle both belong to this frame.
+        Vector3f end=new Vector3f(center).mul(Math.max(distance,muzzle.dot(center)+.05f));
+        var pose=ParasiteFirstPersonShockwave.aim(muzzle,end);
+        if(pose==null)return false;
+        var batches=ParasiteFirstPersonShockwave.sample(profiles.get(pulse.profile()),age(clock,flash.born),
+            pulse.seed(),end.distance(muzzle),(float)pulse.radius(),pose);
+        return ParasiteWavePass.late(batches,pose,true);
+    }
+
+    private static void drawEvent(Flash flash,boolean fallback) {
+        var p=flash.pulse;
+        var a=p.start().subtract(camera);
+        var b=p.end().subtract(camera);
+        Vector3f from=view.transformPosition(new Vector3f((float)a.x,(float)a.y,(float)a.z));
+        Vector3f to=view.transformPosition(new Vector3f((float)b.x,(float)b.y,(float)b.z));
+        // Clip the fallback along the original segment when its core surrounds the eye.
+        float length=from.distance(to);
+        if(fallback && from.lengthSquared()<1f && length>.001f)from.lerp(to,Math.min(.5f,1.35f/length));
+        PoseStack pose=ParasiteFirstPersonShockwave.aim(from,to);
+        if(pose==null)return;
+        var inv=new org.joml.Matrix3f(pose.last().pose()).invert();
+        var batches=sample(profiles.get(p.profile()),age(clock,flash.born),p.seed(),from.distance(to),
+            inv.transform(new Vector3f(1,0,0)),inv.transform(new Vector3f(0,1,0)),fallback,(float)p.radius());
+        if(fallback) ParasiteWavePass.late(batches,pose,false);
+        else ParasiteWavePass.world(batches,pose);
+    }
+
+    public static void resolve() {
+        try {
+            if(lastLevel==null || Minecraft.getInstance().level!=lastLevel)return;
+            for(var flash:pending) if(!drawHand(flash)) drawEvent(flash,true);
+        } finally { clearFrame(); }
     }
 }

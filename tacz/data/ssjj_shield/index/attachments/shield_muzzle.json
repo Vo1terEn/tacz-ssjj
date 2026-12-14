@@ -1,0 +1,8 @@
+{
+  "name": "attachment.ssjj_shield.shield_muzzle.name",
+  "tooltip": "attachment.ssjj_shield.shield_muzzle.desc",
+  "display": "ssjj_shield:shield_muzzle_display",
+  "data": "ssjj_shield:shield_muzzle_data",
+  "type": "muzzle",
+  "sort": 164
+}

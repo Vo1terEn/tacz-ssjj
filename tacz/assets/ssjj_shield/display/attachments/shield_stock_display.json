@@ -1,0 +1,7 @@
+{
+  "model": "ssjj_shield:attachment/shield_attachment_empty_geo",
+  "texture": "ssjj_shield:attachment/slot/shield_stock",
+  "slot": "ssjj_shield:attachment/slot/shield_stock",
+  "show_muzzle": true,
+  "show_mount": false
+}

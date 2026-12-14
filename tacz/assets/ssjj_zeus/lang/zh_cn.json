@@ -28,5 +28,7 @@
   "attachment.ssjj_zeus.thunder_shock_grip.name": "雷霆感电握把",
   "attachment.ssjj_zeus.thunder_shock_grip.desc": "提高能量属性，增强感电增伤。",
   "skill.ssjj_zeus.shock.name": "感电",
-  "skill.ssjj_zeus.shock.desc": "【雷霆能量】闪电链命中后施加5秒感电，受到宙斯之手的伤害提高15%（专属握把30%），重复命中刷新持续时间，不叠加。闪电链命中已感电目标时，回复【宙斯降临】20%恢复进度（8秒）；首次施加不回复。"
+  "skill.ssjj_zeus.shock.desc": "【雷霆能量】闪电链命中后施加5秒感电，受到宙斯之手的伤害提高15%（专属握把30%），重复命中刷新持续时间，不叠加。闪电链命中已感电目标时，回复【宙斯降临】20%恢复进度（8秒）；首次施加不回复。",
+  "attachment.ssjj_zeus.ultimate_stone.name": "宙斯之手 · 终极强化石",
+  "attachment.ssjj_zeus.ultimate_stone.desc": "【宙斯降临】召唤的幻影射速提高至 2 倍。"
 }

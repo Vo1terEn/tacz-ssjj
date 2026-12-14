@@ -16,6 +16,7 @@ public final class UltimateStoneRegistry {
  static {
   register(new ResourceLocation("judgfire:judgment_flame"),new ResourceLocation("judgfire:ultimate_upgrade_stone"));
   register(new ResourceLocation("eyeofpunishment:notdistinguish"),new ResourceLocation("eyeofpunishment:ultimate_stone"));
+  register(new ResourceLocation("ssjj_zeus:hand_of_zeuss2"),new ResourceLocation("ssjj_zeus:ultimate_stone"));
  }
  private UltimateStoneRegistry(){}
  /** Register every eligible gun ID. Calling again with the same binding is harmless. */

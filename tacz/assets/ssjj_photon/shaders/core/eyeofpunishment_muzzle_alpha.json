@@ -1,0 +1,108 @@
+{
+  "vertex": "ssjj_photon:eyeofpunishment_muzzle",
+  "fragment": "ssjj_photon:eyeofpunishment_muzzle",
+  "attributes": [
+    "Position",
+    "Color",
+    "UV0",
+    "UV1",
+    "UV2",
+    "Normal"
+  ],
+  "samplers": [
+    {
+      "name": "Sampler0"
+    }
+  ],
+  "uniforms": [
+    {
+      "name": "ModelViewMat",
+      "type": "matrix4x4",
+      "count": 16,
+      "values": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "ProjMat",
+      "type": "matrix4x4",
+      "count": 16,
+      "values": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "ColorModulator",
+      "type": "float",
+      "count": 4,
+      "values": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "name": "SsjjPhotonClip",
+      "type": "float",
+      "count": 4,
+      "values": [
+        0,
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "name": "SsjjPhotonOutput",
+      "type": "float",
+      "count": 4,
+      "values": [
+        0,
+        0,
+        1,
+        1
+      ]
+    }
+  ],
+  "blend": {
+    "func": "add",
+    "srcrgb": "srcalpha",
+    "dstrgb": "1-srcalpha"
+  },
+  "ssjjOriginalFiles": {
+    "eyeofpunishment:shaders/core/muzzle_alpha.json": "fc33f2a8577d3d667e3a9182afda68268b6bfbfccb24c7d01d4cc42bda69200b",
+    "eyeofpunishment:shaders/core/muzzle.vsh": "e757af7a7192a6a36d64ef34ebfab2a7c4cee9e6bf7c26cd6ebef85eb0a1b6f4",
+    "eyeofpunishment:shaders/core/muzzle.fsh": "c6ca744ae855a9f408f69396fdf9b853a47ad68e35d0f4682c11a7a77ee213ec"
+  }
+}

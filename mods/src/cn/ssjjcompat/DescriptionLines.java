@@ -21,7 +21,10 @@ public final class DescriptionLines {
                 || "ssjjparasite2:parasitic_sniper2".equals(gunId)
                 || "ssjj_zeus:hand_of_zeuss".equals(gunId)
                 || "ssjj_zeus:hand_of_zeuss1".equals(gunId)
-                || "ssjj_zeus:hand_of_zeuss2".equals(gunId)) {
+                || "ssjj_zeus:hand_of_zeuss2".equals(gunId)
+                || "ssjj_shield:shield_cannon".equals(gunId)
+                || "ssjj_shield:shield_cannon1".equals(gunId)
+                || "ssjj_shield:shield_cannon2".equals(gunId)) {
             return lines.size();
         }
         return to;

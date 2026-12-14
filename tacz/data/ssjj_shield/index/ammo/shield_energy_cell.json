@@ -1,0 +1,7 @@
+{
+  "name": "ammo.ssjj_shield.shield_energy_cell.name",
+  "tooltip": "ammo.ssjj_shield.shield_energy_cell.desc",
+  "display": "ssjj_shield:shield_energy_cell_display",
+  "stack_size": 64,
+  "sort": 114
+}

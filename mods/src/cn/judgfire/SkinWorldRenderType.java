@@ -33,15 +33,20 @@ public final class SkinWorldRenderType extends RenderType {
   static RenderType getHdr(SkinWorldFlames.Material material){return get(material,true);}
   private static RenderType get(SkinWorldFlames.Material material,boolean hdr){
     return (hdr?HDR_TYPES:TYPES).computeIfAbsent(material,m->{
-      var textures=MultiTextureStateShard.builder();for(int i=0;i<m.textures.length;i++)textures.add(new ResourceLocation(m.textures[i]),m.samplers[i].filter!=0,false);
+      var textures=MultiTextureStateShard.builder();
+      var textureIds=new ResourceLocation[m.textures.length];
+      for(int i=0;i<textureIds.length;i++){
+        textureIds[i]=new ResourceLocation(m.textures[i]);
+        textures.add(textureIds[i],m.samplers[i].filter!=0,false);
+      }
       var blend=new TransparencyStateShard("skin_source_blend",()->{
         RenderSystem.enableBlend();int src=blend(m.sourceBlend[0]),dst=blend(m.sourceBlend[1]);RenderSystem.blendFuncSeparate(src,dst,src,dst);
       },()->{RenderSystem.disableBlend();RenderSystem.defaultBlendFunc();});
       var samplers=new LayeringStateShard("skin_source_samplers",()->{
         for(int i=0;i<m.textures.length;i++){
-          var texture=Minecraft.getInstance().getTextureManager().getTexture(new ResourceLocation(m.textures[i]));
+          var texture=Minecraft.getInstance().getTextureManager().getTexture(textureIds[i]);
           SkinWorldFlames.SamplerState s=m.samplers[i];long desired=((long)s.wrapU<<32)|(s.wrapV&0xffffffffL);int id=texture.getId();
-          if(!Objects.equals(WRAPS.get(id),desired)){texture.bind();GL11.glTexParameteri(GL11.GL_TEXTURE_2D,GL11.GL_TEXTURE_WRAP_S,wrap(s.wrapU));GL11.glTexParameteri(GL11.GL_TEXTURE_2D,GL11.GL_TEXTURE_WRAP_T,wrap(s.wrapV));WRAPS.put(id,desired);}
+          Long current=WRAPS.get(id);if(current==null||current.longValue()!=desired){texture.bind();GL11.glTexParameteri(GL11.GL_TEXTURE_2D,GL11.GL_TEXTURE_WRAP_S,wrap(s.wrapU));GL11.glTexParameteri(GL11.GL_TEXTURE_2D,GL11.GL_TEXTURE_WRAP_T,wrap(s.wrapV));WRAPS.put(id,desired);}
         }
       },()->{});
       CullStateShard front=new CullStateShard(true){public void setupRenderState(){RenderSystem.enableCull();GL11.glCullFace(GL11.GL_FRONT);}public void clearRenderState(){GL11.glCullFace(GL11.GL_BACK);RenderSystem.disableCull();}};

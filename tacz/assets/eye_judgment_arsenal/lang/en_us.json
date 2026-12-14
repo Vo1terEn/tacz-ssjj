@@ -54,5 +54,6 @@
   "death.ssjj.dark_liberation.prefix": "[Absolute Liberation] ",
   "death.ssjj.dark_liberation": "%1$s was engulfed by the crystal core unleashed from %2$s's Dark Crystal.",
   "death.ssjj.ares_missile.prefix": "[Ares Bombardment] ",
-  "death.ssjj.ares_missile": "%1$s was blasted by a homing missile from %2$s's Ares Shoulder Cannon."
+  "death.ssjj.ares_missile": "%1$s was blasted by a homing missile from %2$s's Ares Shoulder Cannon.",
+  "item.eye_judgment_arsenal.shield_cannon_fragment": "Energy Defender Fragment"
 }

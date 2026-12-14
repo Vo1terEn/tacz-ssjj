@@ -1,0 +1,8 @@
+{
+  "name": "attachment.ssjj_shield.shield_stock.name",
+  "tooltip": "attachment.ssjj_shield.shield_stock.desc",
+  "display": "ssjj_shield:shield_stock_display",
+  "data": "ssjj_shield:shield_stock_data",
+  "type": "stock",
+  "sort": 166
+}

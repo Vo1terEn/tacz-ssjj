@@ -54,5 +54,6 @@
   "death.ssjj.dark_liberation.prefix": "【绝·力量解放】",
   "death.ssjj.dark_liberation": "%1$s 被 %2$s 的黯水晶解放时迸发的晶核冲击吞没。",
   "death.ssjj.ares_missile.prefix": "【战神轰击】",
-  "death.ssjj.ares_missile": "%1$s 被 %2$s 的阿瑞斯肩炮发射的追踪导弹轰落。"
+  "death.ssjj.ares_missile": "%1$s 被 %2$s 的阿瑞斯肩炮发射的追踪导弹轰落。",
+  "item.eye_judgment_arsenal.shield_cannon_fragment": "能量防卫者碎片"
 }

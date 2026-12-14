@@ -6,6 +6,7 @@ var Jump=Java.type('org.objectweb.asm.tree.JumpInsnNode');
 var Label=Java.type('org.objectweb.asm.tree.LabelNode');
 var Insn=Java.type('org.objectweb.asm.tree.InsnNode');
 var API='cn/ssjjparasite2/client/ParasiteCannon';
+var DamagePair='Lcom/tacz/guns/resource/pojo/data/gun/ExtraDamage$DistanceDamagePair;';
 function shootQueries(node){
  var ammo=0,consume=0;
  for(var j=0;j<node.methods.size();j++){
@@ -35,10 +36,18 @@ function damage(node){
  var changed=0;
  for(var j=0;j<node.methods.size();j++){
   var m=node.methods.get(j);if(m.name!=='getDamage'||m.desc!=='(Lnet/minecraft/world/phys/Vec3;)F')continue;
-  for(var it=m.instructions.iterator();it.hasNext();){var c=it.next();
-   if(!(c instanceof Call)||c.owner!=='com/tacz/guns/resource/pojo/data/gun/ExtraDamage$DistanceDamagePair'||c.name!=='getDamage'||c.desc!=='()F')continue;
-   m.instructions.insertBefore(c,new Var(O.ALOAD,0));c.setOpcode(O.INVOKESTATIC);c.owner=API;c.name='distanceDamage';c.desc='(Lcom/tacz/guns/resource/pojo/data/gun/ExtraDamage$DistanceDamagePair;Lcom/tacz/guns/entity/EntityKineticBullet;)F';c.itf=false;changed++;
-  }m.maxStack+=1;
+  for each (var call in m.instructions.toArray()){
+   if(!(call instanceof Call)||call.getOpcode()!==O.INVOKEVIRTUAL||
+      'L'+call.owner+';'!==DamagePair||call.name!=='getDamage'||call.desc!=='()F')continue;
+   // Tweaks applies its modifiers to the native getDamage() result.
+   var prepare=new List();
+   prepare.add(new Var(O.ALOAD,0));
+   prepare.add(new Call(O.INVOKESTATIC,'cn/ssjjparasite2/client/ParasiteDamagePair','forProjectile',
+      '('+DamagePair+'Lcom/tacz/guns/entity/EntityKineticBullet;)'+DamagePair,false));
+   m.instructions.insertBefore(call,prepare);
+   changed++;
+  }
+  m.maxStack+=1;
  }
  if(changed!==1)throw new Error('Unsupported Parasite bullet damage layout');return node;
 }

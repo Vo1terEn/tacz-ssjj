@@ -1,0 +1,8 @@
+{
+  "name": "gun.ssjj_shield.shield_cannon.name",
+  "display": "ssjj_shield:shield_cannon_display",
+  "data": "ssjj_shield:shield_cannon_data",
+  "type": "pistol",
+  "sort": 180,
+  "tooltip": "gun.ssjj_shield.shield_cannon.desc"
+}

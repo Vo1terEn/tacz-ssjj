@@ -4,7 +4,8 @@
     "^ssjj_zeus:.*$",
     "^ssjj_hyper:.*$",
     "^ssjj_ares:.*$",
-    "^ssjj_dark:.*$"
+    "^ssjj_dark:.*$",
+    "^ssjj_shield:.*$"
   ],
   "blacklist": []
 }

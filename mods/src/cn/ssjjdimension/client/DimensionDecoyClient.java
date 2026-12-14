@@ -1,5 +1,6 @@
 package cn.ssjjdimension.client;
 
+import cn.ssjjcompat.photon.PhotonGhosts;
 import cn.ssjjdimension.DimensionDecoyNetwork;
 
 import com.google.gson.Gson;
@@ -11,6 +12,7 @@ import java.util.*;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.player.*;
+import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.resources.*;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -128,17 +130,28 @@ public final class DimensionDecoyClient {
    RenderSystem.enableBlend();gui.blit(hud("overload"),0,0,0,0,560,115,560,115);gui.pose().popPose();
   }
  }
- @SubscribeEvent public static void render(RenderLevelStageEvent e){
-  if(e.getStage()!=RenderLevelStageEvent.Stage.AFTER_PARTICLES)return;world();if(world==null)return;
-  var mc=Minecraft.getInstance();var camera=e.getCamera().getPosition();var buffers=mc.renderBuffers().bufferSource();
-  var pose=e.getPoseStack();boolean renderedGhost=false;
+ private static boolean renderGhosts(RenderLevelStageEvent e,MultiBufferSource buffers){
+  var mc=Minecraft.getInstance();var camera=e.getCamera().getPosition();var pose=e.getPoseStack();
+  boolean renderedGhost=false;
   for(var g:GHOSTS.values()){
    Vec3 p=g.message().position();if(camera.distanceToSqr(p)>96*96)continue;
    // Native PlayerRenderer supplies the skin, clothes, armor and TaCZ held-gun pose together.
-   // No manual translucent model or separate renderStatic weapon transform.
    mc.getEntityRenderDispatcher().render(g.player(),p.x-camera.x,p.y-camera.y,p.z-camera.z,g.message().yaw(),0,pose,buffers,mc.getEntityRenderDispatcher().getPackedLightCoords(g.player(),0));renderedGhost=true;
   }
-  if(renderedGhost)buffers.endBatch();
+  return renderedGhost;
+ }
+ @SubscribeEvent public static void render(RenderLevelStageEvent e){
+  if(e.getStage()==RenderLevelStageEvent.Stage.AFTER_ENTITIES){
+   if(!GHOSTS.isEmpty()&&PhotonGhosts.active()){
+    world();
+    if(world!=null&&!GHOSTS.isEmpty())PhotonGhosts.render(buffers->renderGhosts(e,buffers));
+   }
+   return;
+  }
+  if(e.getStage()!=RenderLevelStageEvent.Stage.AFTER_PARTICLES)return;world();if(world==null)return;
+  var mc=Minecraft.getInstance();var camera=e.getCamera().getPosition();var buffers=mc.renderBuffers().bufferSource();
+  var pose=e.getPoseStack();
+  if(!GHOSTS.isEmpty()&&!PhotonGhosts.active()&&renderGhosts(e,buffers))buffers.endBatch();
   if(effect==null)return;
   var right=e.getCamera().rotation().transform(new Vector3f(1,0,0));var up=e.getCamera().rotation().transform(new Vector3f(0,1,0));
   for(var v:OVERLOAD.values()){

@@ -1,0 +1,8 @@
+{
+  "name": "attachment.ssjj_zeus.ultimate_stone.name",
+  "tooltip": "attachment.ssjj_zeus.ultimate_stone.desc",
+  "type": "laser",
+  "sort": 197,
+  "display": "ssjj_zeus:ultimate_stone_display",
+  "data": "ssjj_zeus:ultimate_stone_data"
+}
