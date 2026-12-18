@@ -1,5 +1,5 @@
 {
-  "version": "1.1.56",
+  "version": "1.1.57",
   "files": {
     "patches/ares_accessory_config_20261119/PatchAresAccessoryConfig.java": {
       "sha256": "9cf8c8752bb859fc72d57e7af58034f30e563482ef1da1592b94d57849a58ad1",
@@ -372,8 +372,8 @@
       "origin": "jar!/coremods/shield_muzzle_ammo.js"
     },
     "resources/coremods/shield_muzzle_launch.js": {
-      "sha256": "0fb96ed199a5d590289010450406764e4a96d935ab94b02012a70c374edb4d63",
-      "origin": "jar!/coremods/shield_muzzle_launch.js"
+      "sha256": "d3a2e9c5ba01228978a7b5dd4d9c34d297594fb14c033038fccca12cf3cdd2b7",
+      "origin": "dev/src/main/resources/coremods/shield_muzzle_launch.js"
     },
     "resources/coremods/shield_progression.js": {
       "sha256": "021a1679452e69d5554b3fb959ae82d3db8a58c56bffaa6d89a9c562db628692",
@@ -408,11 +408,11 @@
       "origin": "jar!/META-INF/licenses/GPL-3.0/LICENSE"
     },
     "resources/META-INF/MANIFEST.MF": {
-      "sha256": "24c66d8ac76373c1c080e37d9ef6472172eef9a56c670c093e74e17022febdfb",
+      "sha256": "03ea99f9472ae1f88457ce5483f23defedf5e7c684f22893c470e14b0c41e645",
       "origin": "jar!/META-INF/MANIFEST.MF"
     },
     "resources/META-INF/mods.toml": {
-      "sha256": "bfc1947985aee0e3e856d335e1ca2a74a78920d6c84a647490de3d31c0dd8c7d",
+      "sha256": "df1fb1db76562147a52b9db6b04e396d5ca92ed7c15f2727bb31032d9593f6eb",
       "origin": "jar!/META-INF/mods.toml"
     },
     "resources/META-INF/services/cpw.mods.modlauncher.api.ITransformationService": {
@@ -3518,9 +3518,9 @@
       "runtime_class_sha256": "e1f3bc8891312c6e195a503186c82439731f0b034c5272a9230b18ecb9c67251"
     },
     "src/cn/ssjjshield/ShieldMuzzle.java": {
-      "sha256": "16c7444d71ae752953fc3c6145469980b6cbe19f70bc1af6a3db2d0de8d3b1be",
-      "origin": "shield_cannon_floating_20261206/src/cn/ssjjshield/ShieldMuzzle.java",
-      "runtime_class_sha256": "fe46bb5bf892e1ba51f4dcc8ae1df5a7138feae6c55bca909f90284fe3aad162"
+      "sha256": "d7fc4663faee524a14d900771f213d3aad80a02e470699d76684875f181cbba2",
+      "origin": "dev/src/main/java/cn/ssjjshield/ShieldMuzzle.java",
+      "runtime_class_sha256": "212fefdeea9735f761bcb02bcca68260c349108a04a2de3ddc3b42a5fdbd870e"
     },
     "src/cn/ssjjshield/ShieldMuzzleAmmo.java": {
       "sha256": "0f71059ba1bc432df965ba278e3cde25732867e2a02e71fdf5e49b05ae0225d3",

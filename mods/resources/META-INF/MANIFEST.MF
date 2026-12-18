@@ -1,4 +1,4 @@
 Manifest-Version: 1.0
-Implementation-Version: 1.1.56
+Implementation-Version: 1.1.57
 MixinConfigs: ssjj_zeus_shock.mixins.json
 

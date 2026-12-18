@@ -68,12 +68,12 @@ public final class ShieldMuzzle {
     }
 
     /** A native ray clip tests entry faces. At launch the muzzle may already overlap a target. */
-    public static Optional<Vec3> clipInitial(AABB bounds, Vec3 start, Vec3 end, Projectile projectile) {
+    public static Optional<Vec3> clipInitial(AABB bounds, Optional<Vec3> hit, Vec3 start, Vec3 end, Projectile projectile) {
         if (projectile instanceof EntityKineticBullet bullet && bullet.tickCount <= 1 && isShieldRound(bullet)
             && start.distanceToSqr(end) > 1e-8 && bounds.contains(start)) {
             return Optional.of(start);
         }
-        return bounds.clip(start, end);
+        return hit;
     }
 
     /** TaCZ substitutes its water drag even when the gunpack sets friction to zero. */

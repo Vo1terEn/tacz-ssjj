@@ -1,5 +1,5 @@
 {
-  "version": "1.1.56",
+  "version": "1.1.57",
   "files": {
     "assets/eye_judgment_arsenal/config/screen.json": {
       "sha256": "794d407a02c392699dde3f1edff161df226d0b82954327103e3a59ce6d5b06f2",
@@ -78,7 +78,7 @@
       "origin": "dev/src/main/resources/assets/eyeofpunishment/display/guns/notdistinguish_timetravel_display.json"
     },
     "assets/eyeofpunishment/gunpack_info.json": {
-      "sha256": "54255b62a14200b3034e152e7e7eb9afbec45eb6da7ac5de75194f4dfe4cf0a3",
+      "sha256": "03174d4815bc0dcacabd86126089793f3000aa00fa1994eccc594c5835865de9",
       "origin": "dev/src/main/resources/assets/eyeofpunishment/gunpack_info.json"
     },
     "assets/eyeofpunishment/lang/en_us.json": {
@@ -182,7 +182,7 @@
       "origin": "dev/src/main/resources/assets/judgfire/display/guns/judgment_flame_tier1_display.json"
     },
     "assets/judgfire/gunpack_info.json": {
-      "sha256": "c1b9b1b9a91c7ee8eb09f77b6e06f64c83c789480690277a3df633bd897e4792",
+      "sha256": "0d762229fadf7edc437f056ba2780819a8c28cda715236565a625b71ada9dca8",
       "origin": "dev/src/main/resources/assets/judgfire/gunpack_info.json"
     },
     "assets/judgfire/lang/en_us.json": {
@@ -334,7 +334,7 @@
       "origin": "dev/src/main/resources/assets/ssjj_dark/display/guns/darkdiamond_pure_display.json"
     },
     "assets/ssjj_dark/gunpack_info.json": {
-      "sha256": "d1d9caaf291239303c895311d7298ed0df53385c60b25e899e7212dbe044cc47",
+      "sha256": "6c04d37586a0bc52892cae138d2799375d03329a19b753d05354f91e85d7e2e9",
       "origin": "dev/src/main/resources/assets/ssjj_dark/gunpack_info.json"
     },
     "assets/ssjj_dark/lang/en_us.json": {
@@ -454,7 +454,7 @@
       "origin": "dev/src/main/resources/assets/ssjj_dimension/display/guns/dimension_star_royal_display.json"
     },
     "assets/ssjj_dimension/gunpack_info.json": {
-      "sha256": "dfcaa7cf01c3ef9708ed8c764fd4d5f67bda44892cc39059e3b425961d26cf9d",
+      "sha256": "12a6bac1af7779207e38e61ee0f4f4883024ad349eeb3d786c63f009c9f8d24b",
       "origin": "dev/src/main/resources/assets/ssjj_dimension/gunpack_info.json"
     },
     "assets/ssjj_dimension/lang/en_us.json": {
@@ -584,7 +584,7 @@
       "origin": "dev/src/main/resources/assets/ssjj_hyper/display/guns/hyper_revolver_totem_display.json"
     },
     "assets/ssjj_hyper/gunpack_info.json": {
-      "sha256": "2a58af610524fbe89384af28c53f5206a785882ba9f7e95e98dd21e444cac6a4",
+      "sha256": "43ad34ed9a5c7d239f7035fefd46d17c7ef2a48757fbbd6d4e617cc3392d8f04",
       "origin": "dev/src/main/resources/assets/ssjj_hyper/gunpack_info.json"
     },
     "assets/ssjj_hyper/lang/en_us.json": {
@@ -860,7 +860,7 @@
       "origin": "dev/src/main/resources/assets/ssjj_shield/display/guns/shield_cannon_ship_display.json"
     },
     "assets/ssjj_shield/gunpack_info.json": {
-      "sha256": "605d402f12c34dad15e2c30c17461b9c541b031b7853756f85cb64d322dbaaef",
+      "sha256": "3bf3521bc76061ef287c899849f811cdc37fcdbeafd06105c8d6188131e11e26",
       "origin": "dev/src/main/resources/assets/ssjj_shield/gunpack_info.json"
     },
     "assets/ssjj_shield/lang/en_us.json": {
@@ -884,7 +884,7 @@
       "origin": "dev/src/main/resources/assets/ssjj_workbench/display/blocks/rongguang.json"
     },
     "assets/ssjj_workbench/gunpack_info.json": {
-      "sha256": "b414eaf707db43c531ee6aab58c73cabe9b10e8bc16de37e871baac97f6c61a5",
+      "sha256": "59594dac49f2a21c9361c6b0b83f0be89872264beadc895c146b8ff8329a41ce",
       "origin": "dev/src/main/resources/assets/ssjj_workbench/gunpack_info.json"
     },
     "assets/ssjj_workbench/lang/en_us.json": {
@@ -964,7 +964,7 @@
       "origin": "dev/src/main/resources/assets/ssjj_zeus/display/guns/hand_of_zeuss_lava_display.json"
     },
     "assets/ssjj_zeus/gunpack_info.json": {
-      "sha256": "943b7120bbf6ea97c5c991280072bcec9fc6efa1ba48646b440d0121da2d831d",
+      "sha256": "e308a79e19f7c34bf3aa2e0df7b903e4a099b89ea7b5aca5d13a73385460f708",
       "origin": "dev/src/main/resources/assets/ssjj_zeus/gunpack_info.json"
     },
     "assets/ssjj_zeus/lang/en_us.json": {
@@ -1060,7 +1060,7 @@
       "origin": "dev/src/main/resources/assets/ssjjparasite2/display/guns/parasitic_sniper_ship_display.json"
     },
     "assets/ssjjparasite2/gunpack_info.json": {
-      "sha256": "babbb149b104b05a981b0eda69e5b3aac71d1c6b1c5c50a1642cd3ad711f2da8",
+      "sha256": "938dda37492dba5e41a87b7f3599ee012ab82c078d8ea8667fec597b73647c8d",
       "origin": "dev/src/main/resources/assets/ssjjparasite2/gunpack_info.json"
     },
     "assets/ssjjparasite2/lang/en_us.json": {
@@ -1104,7 +1104,7 @@
       "origin": "dev/src/main/resources/assets/ssjjrpg/display/attachments/creative_upgrade_stone_display.json"
     },
     "assets/ssjjrpg/gunpack_info.json": {
-      "sha256": "b414eaf707db43c531ee6aab58c73cabe9b10e8bc16de37e871baac97f6c61a5",
+      "sha256": "59594dac49f2a21c9361c6b0b83f0be89872264beadc895c146b8ff8329a41ce",
       "origin": "dev/src/main/resources/assets/ssjjrpg/gunpack_info.json"
     },
     "assets/ssjjrpg/item_presentation.json": {

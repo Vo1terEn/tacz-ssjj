@@ -52,9 +52,25 @@ function shieldInitialEntityClip(method) {
         }
     }
     if (original === null) throw 'TaCZ entity hitbox clip was not found';
-    method.instructions.insertBefore(original, new Var(O.ALOAD, 0));
-    method.instructions.set(original, new Call(O.INVOKESTATIC, HELPER, 'clipInitial',
-        '(L' + AABB + ';' + VEC + VEC + PROJECTILE + ')Ljava/util/Optional;', false));
+    // TaCZ:Accel redirects AABB.clip. Keep that invocation and use its result.
+    // Capture the actual segment and box without relying on TaCZ's local slots.
+    var start = method.maxLocals;
+    var end = start + 1;
+    method.maxLocals += 2;
+    var before = new Insns();
+    before.add(new Var(O.ASTORE, end));
+    before.add(new Var(O.ASTORE, start));
+    before.add(new Insn(O.DUP));
+    before.add(new Var(O.ALOAD, start));
+    before.add(new Var(O.ALOAD, end));
+    method.instructions.insertBefore(original, before);
+    var after = new Insns();
+    after.add(new Var(O.ALOAD, start));
+    after.add(new Var(O.ALOAD, end));
+    after.add(new Var(O.ALOAD, 0));
+    after.add(new Call(O.INVOKESTATIC, HELPER, 'clipInitial',
+        '(L' + AABB + ';Ljava/util/Optional;' + VEC + VEC + PROJECTILE + ')Ljava/util/Optional;', false));
+    method.instructions.insert(original, after);
     var prefix = new Insns();
     var fresh = new Label();
     prefix.add(new Var(O.ALOAD, 0));
@@ -66,7 +82,7 @@ function shieldInitialEntityClip(method) {
     prefix.add(fresh);
     prefix.add(new Frame(O.F_SAME, 0, null, 0, null));
     method.instructions.insert(prefix);
-    method.maxStack = Math.max(method.maxStack, 4);
+    method.maxStack += 2;
     return method;
 }
 
