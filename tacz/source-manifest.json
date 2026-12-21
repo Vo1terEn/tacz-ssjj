@@ -1,5 +1,5 @@
 {
-  "version": "1.1.57",
+  "version": "1.1.58",
   "files": {
     "assets/eye_judgment_arsenal/config/screen.json": {
       "sha256": "794d407a02c392699dde3f1edff161df226d0b82954327103e3a59ce6d5b06f2",
@@ -78,7 +78,7 @@
       "origin": "dev/src/main/resources/assets/eyeofpunishment/display/guns/notdistinguish_timetravel_display.json"
     },
     "assets/eyeofpunishment/gunpack_info.json": {
-      "sha256": "03174d4815bc0dcacabd86126089793f3000aa00fa1994eccc594c5835865de9",
+      "sha256": "f8948df1fc388b80a2238901711e606e30b44ddc6f9c84e76865c86d4c4186a9",
       "origin": "dev/src/main/resources/assets/eyeofpunishment/gunpack_info.json"
     },
     "assets/eyeofpunishment/lang/en_us.json": {
@@ -182,7 +182,7 @@
       "origin": "dev/src/main/resources/assets/judgfire/display/guns/judgment_flame_tier1_display.json"
     },
     "assets/judgfire/gunpack_info.json": {
-      "sha256": "0d762229fadf7edc437f056ba2780819a8c28cda715236565a625b71ada9dca8",
+      "sha256": "7682c2598c67f7b126d9c6347f53579bd84ed227739d007fa5e0fc41d393c17c",
       "origin": "dev/src/main/resources/assets/judgfire/gunpack_info.json"
     },
     "assets/judgfire/lang/en_us.json": {
@@ -334,7 +334,7 @@
       "origin": "dev/src/main/resources/assets/ssjj_dark/display/guns/darkdiamond_pure_display.json"
     },
     "assets/ssjj_dark/gunpack_info.json": {
-      "sha256": "6c04d37586a0bc52892cae138d2799375d03329a19b753d05354f91e85d7e2e9",
+      "sha256": "958fa8ab35d1945695fbbded580fe8e06b4ef54bf0c3ca1bb99012fc680484da",
       "origin": "dev/src/main/resources/assets/ssjj_dark/gunpack_info.json"
     },
     "assets/ssjj_dark/lang/en_us.json": {
@@ -454,7 +454,7 @@
       "origin": "dev/src/main/resources/assets/ssjj_dimension/display/guns/dimension_star_royal_display.json"
     },
     "assets/ssjj_dimension/gunpack_info.json": {
-      "sha256": "12a6bac1af7779207e38e61ee0f4f4883024ad349eeb3d786c63f009c9f8d24b",
+      "sha256": "f1530b7abfdb4de9cd600afd568d99b88c8c56dadca348a1f43a432b7e78e0eb",
       "origin": "dev/src/main/resources/assets/ssjj_dimension/gunpack_info.json"
     },
     "assets/ssjj_dimension/lang/en_us.json": {
@@ -584,7 +584,7 @@
       "origin": "dev/src/main/resources/assets/ssjj_hyper/display/guns/hyper_revolver_totem_display.json"
     },
     "assets/ssjj_hyper/gunpack_info.json": {
-      "sha256": "43ad34ed9a5c7d239f7035fefd46d17c7ef2a48757fbbd6d4e617cc3392d8f04",
+      "sha256": "4b85bbcaa3a4aa121a3973143a43861fefd9acdf1fa1bb39a41574bcc447bf72",
       "origin": "dev/src/main/resources/assets/ssjj_hyper/gunpack_info.json"
     },
     "assets/ssjj_hyper/lang/en_us.json": {
@@ -860,7 +860,7 @@
       "origin": "dev/src/main/resources/assets/ssjj_shield/display/guns/shield_cannon_ship_display.json"
     },
     "assets/ssjj_shield/gunpack_info.json": {
-      "sha256": "3bf3521bc76061ef287c899849f811cdc37fcdbeafd06105c8d6188131e11e26",
+      "sha256": "c44e506f3d476d460809125cf5537fb7d982e2ef88942e4f0af8bee28a15ca84",
       "origin": "dev/src/main/resources/assets/ssjj_shield/gunpack_info.json"
     },
     "assets/ssjj_shield/lang/en_us.json": {
@@ -884,7 +884,7 @@
       "origin": "dev/src/main/resources/assets/ssjj_workbench/display/blocks/rongguang.json"
     },
     "assets/ssjj_workbench/gunpack_info.json": {
-      "sha256": "59594dac49f2a21c9361c6b0b83f0be89872264beadc895c146b8ff8329a41ce",
+      "sha256": "1dab76f4e78ed81298a0b6e893c294588d6a7b7491779020ca4b3d03bf7d85fb",
       "origin": "dev/src/main/resources/assets/ssjj_workbench/gunpack_info.json"
     },
     "assets/ssjj_workbench/lang/en_us.json": {
@@ -964,7 +964,7 @@
       "origin": "dev/src/main/resources/assets/ssjj_zeus/display/guns/hand_of_zeuss_lava_display.json"
     },
     "assets/ssjj_zeus/gunpack_info.json": {
-      "sha256": "e308a79e19f7c34bf3aa2e0df7b903e4a099b89ea7b5aca5d13a73385460f708",
+      "sha256": "dbaf10ffd2da21950c0ab9ad359023b8e43b9c9988e44c06fece90f3d03ab9b7",
       "origin": "dev/src/main/resources/assets/ssjj_zeus/gunpack_info.json"
     },
     "assets/ssjj_zeus/lang/en_us.json": {
@@ -1060,7 +1060,7 @@
       "origin": "dev/src/main/resources/assets/ssjjparasite2/display/guns/parasitic_sniper_ship_display.json"
     },
     "assets/ssjjparasite2/gunpack_info.json": {
-      "sha256": "938dda37492dba5e41a87b7f3599ee012ab82c078d8ea8667fec597b73647c8d",
+      "sha256": "d1166b50235f6cc5c8c8576d80af7314924dffdd547547650428abaed60929fa",
       "origin": "dev/src/main/resources/assets/ssjjparasite2/gunpack_info.json"
     },
     "assets/ssjjparasite2/lang/en_us.json": {
@@ -1104,7 +1104,7 @@
       "origin": "dev/src/main/resources/assets/ssjjrpg/display/attachments/creative_upgrade_stone_display.json"
     },
     "assets/ssjjrpg/gunpack_info.json": {
-      "sha256": "59594dac49f2a21c9361c6b0b83f0be89872264beadc895c146b8ff8329a41ce",
+      "sha256": "1dab76f4e78ed81298a0b6e893c294588d6a7b7491779020ca4b3d03bf7d85fb",
       "origin": "dev/src/main/resources/assets/ssjjrpg/gunpack_info.json"
     },
     "assets/ssjjrpg/item_presentation.json": {
@@ -1112,11 +1112,11 @@
       "origin": "dev/src/main/resources/assets/ssjjrpg/item_presentation.json"
     },
     "assets/ssjjrpg/lang/en_us.json": {
-      "sha256": "27e6372f1d79f84924e7a39e88e2ee799eb7b54fddd13b68e99316923ad0b4e5",
+      "sha256": "b72d4bb418f8196795dedab3457d93ffb9e9d1b4b09367d7b41ac78a2ad5e04a",
       "origin": "dev/src/main/resources/assets/ssjjrpg/lang/en_us.json"
     },
     "assets/ssjjrpg/lang/zh_cn.json": {
-      "sha256": "f53f9c8c8918e1f9f6de8c8662cf4d63d1da4fc9ae94123072aedb6beb1c7d7d",
+      "sha256": "85215d0eb9218f288cbe97309f669a059c035dc5e906c74c1b089c7d33c6309d",
       "origin": "dev/src/main/resources/assets/ssjjrpg/lang/zh_cn.json"
     },
     "data/curios/tags/items/back.json": {
@@ -2494,6 +2494,82 @@
     "data/tacz/recipe_filters/default.json": {
       "sha256": "dd170aed8edc3c4e2b88b903537405e58aacb4f44e6bd82e184df254e6a37bd7",
       "origin": "dev/src/main/resources/data/tacz/recipe_filters/default.json"
+    },
+    "assets/minecraft/atlases/blocks.json": {
+      "sha256": "e68a5a9ccfd1eb3fca16dfb6e2683bcac327bae44aa875d1e9ac38998f0a41d0",
+      "origin": "dev/src/main/resources/assets/minecraft/atlases/blocks.json"
+    },
+    "assets/ssjjrpg/blockstates/rebirth_gate.json": {
+      "sha256": "9167823c222442741af5bdfebc326ee0503fbf7bcd8d5a324c188a8fa97602c2",
+      "origin": "dev/src/main/resources/assets/ssjjrpg/blockstates/rebirth_gate.json"
+    },
+    "assets/ssjjrpg/blockstates/rebirth_lift.json": {
+      "sha256": "d6a14f22cdbef59955c60194065f933c4d1de827deb20c00670cb0c0ceb60e67",
+      "origin": "dev/src/main/resources/assets/ssjjrpg/blockstates/rebirth_lift.json"
+    },
+    "assets/ssjjrpg/blockstates/rebirth_panel.json": {
+      "sha256": "d6a14f22cdbef59955c60194065f933c4d1de827deb20c00670cb0c0ceb60e67",
+      "origin": "dev/src/main/resources/assets/ssjjrpg/blockstates/rebirth_panel.json"
+    },
+    "assets/ssjjrpg/blockstates/rebirth_trim.json": {
+      "sha256": "d6a14f22cdbef59955c60194065f933c4d1de827deb20c00670cb0c0ceb60e67",
+      "origin": "dev/src/main/resources/assets/ssjjrpg/blockstates/rebirth_trim.json"
+    },
+    "assets/ssjjrpg/models/block/rebirth_gate.json": {
+      "sha256": "699822fb182e9c38b8c93f5cc19ee1c9be732f167e5ba3b0097fb44ac603cde1",
+      "origin": "dev/src/main/resources/assets/ssjjrpg/models/block/rebirth_gate.json"
+    },
+    "assets/ssjjrpg/models/block/rebirth_panel.json": {
+      "sha256": "a1fc1dfd261ee2c002b7f68ba8c31818c3ab2e05572247110bcb637fe05c2f00",
+      "origin": "dev/src/main/resources/assets/ssjjrpg/models/block/rebirth_panel.json"
+    },
+    "assets/ssjjrpg/models/item/rebirth_pass.json": {
+      "sha256": "19b83004a562bbb94b14456984133266bbf32b977caef5a74106c93d61617ba8",
+      "origin": "dev/src/main/resources/assets/ssjjrpg/models/item/rebirth_pass.json"
+    },
+    "assets/ssjjrpg/shaders/core/rebirth_effect.fsh": {
+      "sha256": "1930a524a511f11432faa089eec5c43fd7b52d87a4d8dcd6a9ec327244306452",
+      "origin": "dev/src/main/resources/assets/ssjjrpg/shaders/core/rebirth_effect.fsh"
+    },
+    "assets/ssjjrpg/shaders/core/rebirth_effect.json": {
+      "sha256": "4924bba37a3cd6ec6909c021c16fe712bcabdff4d7f9db8e78dd504154e84058",
+      "origin": "dev/src/main/resources/assets/ssjjrpg/shaders/core/rebirth_effect.json"
+    },
+    "assets/ssjjrpg/shaders/core/rebirth_effect.vsh": {
+      "sha256": "c2d8f3b72d0cc11f6de6dacc3436dbaca3ddb22fe30991bed113a07fee24e86f",
+      "origin": "dev/src/main/resources/assets/ssjjrpg/shaders/core/rebirth_effect.vsh"
+    },
+    "assets/ssjjrpg/shaders/core/rebirth_scene.fsh": {
+      "sha256": "551024d8709b20a655161510d84c183a41c34b587a22c51cde56ef8bab68e65f",
+      "origin": "dev/src/main/resources/assets/ssjjrpg/shaders/core/rebirth_scene.fsh"
+    },
+    "assets/ssjjrpg/shaders/core/rebirth_scene.json": {
+      "sha256": "214531c37e59e088faa710ead79781eaccaff50b9b23373532fbec09d046ef52",
+      "origin": "dev/src/main/resources/assets/ssjjrpg/shaders/core/rebirth_scene.json"
+    },
+    "assets/ssjjrpg/shaders/core/rebirth_scene.vsh": {
+      "sha256": "46c0dda21eb0a4208f9fa8f79497c460926410b7ae027ec1c3f86410ded1902f",
+      "origin": "dev/src/main/resources/assets/ssjjrpg/shaders/core/rebirth_scene.vsh"
+    },
+    "data/ssjjrpg/dimension/rebirth.json": {
+      "sha256": "98da0bf9b2704be1295bc356ae344ca518ffdee599d2748cce78a81b82fbb088",
+      "origin": "dev/src/main/resources/data/ssjjrpg/dimension/rebirth.json"
+    },
+    "data/ssjjrpg/dimension_type/rebirth.json": {
+      "sha256": "8c44bde18f781e8370038116d5bf1508f8c2ce0c8221f299428d83e74cc6bfee",
+      "origin": "dev/src/main/resources/data/ssjjrpg/dimension_type/rebirth.json"
+    },
+    "data/ssjjrpg/rebirth/battle.json": {
+      "sha256": "3d5e97d8c8466536efdcd077b159413662a2dddaecdf9e7accc435a5fdeab238",
+      "origin": "dev/src/main/resources/data/ssjjrpg/rebirth/battle.json"
+    },
+    "data/ssjjrpg/rebirth/geometry.json": {
+      "sha256": "f9f324b14fa8ac3aa0ec5f35bff83dfb37c27239041a47725c62c0c4d77c4605",
+      "origin": "dev/src/main/resources/data/ssjjrpg/rebirth/geometry.json"
+    },
+    "data/ssjjrpg/recipes/rebirth_pass.json": {
+      "sha256": "4a49652b4cc4f936d5cc460b7363fce30b321a615c63ac6a0f87be809c1b2f10",
+      "origin": "dev/src/main/resources/data/ssjjrpg/recipes/rebirth_pass.json"
     }
   },
   "resources_in_release_jar": {
@@ -11080,6 +11156,1274 @@
     "assets/ssjjrpg/textures/attachment/uv/creative_upgrade_stone.png": {
       "bytes": 23286,
       "sha256": "7727170c4582feaed55dc97d023524a85b28e9a88b207f40d9a113c14117f457"
+    },
+    "assets/ssjjrpg/rebirth/b_106004_taizi_1.bin": {
+      "bytes": 29528,
+      "sha256": "499eee97ebbb3da216af3c826bd91f8533f6bf820876eebfb2f25c17240d6a6b"
+    },
+    "assets/ssjjrpg/rebirth/b_106004_taizi_2.bin": {
+      "bytes": 1304,
+      "sha256": "1709b0c2ac614433add55f9393059e4bfd440ccf1ac1adbe080ec6686a04e696"
+    },
+    "assets/ssjjrpg/rebirth/guard.bin": {
+      "bytes": 2274994,
+      "sha256": "0fe2fe832353dfbdcf65a415cc99de79804c318507d8f182078c59f63717de3e"
+    },
+    "assets/ssjjrpg/rebirth/p1.bin": {
+      "bytes": 2239655,
+      "sha256": "e697c4a1e1837faf3bb7c486c865577a83d5c9da6a66e03a94296ad8e0e81ba5"
+    },
+    "assets/ssjjrpg/rebirth/p2.bin": {
+      "bytes": 2583306,
+      "sha256": "6d552fcab402bdc04a8ed2f6ee448f2b57ab236e89f4a25944c6480b747ba904"
+    },
+    "assets/ssjjrpg/rebirth/p3.bin": {
+      "bytes": 2061291,
+      "sha256": "89d8084bbe0ee7360e7c5eb5cebe7a7bdfcad645362b121a966f65064e539a64"
+    },
+    "assets/ssjjrpg/rebirth/particles.bin": {
+      "bytes": 1699386,
+      "sha256": "7c35ec5b4fead0dac2513f8d615291094173fc9645113f60d087af365ab67a48"
+    },
+    "assets/ssjjrpg/rebirth/scene.bin": {
+      "bytes": 4544678,
+      "sha256": "7a8d57ccf6a287ab318542858195169e20854e6857855f78eefec0bf934dc9f3"
+    },
+    "assets/ssjjrpg/textures/rebirth/actor/guard.png": {
+      "bytes": 167405,
+      "sha256": "3bb2d33e1944f55f7a5091de4051c02fc88fe943381653fdb68645f906ca0de5"
+    },
+    "assets/ssjjrpg/textures/rebirth/actor/p1_0.png": {
+      "bytes": 242584,
+      "sha256": "733f9f51ff9624074dd122d2e869607f9330b7d24eaf1335737dc5937b55aff0"
+    },
+    "assets/ssjjrpg/textures/rebirth/actor/p2_0.png": {
+      "bytes": 238511,
+      "sha256": "e525c0b7bb7d29b0fec82d008564baddcc384385d25133a3463f16191cdf09f5"
+    },
+    "assets/ssjjrpg/textures/rebirth/actor/p2_1.png": {
+      "bytes": 57257,
+      "sha256": "c32c4633d6680a58bc41840207935521e1841ca2b514ad8bbad930d3b9536ba5"
+    },
+    "assets/ssjjrpg/textures/rebirth/actor/p3_0.png": {
+      "bytes": 255441,
+      "sha256": "6510f0c238aba9bbcb6d3910690484c3ad28dc1db45e0f75668e93953ad5bf7b"
+    },
+    "assets/ssjjrpg/textures/rebirth/fx/p_001fe8a7fe1108a6.png": {
+      "bytes": 24066,
+      "sha256": "001fe8a7fe1108a6f0d1f0307691a4c265eb7c994dd24e3d554ca4e9af68c139"
+    },
+    "assets/ssjjrpg/textures/rebirth/fx/p_08d80ce97a389bfe.png": {
+      "bytes": 1875,
+      "sha256": "08d80ce97a389bfe217a8c83f3e09a40094ec731f8d9c2833d47e0b401dcd943"
+    },
+    "assets/ssjjrpg/textures/rebirth/fx/p_0a5b51798303c3b6.png": {
+      "bytes": 2566,
+      "sha256": "0a5b51798303c3b68fb3740f5792f92a8ce7deb38457a5ce0feedbfb8dffb36b"
+    },
+    "assets/ssjjrpg/textures/rebirth/fx/p_0b8342fa3df31b52.png": {
+      "bytes": 13238,
+      "sha256": "0b8342fa3df31b5283813447048969445711f25dc363cc32cbd61cf431500421"
+    },
+    "assets/ssjjrpg/textures/rebirth/fx/p_0e816d722a6494c3.png": {
+      "bytes": 7379,
+      "sha256": "0e816d722a6494c311793e0b2f9b14212a98599fab5a7a56a851f4151114db13"
+    },
+    "assets/ssjjrpg/textures/rebirth/fx/p_10801e4560775781.png": {
+      "bytes": 21760,
+      "sha256": "10801e4560775781a335dab2e53a5c1b32a54dd65ad497fdcecf53c98b2ea7cf"
+    },
+    "assets/ssjjrpg/textures/rebirth/fx/p_10ac492948521f14.png": {
+      "bytes": 181,
+      "sha256": "10ac492948521f143ef60e8ee58190a4ea80ff9e973345b4236226c24af6813d"
+    },
+    "assets/ssjjrpg/textures/rebirth/fx/p_11ca850d6d8f1265.png": {
+      "bytes": 17460,
+      "sha256": "11ca850d6d8f1265ce050b9d094270fc9b13d51c531528039bfb98f92b005a83"
+    },
+    "assets/ssjjrpg/textures/rebirth/fx/p_143ff562a8cd025b.png": {
+      "bytes": 44579,
+      "sha256": "143ff562a8cd025b8ba04d8f096ba56d595f06747c2209536423b0f7cbdd502a"
+    },
+    "assets/ssjjrpg/textures/rebirth/fx/p_190e887a495adee6.png": {
+      "bytes": 15412,
+      "sha256": "190e887a495adee6a1f6fd661ce1066fcfe597316b2f812af74e6289183c5516"
+    },
+    "assets/ssjjrpg/textures/rebirth/fx/p_19bb78c4f65747d8.png": {
+      "bytes": 2278,
+      "sha256": "19bb78c4f65747d8d414ee08327eb2a6523f076c26a3780a1e399250223b70f6"
+    },
+    "assets/ssjjrpg/textures/rebirth/fx/p_1cbdf47468cfde2d.png": {
+      "bytes": 24295,
+      "sha256": "1cbdf47468cfde2d512ec60801b68931517bb8ae0ab157b09401895f45a68d29"
+    },
+    "assets/ssjjrpg/textures/rebirth/fx/p_1d1773c2296d6e45.png": {
+      "bytes": 9037,
+      "sha256": "1d1773c2296d6e455b41c0830783b2e88dbceefd75979327618c12a4e9d8579c"
+    },
+    "assets/ssjjrpg/textures/rebirth/fx/p_1dec61c8180ac2f7.png": {
+      "bytes": 15928,
+      "sha256": "1dec61c8180ac2f737db57b0b62e578aff69499e443acc6863bdf93b5576e5ae"
+    },
+    "assets/ssjjrpg/textures/rebirth/fx/p_2126e30b151c07ed.png": {
+      "bytes": 22083,
+      "sha256": "2126e30b151c07ed8590e6a1e6af0bb9caf8e1d506232080612b4d78f1f1f688"
+    },
+    "assets/ssjjrpg/textures/rebirth/fx/p_222f6abf081f19bf.png": {
+      "bytes": 12839,
+      "sha256": "222f6abf081f19bfc5337ddda39a32fe6e787dd75adcc9a5f7d95f4794f49f15"
+    },
+    "assets/ssjjrpg/textures/rebirth/fx/p_262fccf513bff187.png": {
+      "bytes": 10161,
+      "sha256": "262fccf513bff187c596cdb4d3a533a05dde0b0825f1f71c31afdb2ea6b7ad78"
+    },
+    "assets/ssjjrpg/textures/rebirth/fx/p_280528c7169d55fe.png": {
+      "bytes": 53308,
+      "sha256": "280528c7169d55fe379ce1455f657fc9d79e588c3099084eda21705ab1264a5b"
+    },
+    "assets/ssjjrpg/textures/rebirth/fx/p_2b67bde37748ec7e.png": {
+      "bytes": 6048,
+      "sha256": "2b67bde37748ec7ecdefedb6081c2058f5941a92ca144e442e2703b0284271ca"
+    },
+    "assets/ssjjrpg/textures/rebirth/fx/p_2bd9eae0ad6927eb.png": {
+      "bytes": 3133,
+      "sha256": "2bd9eae0ad6927ebe5daacfe71f2f2ae91b6acd16f5d2890b0c77d60e9349ba0"
+    },
+    "assets/ssjjrpg/textures/rebirth/fx/p_2dec742a5701a80f.png": {
+      "bytes": 24952,
+      "sha256": "2dec742a5701a80fe608b9468e12046ecf2ebce33ad97665b7fb72669bd2dc2e"
+    },
+    "assets/ssjjrpg/textures/rebirth/fx/p_2f3066891f8084a6.png": {
+      "bytes": 10047,
+      "sha256": "2f3066891f8084a691f6a83a3d094e923ee1b08a7c25efea577f53cfe63b4a19"
+    },
+    "assets/ssjjrpg/textures/rebirth/fx/p_2f85bd8620288d5d.png": {
+      "bytes": 2634,
+      "sha256": "2f85bd8620288d5d890bb298198b176b4a34980e7c35596e3cfb4979c393a971"
+    },
+    "assets/ssjjrpg/textures/rebirth/fx/p_31f757929a40b5cc.png": {
+      "bytes": 2424,
+      "sha256": "31f757929a40b5cc17cdffaf309e1527b814422be883606d68ac8b6c4e647fd1"
+    },
+    "assets/ssjjrpg/textures/rebirth/fx/p_32c2b9db3f4b57ed.png": {
+      "bytes": 7137,
+      "sha256": "32c2b9db3f4b57ed6ca2dab69564c0fe593ff0e0e1704c57d1ee9be0b6cf87e1"
+    },
+    "assets/ssjjrpg/textures/rebirth/fx/p_3734a27b216d5ed4.png": {
+      "bytes": 17274,
+      "sha256": "3734a27b216d5ed436ab42e3285c7948744fe4f3c833cce497277cbeae11533b"
+    },
+    "assets/ssjjrpg/textures/rebirth/fx/p_38fb43fbd4b07823.png": {
+      "bytes": 79,
+      "sha256": "38fb43fbd4b078237a94650903231de41f9ac8ed0c2550b3581cd41b6e9ff501"
+    },
+    "assets/ssjjrpg/textures/rebirth/fx/p_39b730711dd49d2f.png": {
+      "bytes": 12832,
+      "sha256": "39b730711dd49d2f18bd458268e2904eb14186db2870047bc060ee5bab051318"
+    },
+    "assets/ssjjrpg/textures/rebirth/fx/p_40859166f8998544.png": {
+      "bytes": 10490,
+      "sha256": "40859166f899854463f71523d329622bba7f182b010650ca051491ec932891e6"
+    },
+    "assets/ssjjrpg/textures/rebirth/fx/p_4643584f05457fdf.png": {
+      "bytes": 6826,
+      "sha256": "4643584f05457fdf38553e9948fd90fff36bcdae4ba0f7ca7d3f48a9d578218e"
+    },
+    "assets/ssjjrpg/textures/rebirth/fx/p_46885e4b46b90758.png": {
+      "bytes": 6698,
+      "sha256": "46885e4b46b90758329fdaea8304907c86e25acb1b1366e3689821f8f734e7f0"
+    },
+    "assets/ssjjrpg/textures/rebirth/fx/p_49b1a19ab059e163.png": {
+      "bytes": 9460,
+      "sha256": "49b1a19ab059e163f422bb47eb0274e3f56461feec5e1e4a688e87c380eb69dd"
+    },
+    "assets/ssjjrpg/textures/rebirth/fx/p_4b1789ff971880b8.png": {
+      "bytes": 8597,
+      "sha256": "4b1789ff971880b8108c5942ecbc2d55413d701d700556b6bc68e4e8da39e13d"
+    },
+    "assets/ssjjrpg/textures/rebirth/fx/p_4d4442ab9908b85e.png": {
+      "bytes": 4810,
+      "sha256": "4d4442ab9908b85e18a8fd5a138b77cfa0b34d08494193cdb6892cff0609f21a"
+    },
+    "assets/ssjjrpg/textures/rebirth/fx/p_4f2ef39f59d67b25.png": {
+      "bytes": 10525,
+      "sha256": "4f2ef39f59d67b25767da0cd95ffa7be92ea776a6380439be040cd7e869fe402"
+    },
+    "assets/ssjjrpg/textures/rebirth/fx/p_4f6f50914576c594.png": {
+      "bytes": 7453,
+      "sha256": "4f6f50914576c594680fda7744f37285332a4cdb5f9ba3880b206f4eaf902157"
+    },
+    "assets/ssjjrpg/textures/rebirth/fx/p_51d1be2b25a17914.png": {
+      "bytes": 6810,
+      "sha256": "51d1be2b25a17914d1a66a93a4e7e8ac6ed478c4bc77e7fb39355e95d53b8a50"
+    },
+    "assets/ssjjrpg/textures/rebirth/fx/p_53c0cbde9cec9dea.png": {
+      "bytes": 23499,
+      "sha256": "53c0cbde9cec9deaeefac038c92458e0ab849b9b2bdbc5aa4644e0e2be0f8a5c"
+    },
+    "assets/ssjjrpg/textures/rebirth/fx/p_562ef34d9dcb4a83.png": {
+      "bytes": 5466,
+      "sha256": "562ef34d9dcb4a833dcdb093079b187c577a9178625a229e2e2cf4bb7ffd19e8"
+    },
+    "assets/ssjjrpg/textures/rebirth/fx/p_56c32e00cffb4cc0.png": {
+      "bytes": 8469,
+      "sha256": "56c32e00cffb4cc08376e88e8347dbe5d77f155162c10c5bc88d40d4892a3ca0"
+    },
+    "assets/ssjjrpg/textures/rebirth/fx/p_583e0ae13e44e984.png": {
+      "bytes": 5761,
+      "sha256": "583e0ae13e44e9840ab5014331edc0ba88422d789fde9a6db6c50b147cf5e110"
+    },
+    "assets/ssjjrpg/textures/rebirth/fx/p_59b0f54ec40f874a.png": {
+      "bytes": 1833,
+      "sha256": "59b0f54ec40f874afd4b42c34fc64be8c02685249f2f46a90b0fe4ec2cafa868"
+    },
+    "assets/ssjjrpg/textures/rebirth/fx/p_5bc9d3fadab29c2d.png": {
+      "bytes": 18577,
+      "sha256": "5bc9d3fadab29c2d812895cbbf176f92b29cab4479fe2e297513940d76583114"
+    },
+    "assets/ssjjrpg/textures/rebirth/fx/p_5bec695d68b8006a.png": {
+      "bytes": 7196,
+      "sha256": "5bec695d68b8006a81b08a65608dfd1dc7ff73f131ffaf123b63c07a18c195a6"
+    },
+    "assets/ssjjrpg/textures/rebirth/fx/p_5d2a4ce4169395c6.png": {
+      "bytes": 5099,
+      "sha256": "5d2a4ce4169395c680aa43023953d793f44e542e0e923f90806113ddb6eb72a2"
+    },
+    "assets/ssjjrpg/textures/rebirth/fx/p_6888975b2e102cfb.png": {
+      "bytes": 11846,
+      "sha256": "6888975b2e102cfbbb27ece0afeb817ad1de522e19c03e0ec306ed66d607758d"
+    },
+    "assets/ssjjrpg/textures/rebirth/fx/p_6cfcb539553b89a6.png": {
+      "bytes": 61416,
+      "sha256": "6cfcb539553b89a6075b31a7dbe4d16786b994cf4377f939919df3cc30e364b8"
+    },
+    "assets/ssjjrpg/textures/rebirth/fx/p_6e2ff53fd341676b.png": {
+      "bytes": 15356,
+      "sha256": "6e2ff53fd341676b9129f9b82a591452dd3b2e3ff46252b17dce2284906e8a74"
+    },
+    "assets/ssjjrpg/textures/rebirth/fx/p_6f056a0100799343.png": {
+      "bytes": 25256,
+      "sha256": "6f056a0100799343d2ffe859a217067111baea57fcf8485933b678463bcb1ffa"
+    },
+    "assets/ssjjrpg/textures/rebirth/fx/p_716493101023e3b2.png": {
+      "bytes": 15956,
+      "sha256": "716493101023e3b2581e673f2001a67643a4a0167a41161ece3ad2a1fe9440e9"
+    },
+    "assets/ssjjrpg/textures/rebirth/fx/p_71e30cc5ff17ffad.png": {
+      "bytes": 6928,
+      "sha256": "71e30cc5ff17ffad09b97f6f04cc9c580db7249abb928d412932c0ad32e958a7"
+    },
+    "assets/ssjjrpg/textures/rebirth/fx/p_725220822fe95758.png": {
+      "bytes": 1370,
+      "sha256": "725220822fe95758d8d7ad483e283655b5df745fd6cf2767d70fd18cecabcaba"
+    },
+    "assets/ssjjrpg/textures/rebirth/fx/p_7320c1d1ef4601ea.png": {
+      "bytes": 660,
+      "sha256": "7320c1d1ef4601ea88a1b0ea9f8bd0e66e2a1f8772db781ac2e8e6d1f2cb7e18"
+    },
+    "assets/ssjjrpg/textures/rebirth/fx/p_734cd17c4e547587.png": {
+      "bytes": 8955,
+      "sha256": "734cd17c4e5475874a3c0d494949b563bcc81dc41193bb1b31edba08b95e5ca1"
+    },
+    "assets/ssjjrpg/textures/rebirth/fx/p_77c5fb31dcbb4c29.png": {
+      "bytes": 10838,
+      "sha256": "77c5fb31dcbb4c294129da94db8007d9083a004fa2c4f76b1878341ed5104048"
+    },
+    "assets/ssjjrpg/textures/rebirth/fx/p_7992c786429e6e1c.png": {
+      "bytes": 36406,
+      "sha256": "7992c786429e6e1cd41c4cc12413f9c70f001b749a01f995bc0c76e753f31ca5"
+    },
+    "assets/ssjjrpg/textures/rebirth/fx/p_799c1b0dbb2f9fa4.png": {
+      "bytes": 16807,
+      "sha256": "799c1b0dbb2f9fa4fb2a7599c20eb888285004223978338ba2e45e5205cfed7f"
+    },
+    "assets/ssjjrpg/textures/rebirth/fx/p_7a8081c5377560c8.png": {
+      "bytes": 11716,
+      "sha256": "7a8081c5377560c87c3ebd2811b375f421247fc7ec26b308c7e54766fc22b08a"
+    },
+    "assets/ssjjrpg/textures/rebirth/fx/p_83bcad6cfa70d2d4.png": {
+      "bytes": 16726,
+      "sha256": "83bcad6cfa70d2d464a865599d53efbd3ea9d6b7d73c232992ccd2af265f5641"
+    },
+    "assets/ssjjrpg/textures/rebirth/fx/p_84c662feeffe7ad6.png": {
+      "bytes": 27746,
+      "sha256": "84c662feeffe7ad6ed782ae1e951c251080c4045778fa6672948444722a7b7ad"
+    },
+    "assets/ssjjrpg/textures/rebirth/fx/p_850dceeb06399485.png": {
+      "bytes": 33315,
+      "sha256": "850dceeb063994851c517005177ad2336d711be35b46129ee9eaadde2de2623a"
+    },
+    "assets/ssjjrpg/textures/rebirth/fx/p_85c9e8d3fcf1fb93.png": {
+      "bytes": 8314,
+      "sha256": "85c9e8d3fcf1fb93e038da90435e513f442d121b3eec22e7fd57758985695113"
+    },
+    "assets/ssjjrpg/textures/rebirth/fx/p_88748a31046bfc91.png": {
+      "bytes": 13783,
+      "sha256": "88748a31046bfc91dba8379515cca2960b4f305af132bd03e966d46557acd599"
+    },
+    "assets/ssjjrpg/textures/rebirth/fx/p_8b7e8351af35a2de.png": {
+      "bytes": 30569,
+      "sha256": "8b7e8351af35a2de613e6a546a8212acbd2c2eb10480016f650c12bc96d30269"
+    },
+    "assets/ssjjrpg/textures/rebirth/fx/p_90b5fb7ed5e7319f.png": {
+      "bytes": 6192,
+      "sha256": "90b5fb7ed5e7319f0b448b4d2fb9f059fb3092d1360784feb672722c666d765e"
+    },
+    "assets/ssjjrpg/textures/rebirth/fx/p_90e7cb501111b9f9.png": {
+      "bytes": 48257,
+      "sha256": "90e7cb501111b9f9c1c864a22e2aaa66e51f2b72c14125b75f4d0f50625820c2"
+    },
+    "assets/ssjjrpg/textures/rebirth/fx/p_924a0e5b2b122597.png": {
+      "bytes": 36856,
+      "sha256": "924a0e5b2b122597c188014accb0877b2a08fc7b3bd1bed9cb8efa4b76b83346"
+    },
+    "assets/ssjjrpg/textures/rebirth/fx/p_92affa3b9afa6301.png": {
+      "bytes": 4657,
+      "sha256": "92affa3b9afa63014382f00b2c49fab82a14bca937cfee0e25ae9633ede95be7"
+    },
+    "assets/ssjjrpg/textures/rebirth/fx/p_96bd86b519b06ccf.png": {
+      "bytes": 4116,
+      "sha256": "96bd86b519b06ccf63b5c1dba4d660ed6bb9d6e7e5d2557122a4147172f9e432"
+    },
+    "assets/ssjjrpg/textures/rebirth/fx/p_97d5005181b70cef.png": {
+      "bytes": 12233,
+      "sha256": "97d5005181b70cef16f18cf4b26c6327f91fdd66d01435a5bd35ab50a9d4d192"
+    },
+    "assets/ssjjrpg/textures/rebirth/fx/p_a03a8f8c6bb4c571.png": {
+      "bytes": 802,
+      "sha256": "a03a8f8c6bb4c571eeef9586398a1aa5d7d0ebe9bd0160f7132ea3d3932a15ac"
+    },
+    "assets/ssjjrpg/textures/rebirth/fx/p_a0e141e45b493a2d.png": {
+      "bytes": 6372,
+      "sha256": "a0e141e45b493a2d20c9f81813af5a2c3394284875fd97b8eb8414868a6e7ea2"
+    },
+    "assets/ssjjrpg/textures/rebirth/fx/p_a141b8d3cb010169.png": {
+      "bytes": 15575,
+      "sha256": "a141b8d3cb0101698ba5a647e1a3d1b7b4c310315bd8e3078adea0f762a344e4"
+    },
+    "assets/ssjjrpg/textures/rebirth/fx/p_a173e8ff31c7c1be.png": {
+      "bytes": 3200,
+      "sha256": "a173e8ff31c7c1bebee3efe0cc8dc590bb0a6e5f766edc5db8d212def1acff07"
+    },
+    "assets/ssjjrpg/textures/rebirth/fx/p_a284b85765df1536.png": {
+      "bytes": 7576,
+      "sha256": "a284b85765df15360b04519b33cede34e5663082c2891dd27b86e9e34cc9fdb8"
+    },
+    "assets/ssjjrpg/textures/rebirth/fx/p_a3c5337b2192da01.png": {
+      "bytes": 20607,
+      "sha256": "a3c5337b2192da01729987d4422ed16478948b24bf60c9fa593e059151289a1f"
+    },
+    "assets/ssjjrpg/textures/rebirth/fx/p_a5713a449ebdca34.png": {
+      "bytes": 19429,
+      "sha256": "a5713a449ebdca34d1e1fa0cac0d2dff1c68c08e4974402101e938c685ee4f75"
+    },
+    "assets/ssjjrpg/textures/rebirth/fx/p_a85fd7c33f3dd0f9.png": {
+      "bytes": 2380,
+      "sha256": "a85fd7c33f3dd0f9a37794ba1ebd671caa21f1278a78c1e11f18f57ebda8abdc"
+    },
+    "assets/ssjjrpg/textures/rebirth/fx/p_af36fe674837fb17.png": {
+      "bytes": 10868,
+      "sha256": "af36fe674837fb17e1f0d39721b698cdeeead75bf1400053e572046eaa9c2f63"
+    },
+    "assets/ssjjrpg/textures/rebirth/fx/p_afb4f5691d66f338.png": {
+      "bytes": 47335,
+      "sha256": "afb4f5691d66f33816fbb18f3010b8b26b92e94690cda79225efafbb5a1dca2b"
+    },
+    "assets/ssjjrpg/textures/rebirth/fx/p_b01580ed53cb4aa7.png": {
+      "bytes": 2588,
+      "sha256": "b01580ed53cb4aa7c740ab3ce1a14fb1dd5f04d09580e18edcad7eb1499cef42"
+    },
+    "assets/ssjjrpg/textures/rebirth/fx/p_b0c577e2371e9ced.png": {
+      "bytes": 11477,
+      "sha256": "b0c577e2371e9ced7c3acb4e46111bd3548853ee3ee633fc11b17173cbae992c"
+    },
+    "assets/ssjjrpg/textures/rebirth/fx/p_b0c6515fe41b9884.png": {
+      "bytes": 19474,
+      "sha256": "b0c6515fe41b988498c7351a3f46a76dc3b080293b65834ede1fae61815c8e39"
+    },
+    "assets/ssjjrpg/textures/rebirth/fx/p_b10eeae441c75ebf.png": {
+      "bytes": 15394,
+      "sha256": "b10eeae441c75ebf88a038c0bd8e4dbdbb6e70022553ed18d2f4684536117172"
+    },
+    "assets/ssjjrpg/textures/rebirth/fx/p_b114a4326bd3c017.png": {
+      "bytes": 4972,
+      "sha256": "b114a4326bd3c01742e3011827ae677f945d65aa98856f445ba807e1083cf2da"
+    },
+    "assets/ssjjrpg/textures/rebirth/fx/p_b5dc9663740be68c.png": {
+      "bytes": 4597,
+      "sha256": "b5dc9663740be68c1abd8aac505d90d7b2c03a249235582514df95c4afc91eee"
+    },
+    "assets/ssjjrpg/textures/rebirth/fx/p_b6a0b88715ac0569.png": {
+      "bytes": 53935,
+      "sha256": "b6a0b88715ac0569953c7622c763f5eb58a990f471f2af40b3d049626757293a"
+    },
+    "assets/ssjjrpg/textures/rebirth/fx/p_ba5221c737748ea0.png": {
+      "bytes": 17346,
+      "sha256": "ba5221c737748ea0db589349f2f6b7acd7c320e5d9c420e207fb888098f7df41"
+    },
+    "assets/ssjjrpg/textures/rebirth/fx/p_c05ffb71d1aca5d0.png": {
+      "bytes": 11663,
+      "sha256": "c05ffb71d1aca5d09fb64fbb9df2a3051571fd4a7446bfb4e4b1873a7f63a7b4"
+    },
+    "assets/ssjjrpg/textures/rebirth/fx/p_c3df839b8044b7d2.png": {
+      "bytes": 6760,
+      "sha256": "c3df839b8044b7d2393e19310c3bb6d0db4493b99bf275046326a0e61ec8ba03"
+    },
+    "assets/ssjjrpg/textures/rebirth/fx/p_c4c368d79d57d07f.png": {
+      "bytes": 15402,
+      "sha256": "c4c368d79d57d07f2e4651fb0691bb8ca3a40792e68c5a0edd5839e7b098aea0"
+    },
+    "assets/ssjjrpg/textures/rebirth/fx/p_c864fc323d6038cd.png": {
+      "bytes": 8554,
+      "sha256": "c864fc323d6038cd64bd655f6df7e82ad4a3dee606e1228bb7b495495ca77a74"
+    },
+    "assets/ssjjrpg/textures/rebirth/fx/p_cac59bcc23a195b5.png": {
+      "bytes": 6053,
+      "sha256": "cac59bcc23a195b5094b6bb183aab9594ca2bfade6a2c48753c3557f623da9c2"
+    },
+    "assets/ssjjrpg/textures/rebirth/fx/p_cd59744844a3d1b4.png": {
+      "bytes": 14604,
+      "sha256": "cd59744844a3d1b4a52d0064267893663c9b3eb67c0013fec5d6a285d3419ab5"
+    },
+    "assets/ssjjrpg/textures/rebirth/fx/p_cd744cb654c16df7.png": {
+      "bytes": 10247,
+      "sha256": "cd744cb654c16df7d8f961864f918156897b921a395ecb9b78888f8c3b5f1a42"
+    },
+    "assets/ssjjrpg/textures/rebirth/fx/p_cd8c1a15349f57c4.png": {
+      "bytes": 6656,
+      "sha256": "cd8c1a15349f57c4b063a0bc85b1b9bb40df278f545adc246fb4bbc767a2bb6b"
+    },
+    "assets/ssjjrpg/textures/rebirth/fx/p_d46c593bebd7db41.png": {
+      "bytes": 10591,
+      "sha256": "d46c593bebd7db4195ecfd90850a717964a8e5022719e45ecb3115bb91f566bf"
+    },
+    "assets/ssjjrpg/textures/rebirth/fx/p_d58717b0f5a6aa2d.png": {
+      "bytes": 16165,
+      "sha256": "d58717b0f5a6aa2de0c54d411e3be0870ee8794f624662571bb8deb9c805ed12"
+    },
+    "assets/ssjjrpg/textures/rebirth/fx/p_e3b53692f10b1880.png": {
+      "bytes": 15706,
+      "sha256": "e3b53692f10b18806c4f1e665b65fdb7be47b0734681e211b88afa209a3fc7f4"
+    },
+    "assets/ssjjrpg/textures/rebirth/fx/p_e87e68f9a28d5371.png": {
+      "bytes": 1794,
+      "sha256": "e87e68f9a28d537127db5620695d9bfd2169e65053cdd7a2aef7aa60af047baf"
+    },
+    "assets/ssjjrpg/textures/rebirth/fx/p_e8970a9b52dc942d.png": {
+      "bytes": 44556,
+      "sha256": "e8970a9b52dc942db858331c5ad2711d05a3ef478221c7602303744485868aba"
+    },
+    "assets/ssjjrpg/textures/rebirth/fx/p_ebf52eaba8e43931.png": {
+      "bytes": 8119,
+      "sha256": "ebf52eaba8e43931a6f5301f9989466db8dc2d877d1e14a6a6a16a9fa18d52f5"
+    },
+    "assets/ssjjrpg/textures/rebirth/fx/p_edc36e7ff82b8f29.png": {
+      "bytes": 22142,
+      "sha256": "edc36e7ff82b8f2991c31094b69a04be1eafab15a1d9b37d7cad1f7c6e3d34d8"
+    },
+    "assets/ssjjrpg/textures/rebirth/fx/p_ee12b2106df194bf.png": {
+      "bytes": 15968,
+      "sha256": "ee12b2106df194bf1e10c17bfee7c5a709fa8f3541353aa5c979011753c38f0e"
+    },
+    "assets/ssjjrpg/textures/rebirth/fx/p_eea7941224a1ad0a.png": {
+      "bytes": 1919,
+      "sha256": "eea7941224a1ad0ae53e0fdabc201f40bb3e43f987726cce5c8811618f3d2201"
+    },
+    "assets/ssjjrpg/textures/rebirth/fx/p_eef5bd070841c6ba.png": {
+      "bytes": 10736,
+      "sha256": "eef5bd070841c6bad451850334630d106eb7e60df44d018f17f375cc12ed4af7"
+    },
+    "assets/ssjjrpg/textures/rebirth/fx/p_f0ffb6c5bea90a72.png": {
+      "bytes": 22897,
+      "sha256": "f0ffb6c5bea90a72cfce22bd7d11de3cee45bdf873eec417d0c950665596f98b"
+    },
+    "assets/ssjjrpg/textures/rebirth/fx/p_f339d80fbc0ef30b.png": {
+      "bytes": 15326,
+      "sha256": "f339d80fbc0ef30beaefbc646ce3ed44d56b13d00012ab3bb9dad4ab0c800e7a"
+    },
+    "assets/ssjjrpg/textures/rebirth/fx/p_f4c87113c1b680fe.png": {
+      "bytes": 31905,
+      "sha256": "f4c87113c1b680fedc2ae44c604abf193e79c6a79a9ea3e3c126afbdef0c756b"
+    },
+    "assets/ssjjrpg/textures/rebirth/fx/p_f65a06ec25ea075c.png": {
+      "bytes": 2871,
+      "sha256": "f65a06ec25ea075c75e317e03d5f7bb1cf073a11ea0e0211b93359fff36a7057"
+    },
+    "assets/ssjjrpg/textures/rebirth/fx/p_fa89db3ebd3fbfde.png": {
+      "bytes": 16950,
+      "sha256": "fa89db3ebd3fbfde8d751e11d6ae02e57c79d57a25ab55cb66148f9a24f5e9c4"
+    },
+    "assets/ssjjrpg/textures/rebirth/fx/p_facc89afb839f4cf.png": {
+      "bytes": 7866,
+      "sha256": "facc89afb839f4cfd06f5b8633e70cfccf5bf8dfe93ba69eedd5f11c0becffe7"
+    },
+    "assets/ssjjrpg/textures/rebirth/fx/p_fcb1f6ae2df990de.png": {
+      "bytes": 6452,
+      "sha256": "fcb1f6ae2df990de7d98ed4943513f90539bc567eea407b1d04f1ac186dea3a5"
+    },
+    "assets/ssjjrpg/textures/rebirth/fx/p_fd06d3c7284d093e.png": {
+      "bytes": 3043,
+      "sha256": "fd06d3c7284d093ea2b0ec777cd20b699e3e22a7ed32510b4707db0a92b60c13"
+    },
+    "assets/ssjjrpg/textures/rebirth/fx/ray.png": {
+      "bytes": 2588,
+      "sha256": "b01580ed53cb4aa7c740ab3ce1a14fb1dd5f04d09580e18edcad7eb1499cef42"
+    },
+    "assets/ssjjrpg/textures/rebirth/fx/soft.png": {
+      "bytes": 6053,
+      "sha256": "cac59bcc23a195b5094b6bb183aab9594ca2bfade6a2c48753c3557f623da9c2"
+    },
+    "assets/ssjjrpg/textures/rebirth/hud/boss_lock.png": {
+      "bytes": 3872,
+      "sha256": "ffe0ab30e04e4068ca37972fbf81d311be999c34831a6bd0720b823e76a80eac"
+    },
+    "assets/ssjjrpg/textures/rebirth/hud/bossbattle.png": {
+      "bytes": 17733,
+      "sha256": "3b9f3ab364f5b82c9666a873e167ceb713b94d8a1ef559aa02d77ab710c6a472"
+    },
+    "assets/ssjjrpg/textures/rebirth/hud/bossbattleback.png": {
+      "bytes": 113253,
+      "sha256": "93c84db37b4a1fa6e9da2774c2d6fe05c4e7aef3afd32a265648c5e1721019e5"
+    },
+    "assets/ssjjrpg/textures/rebirth/hud/bossbattlerolldown.png": {
+      "bytes": 55051,
+      "sha256": "891f7446d426c7b38baea4e00cb7e94475caeea95c7d70885222bb7369c81363"
+    },
+    "assets/ssjjrpg/textures/rebirth/hud/bossbattlerollup.png": {
+      "bytes": 55952,
+      "sha256": "1a292a0a5f84b78b2e25fbd1d8bb03fc37c1348c577e1aa2cfb9f9037e9bf353"
+    },
+    "assets/ssjjrpg/textures/rebirth/hud/bosshp_master.png": {
+      "bytes": 412,
+      "sha256": "aee88b93686f85cfb3dbdb7286523941f374c0df5b26b9dbc1fd9fd1f64c8028"
+    },
+    "assets/ssjjrpg/textures/rebirth/hud/bosshp_orange.png": {
+      "bytes": 1802,
+      "sha256": "b5a855026f4f8dffde6aed874e8bac182fd0419af0764f6097648344f6b5ec73"
+    },
+    "assets/ssjjrpg/textures/rebirth/hud/bosshp_red.png": {
+      "bytes": 2254,
+      "sha256": "34464f911f3f1e9e483b783ec2a54b655f0813ad6d280f0f0ebe968fd830bbe2"
+    },
+    "assets/ssjjrpg/textures/rebirth/hud/bosshp_violet.png": {
+      "bytes": 2464,
+      "sha256": "795c39476abd888542b66169ca51f74576a4bce5f618252c422a88002eceee19"
+    },
+    "assets/ssjjrpg/textures/rebirth/hud/bosshpbg_green.png": {
+      "bytes": 25766,
+      "sha256": "9a9e27f8bfae4764007af03402bacfb735057a96858d8d5e468862777fa4d7d8"
+    },
+    "assets/ssjjrpg/textures/rebirth/hud/bosshpbg_grey.png": {
+      "bytes": 25049,
+      "sha256": "06ae57f26db491d4f0c4d1744f3997eff78fabfe1efd8f745fa526b818143d27"
+    },
+    "assets/ssjjrpg/textures/rebirth/hud/bosshpbg_red.png": {
+      "bytes": 24742,
+      "sha256": "d882e786a578ce608cbcac13ca83d3be4c49b01d27e9bbf27721c37494325506"
+    },
+    "assets/ssjjrpg/textures/rebirth/hud/bosshpshadow.png": {
+      "bytes": 171,
+      "sha256": "3b70a9d02918741707f2cd85905e7a631174fd5abbcdc91c1c983d2f01e7175a"
+    },
+    "assets/ssjjrpg/textures/rebirth/hud/bossrebirthlvl_0.png": {
+      "bytes": 2327,
+      "sha256": "f75904af21272eaee6f64ca1fac4daadf8b1bf3ab8630329b0207bfa82e98633"
+    },
+    "assets/ssjjrpg/textures/rebirth/hud/bossrebirthlvl_1.png": {
+      "bytes": 2273,
+      "sha256": "7ae97845e92b2d6b49ba39bf685d9c8904172d964932fdb2deb6238450a6c9dd"
+    },
+    "assets/ssjjrpg/textures/rebirth/hud/bossrebirthlvl_2.png": {
+      "bytes": 2327,
+      "sha256": "c54f685e92fc3082c29d3e2f61abbc7e5b89bd5888b7a74ae6282a1be5409ed0"
+    },
+    "assets/ssjjrpg/textures/rebirth/hud/bossshieldbg.png": {
+      "bytes": 577,
+      "sha256": "db3b8b104952113802b9be5b48004d69df272678a431b0cd2cbc70771e39dfc9"
+    },
+    "assets/ssjjrpg/textures/rebirth/hud/bossshieldimage.png": {
+      "bytes": 957,
+      "sha256": "6714d6bec4af77d8ccbec582039d202237a69a17261e827a11481146215ed2c0"
+    },
+    "assets/ssjjrpg/textures/rebirth/hud/p1.png": {
+      "bytes": 15164,
+      "sha256": "3345edfcb1ad25d7f75e7f4ef8356f3d0ab93d9428e48ed40c6d4816d501a212"
+    },
+    "assets/ssjjrpg/textures/rebirth/hud/p2.png": {
+      "bytes": 15164,
+      "sha256": "3345edfcb1ad25d7f75e7f4ef8356f3d0ab93d9428e48ed40c6d4816d501a212"
+    },
+    "assets/ssjjrpg/textures/rebirth/hud/p3.png": {
+      "bytes": 15164,
+      "sha256": "3345edfcb1ad25d7f75e7f4ef8356f3d0ab93d9428e48ed40c6d4816d501a212"
+    },
+    "assets/ssjjrpg/textures/rebirth/scene/b_106004_qiang_3.png": {
+      "bytes": 238303,
+      "sha256": "94ba2d1f6eae27fe58eb9b5c3473d3bccc4607b02579406b6d1d95b5bd319cc6"
+    },
+    "assets/ssjjrpg/textures/rebirth/scene/b_106004_taizi_1.png": {
+      "bytes": 920166,
+      "sha256": "a9d11216568c467fd5ecf41637470c1a6086d380ec01dceddeb2d8a4be68d2b0"
+    },
+    "assets/ssjjrpg/textures/rebirth/scene/b_106004_taizi_2.png": {
+      "bytes": 164060,
+      "sha256": "06ca99ef023f8a7ffeb5d9a1fcd59cbe31cc0331e94402fa1778d26749ade411"
+    },
+    "assets/ssjjrpg/textures/rebirth/scene/lightmap0.png": {
+      "bytes": 977960,
+      "sha256": "500e8adf7331083596b1ccbd3c68c1311507724725a73c1f5e15cd02fe65a1b6"
+    },
+    "assets/ssjjrpg/textures/rebirth/scene/lightmap1.png": {
+      "bytes": 789404,
+      "sha256": "d036b6a5f873b567d520d18984308db9e0fad92e651061e68cb05fd864f52560"
+    },
+    "assets/ssjjrpg/textures/rebirth/scene/lightmap2.png": {
+      "bytes": 957611,
+      "sha256": "f3d219d9ef8c1785b0febedcf1c62c4a8729ce306ed67e020e311058256af3ac"
+    },
+    "assets/ssjjrpg/textures/rebirth/scene/lightmap3.png": {
+      "bytes": 1035302,
+      "sha256": "4055201477901211e57aa00d03582b525c1a3e2db1ec872cf725ddf5433845f4"
+    },
+    "assets/ssjjrpg/textures/rebirth/scene/lightmap4.png": {
+      "bytes": 826289,
+      "sha256": "cdc80c4c2c28caaac5459971c333e3fd6f8864a80e5340a3108812c436c3e9dd"
+    },
+    "assets/ssjjrpg/textures/rebirth/scene/lightmap5.png": {
+      "bytes": 1005509,
+      "sha256": "674d221f3f0fd35a0a270bf7258f3ed2706ab59087352b5c44526d577922a223"
+    },
+    "assets/ssjjrpg/textures/rebirth/scene/m1.png": {
+      "bytes": 949501,
+      "sha256": "a736fddc17f83412dc05639c9374fa9479d834a52cb4eb861b57cfbeab4b9a96"
+    },
+    "assets/ssjjrpg/textures/rebirth/scene/m10.png": {
+      "bytes": 238303,
+      "sha256": "94ba2d1f6eae27fe58eb9b5c3473d3bccc4607b02579406b6d1d95b5bd319cc6"
+    },
+    "assets/ssjjrpg/textures/rebirth/scene/m11.png": {
+      "bytes": 106308,
+      "sha256": "9b6c2cbe391b9f5f0d40d2d261f65ab903ec5ee1dcbf7c9682feee9401e3bb28"
+    },
+    "assets/ssjjrpg/textures/rebirth/scene/m12.png": {
+      "bytes": 45025,
+      "sha256": "40c25c794b0c7e3ba1b2cbb1039dfc4bc100996cafd09644a67e58c54cdae16b"
+    },
+    "assets/ssjjrpg/textures/rebirth/scene/m13.png": {
+      "bytes": 36610,
+      "sha256": "45ab04419cbd9741ceef5547ba21da4cfb92700a889df77ffcc26a39dab9080f"
+    },
+    "assets/ssjjrpg/textures/rebirth/scene/m14.png": {
+      "bytes": 66875,
+      "sha256": "e46589bd2d25cad21f6f1a4fa8c95fffcb36ab28c74398a60d57671f3bd589fb"
+    },
+    "assets/ssjjrpg/textures/rebirth/scene/m15.png": {
+      "bytes": 254854,
+      "sha256": "d147b519a14ca0364e17036f8c752376201d59eb3525b939b79487c5f52ffa00"
+    },
+    "assets/ssjjrpg/textures/rebirth/scene/m16.png": {
+      "bytes": 243759,
+      "sha256": "7c365269097a8087029a0e1dc327c2e9997d16e7c38bb1f2993b28dc72d63b28"
+    },
+    "assets/ssjjrpg/textures/rebirth/scene/m17.png": {
+      "bytes": 298575,
+      "sha256": "010da956cec1cebdf49c05cce517c9b96be943dca8f7eb2f9e5aad2114d5ac55"
+    },
+    "assets/ssjjrpg/textures/rebirth/scene/m18.png": {
+      "bytes": 252400,
+      "sha256": "4f41c7a1a905676e403d4dcafada0f071a4e91aa5acac51e00f1a34c0c2d9513"
+    },
+    "assets/ssjjrpg/textures/rebirth/scene/m19.png": {
+      "bytes": 120367,
+      "sha256": "74826f4fa3880f9b9a3d4d5eb364c2f0949fb20c25fce77bec7a9bcdf5040d88"
+    },
+    "assets/ssjjrpg/textures/rebirth/scene/m2.png": {
+      "bytes": 173431,
+      "sha256": "e09acf12619724bb94be17a69207312f1440c7f385ec78e7618e4da04b36bd2c"
+    },
+    "assets/ssjjrpg/textures/rebirth/scene/m20.png": {
+      "bytes": 221724,
+      "sha256": "3865c240b4048e82edc5f1098582285c225db694f443b49305494ba7707ccf1f"
+    },
+    "assets/ssjjrpg/textures/rebirth/scene/m21.png": {
+      "bytes": 286945,
+      "sha256": "6bec55d327373ccc448bc238eaf37d0b3dc1bfb35487c345d3a594bdf82551de"
+    },
+    "assets/ssjjrpg/textures/rebirth/scene/m22.png": {
+      "bytes": 99251,
+      "sha256": "3b30fa56989c1da6df983bef4327859750453920ce292be1f6af696f3d9ad810"
+    },
+    "assets/ssjjrpg/textures/rebirth/scene/m23.png": {
+      "bytes": 211875,
+      "sha256": "405d44a823134fb63ad3fd7ce1393b02986efbe80b65263df719b73ea1bfc05a"
+    },
+    "assets/ssjjrpg/textures/rebirth/scene/m24.png": {
+      "bytes": 76850,
+      "sha256": "a63c6921cf7ada701676eed49951383b7dacb0ee806bab3aaba8bd05e1a6002f"
+    },
+    "assets/ssjjrpg/textures/rebirth/scene/m25.png": {
+      "bytes": 335981,
+      "sha256": "c89d2e81cb2634a8e149fbdc0d82e0b4c6cb2a59aac21c15c7f67ae19890a346"
+    },
+    "assets/ssjjrpg/textures/rebirth/scene/m26.png": {
+      "bytes": 104711,
+      "sha256": "bee55ed21c1e9f7309e12a75e8b62a209735b03925204b7da036ba042b625605"
+    },
+    "assets/ssjjrpg/textures/rebirth/scene/m27.png": {
+      "bytes": 180325,
+      "sha256": "3d7af6707937e2660ca7f637c48ab113ca8b056cd275a785c2c50f2afbd7b575"
+    },
+    "assets/ssjjrpg/textures/rebirth/scene/m28.png": {
+      "bytes": 228151,
+      "sha256": "7c10de05733f15c1ac8cc89d242254c4fd8a2139c41fd161f0a7c6c3b923e4f5"
+    },
+    "assets/ssjjrpg/textures/rebirth/scene/m29.png": {
+      "bytes": 78710,
+      "sha256": "5564431826ee8b534ea570b882b3c729fff1dd7de10809f22df97cdf3d1ed079"
+    },
+    "assets/ssjjrpg/textures/rebirth/scene/m3.png": {
+      "bytes": 178908,
+      "sha256": "508b64ac8b1e831b6c13f9272087e06db3dea2f4aa5673b6201c94bf9d176252"
+    },
+    "assets/ssjjrpg/textures/rebirth/scene/m30.png": {
+      "bytes": 112734,
+      "sha256": "b13acc2047fd88ff3a63d3b8d58ddf6f6c23574084210b8406a4493194b0215f"
+    },
+    "assets/ssjjrpg/textures/rebirth/scene/m31.png": {
+      "bytes": 323941,
+      "sha256": "2b4fd18328b72ec6af926afc743f7d94caac8bb3649c670616902cfa8c0ca569"
+    },
+    "assets/ssjjrpg/textures/rebirth/scene/m4.png": {
+      "bytes": 245978,
+      "sha256": "60c8e4fa30cd06c08088e71f19f4224d13bf2fd67e6a86a8f5ad868067d3f8fd"
+    },
+    "assets/ssjjrpg/textures/rebirth/scene/m5.png": {
+      "bytes": 204754,
+      "sha256": "318e737d37cf1e7f78646a78e51d34e699ddb26404df8d1749cba2fa3365295a"
+    },
+    "assets/ssjjrpg/textures/rebirth/scene/m6.png": {
+      "bytes": 202749,
+      "sha256": "9bbcfdf22b541de69877c5b1dfd93385428214e4237c69d431afa5e8e89f0106"
+    },
+    "assets/ssjjrpg/textures/rebirth/scene/m7.png": {
+      "bytes": 182147,
+      "sha256": "754819bc6b64a2f5f5ee0486a7a425294b141f8e37a279154e6da64685c04d68"
+    },
+    "assets/ssjjrpg/textures/rebirth/scene/m8.png": {
+      "bytes": 214997,
+      "sha256": "5e50050af5d0cc4819c042fb9a1f3fe03fdef9198def0dc01319756e8acda232"
+    },
+    "assets/ssjjrpg/textures/rebirth/scene/m9.png": {
+      "bytes": 323444,
+      "sha256": "433accbf0e2c92f9eafc50cbe878820b83daf89f8a1911f309dd2779fdae8b30"
+    },
+    "assets/ssjjrpg/textures/rebirth/scene/skybox0.png": {
+      "bytes": 212054,
+      "sha256": "1080591adaf0e47143e1685e87001465129b34b4093bd0215531cc87e28aff55"
+    },
+    "assets/ssjjrpg/textures/rebirth/scene/skybox1.png": {
+      "bytes": 202424,
+      "sha256": "167480bd61d8033e8fd51a44957887e456f1f4c93e357f13ea938cc29f1acf9c"
+    },
+    "assets/ssjjrpg/textures/rebirth/scene/skybox2.png": {
+      "bytes": 318413,
+      "sha256": "60ddd38b1860c64ae99ba6d6f2990a3d60e0a2287c8eae1dfc706b9f91630d68"
+    },
+    "assets/ssjjrpg/textures/rebirth/scene/skybox3.png": {
+      "bytes": 261817,
+      "sha256": "b26bb288c4fcf7f39b4833e19500295d6b8fa72ff1310cff76bcedf5f770dc76"
+    },
+    "assets/ssjjrpg/textures/rebirth/scene/skybox4.png": {
+      "bytes": 211291,
+      "sha256": "d137bf8433e49bb6b3967d31ceea23f130af84e212b81c991402f3525f7bb91a"
+    },
+    "assets/ssjjrpg/textures/rebirth/scene/skybox5.png": {
+      "bytes": 201987,
+      "sha256": "51274abd2773eea58b15b03eb80f53f88e5503c536470a513ed9182408a00b58"
+    },
+    "data/ssjjrpg/rebirth/columns.bin": {
+      "bytes": 192,
+      "sha256": "3868310060f818040ee8d25e527108103126832d78c1d65872a28d3246ef0179"
+    },
+    "data/ssjjrpg/rebirth/hit1.bin": {
+      "bytes": 8624,
+      "sha256": "b4923bfdfac070d748a11a645a53259a683966f2254548932ad43915fb1665b2"
+    },
+    "data/ssjjrpg/rebirth/hit2.bin": {
+      "bytes": 12737,
+      "sha256": "8545536cad37afce29bc75a08c2df7d464a671b27188c86e06fb9b725011ec9b"
+    },
+    "data/ssjjrpg/rebirth/hit3.bin": {
+      "bytes": 7286,
+      "sha256": "75f1589261ff49a30213915a9b4dd30fec7ee7a667423ffba9893e26bceea449"
+    },
+    "data/ssjjrpg/rebirth/tips1.bin": {
+      "bytes": 25328,
+      "sha256": "d7fd4c53ab9248af00279c2c1d09fd8dc73d65f9cdecf889d5c30213a96b46e5"
+    },
+    "data/ssjjrpg/rebirth/tips2.bin": {
+      "bytes": 37553,
+      "sha256": "860b3ba1c27e80d0c7a5cc3006d1fdcbf271ac4ecb6b6a4527ecc61945b03434"
+    },
+    "data/ssjjrpg/rebirth/tips3.bin": {
+      "bytes": 21566,
+      "sha256": "3ee9ef521e229e3e4ee1b6b15b7845a780c8d5a9964800a7fa59b291bdf4a0e1"
+    },
+    "data/ssjjrpg/structures/rebirth/-1_1.nbt": {
+      "bytes": 4227,
+      "sha256": "6370ea0a510784c17afe13bfaf625259074c1eeb6f59076b514f5eefb0637d0c"
+    },
+    "data/ssjjrpg/structures/rebirth/-1_2.nbt": {
+      "bytes": 3463,
+      "sha256": "ca91e935a1a1035797d63af5dff5ae649bd0c8fe56d96a16188947a2d279a70e"
+    },
+    "data/ssjjrpg/structures/rebirth/-1_3.nbt": {
+      "bytes": 4015,
+      "sha256": "f6cd0bfe0ebe935a803fb101caddd779aec9c8157ddcbd637bb1e0ed434151a2"
+    },
+    "data/ssjjrpg/structures/rebirth/-1_4.nbt": {
+      "bytes": 1868,
+      "sha256": "f9cce4dbaf7cc239e439c349d9ecdc2ca93e52723b766dd75e831d91058eaf09"
+    },
+    "data/ssjjrpg/structures/rebirth/-2_-1.nbt": {
+      "bytes": 846,
+      "sha256": "c3e58dd97bc8146cdd3d3c3a917e37676df70863f3ef28fb84707e92cd9caf39"
+    },
+    "data/ssjjrpg/structures/rebirth/-2_-2.nbt": {
+      "bytes": 1067,
+      "sha256": "8f17b4f49c8d1d31058a4a90aecacab9e792213238504156ae9c1a344b7dc42e"
+    },
+    "data/ssjjrpg/structures/rebirth/-2_-3.nbt": {
+      "bytes": 1076,
+      "sha256": "7737685f368b7a837fa7319d20cef848f8d303b92f77daefba986352b45b9e15"
+    },
+    "data/ssjjrpg/structures/rebirth/-2_-4.nbt": {
+      "bytes": 207,
+      "sha256": "21d92a4cf2a4c46e8e1bfbb2bb357bcc1c7a7a892b38ce6ac13356dc42c12d46"
+    },
+    "data/ssjjrpg/structures/rebirth/-2_0.nbt": {
+      "bytes": 1675,
+      "sha256": "f5f7444f212ba53dbd6487d5880196eb3e53cb40f1c976fc189540493f2b8705"
+    },
+    "data/ssjjrpg/structures/rebirth/-2_1.nbt": {
+      "bytes": 3651,
+      "sha256": "6df480af0fe3ceaa1eea812f743085351a071d6344da693f5c7ae4e3c4069bc9"
+    },
+    "data/ssjjrpg/structures/rebirth/-2_2.nbt": {
+      "bytes": 3628,
+      "sha256": "16fbca7a44961b8daafed39e2b142730abd83a085219e2ace57af12d85697e81"
+    },
+    "data/ssjjrpg/structures/rebirth/-2_3.nbt": {
+      "bytes": 2968,
+      "sha256": "0067d1a04a6c1016dbf907f108cb61da9de0080aed73e73b0e226eca26eb0819"
+    },
+    "data/ssjjrpg/structures/rebirth/-2_4.nbt": {
+      "bytes": 1837,
+      "sha256": "fc1fbcfc1278f1e1a35faaff1ac41127414a7a0151072979600e35d010d67654"
+    },
+    "data/ssjjrpg/structures/rebirth/-3_-1.nbt": {
+      "bytes": 2714,
+      "sha256": "4b109697b1b0d18a12fe1e2a063bc9ad136d949aa21de34b38a5db5c91025596"
+    },
+    "data/ssjjrpg/structures/rebirth/-3_-2.nbt": {
+      "bytes": 3849,
+      "sha256": "c78e1072feab16092050df14b45e11a7ffbb4631517a0cecf7341cdd47a0955a"
+    },
+    "data/ssjjrpg/structures/rebirth/-3_-3.nbt": {
+      "bytes": 3563,
+      "sha256": "69f40fdb436433022ad414f926ce47476197e0f66670b0db68d93a06980ca74d"
+    },
+    "data/ssjjrpg/structures/rebirth/-3_-4.nbt": {
+      "bytes": 3001,
+      "sha256": "f0101b11dd911f7a4b064622eb12c6bc028c088e5dc831b29561c4f7f6822fd4"
+    },
+    "data/ssjjrpg/structures/rebirth/-3_-5.nbt": {
+      "bytes": 987,
+      "sha256": "236b167497fc217b2c66a41d6220827cfca29afc6eb5d4dcafbd0e26418b3463"
+    },
+    "data/ssjjrpg/structures/rebirth/-3_0.nbt": {
+      "bytes": 1660,
+      "sha256": "fe7fa37282cde5d9ee779dbb11d33b38073de6159824af3a8f8f2c6ad3e85c17"
+    },
+    "data/ssjjrpg/structures/rebirth/-3_1.nbt": {
+      "bytes": 4100,
+      "sha256": "69d29da407e2b0fa77316d9bec929f700c72b78c64f2050a76cc319d4649c662"
+    },
+    "data/ssjjrpg/structures/rebirth/-3_2.nbt": {
+      "bytes": 2855,
+      "sha256": "1086aadf8cc92c21ee20ef3af7b00cdecdcb2f156e9378477d990eda412c0695"
+    },
+    "data/ssjjrpg/structures/rebirth/-3_3.nbt": {
+      "bytes": 3563,
+      "sha256": "44d48d61034d2e43b970339dd1f369c11a3550992e62ef4cf81eaf5230456b9c"
+    },
+    "data/ssjjrpg/structures/rebirth/-3_4.nbt": {
+      "bytes": 1837,
+      "sha256": "fc1fbcfc1278f1e1a35faaff1ac41127414a7a0151072979600e35d010d67654"
+    },
+    "data/ssjjrpg/structures/rebirth/-4_-1.nbt": {
+      "bytes": 2760,
+      "sha256": "038cdd5e3b212afe355c536e1a1a898e0dc1cfd321b83ff316f14b7a765c226c"
+    },
+    "data/ssjjrpg/structures/rebirth/-4_-2.nbt": {
+      "bytes": 3697,
+      "sha256": "d21f91202852888bfd50ce6b1fe099c95bbb2f56b98f9b83f8d31bf55e140aea"
+    },
+    "data/ssjjrpg/structures/rebirth/-4_-3.nbt": {
+      "bytes": 2648,
+      "sha256": "2aa49d4792ad5f8f5ee7fafe302168bd169734c5ce8da80959a3faf3f28a8820"
+    },
+    "data/ssjjrpg/structures/rebirth/-4_-4.nbt": {
+      "bytes": 3692,
+      "sha256": "eadc0f0dfe7ba6df80c8a6dc6c5a3592eb66b576952c2370fee9a4397f79d43e"
+    },
+    "data/ssjjrpg/structures/rebirth/-4_-5.nbt": {
+      "bytes": 2575,
+      "sha256": "a86e2fab5e6debeb8d6d4dee0e2f1d1489056c186001b8ac2e41580ff899beed"
+    },
+    "data/ssjjrpg/structures/rebirth/-4_-6.nbt": {
+      "bytes": 1542,
+      "sha256": "3e31edb56654bdf7dbfe3e2a40f6fd35353f84a7832ac05fe2861d8b4dffaa21"
+    },
+    "data/ssjjrpg/structures/rebirth/-4_-7.nbt": {
+      "bytes": 1769,
+      "sha256": "03b9dbadad5f588cd615fb68b0788f807adbd6e43c52c44043bbadda9af1d9f8"
+    },
+    "data/ssjjrpg/structures/rebirth/-4_-8.nbt": {
+      "bytes": 1568,
+      "sha256": "08d3cff5360c2121889710f508e2834912fd000301adc318ddae1031f1c975ae"
+    },
+    "data/ssjjrpg/structures/rebirth/-4_0.nbt": {
+      "bytes": 1535,
+      "sha256": "f4484116c3f715617e497c71469977cf9fdfb95e8a5973eb24f465eddbfc4cc1"
+    },
+    "data/ssjjrpg/structures/rebirth/-4_1.nbt": {
+      "bytes": 1994,
+      "sha256": "50f8398678ebef2a714a18d6bdc3f690451b66ea4f43118d68ec040763eeb18b"
+    },
+    "data/ssjjrpg/structures/rebirth/-4_2.nbt": {
+      "bytes": 2066,
+      "sha256": "e40a802798b235a701ad84d94a39ad4dc92e5a20f1311a0dc195bf48867ee0a8"
+    },
+    "data/ssjjrpg/structures/rebirth/-4_3.nbt": {
+      "bytes": 2066,
+      "sha256": "e40a802798b235a701ad84d94a39ad4dc92e5a20f1311a0dc195bf48867ee0a8"
+    },
+    "data/ssjjrpg/structures/rebirth/-4_4.nbt": {
+      "bytes": 995,
+      "sha256": "447fddbf55b2969813445efb008bd3937e2160e4d8e26ae9567602aa9731fb6d"
+    },
+    "data/ssjjrpg/structures/rebirth/-5_-1.nbt": {
+      "bytes": 1332,
+      "sha256": "e62d1fafd68806817fae291af2fd2acb1c08e149a1c43aba4e4d6a0ad0a04052"
+    },
+    "data/ssjjrpg/structures/rebirth/-5_-2.nbt": {
+      "bytes": 3117,
+      "sha256": "f93e357f9199c5930a1b165f62a6d1d5b3dabb04382d2b15e61cd4b6cba28772"
+    },
+    "data/ssjjrpg/structures/rebirth/-5_-3.nbt": {
+      "bytes": 2648,
+      "sha256": "2aa49d4792ad5f8f5ee7fafe302168bd169734c5ce8da80959a3faf3f28a8820"
+    },
+    "data/ssjjrpg/structures/rebirth/-5_-4.nbt": {
+      "bytes": 3282,
+      "sha256": "5d2a57a32cde49dcb9f35f70c02e5ac234d08ef7a59cb36cdfbfdf5833af8238"
+    },
+    "data/ssjjrpg/structures/rebirth/-5_-5.nbt": {
+      "bytes": 2983,
+      "sha256": "3b3e5e3d3e1607d63dcabd4c91392151aa7019359bd71266064f667b57d45313"
+    },
+    "data/ssjjrpg/structures/rebirth/-5_-6.nbt": {
+      "bytes": 2226,
+      "sha256": "3ada64c5c65f6e690b78017696a6fbebf3fd811cbd1571e3d0de5caccf4b17c0"
+    },
+    "data/ssjjrpg/structures/rebirth/-5_-7.nbt": {
+      "bytes": 2394,
+      "sha256": "7da3d34ee6b594ba610f03f0d699830feb593bbf4df26c0b65d7f69b341154c4"
+    },
+    "data/ssjjrpg/structures/rebirth/-5_-8.nbt": {
+      "bytes": 1939,
+      "sha256": "efbdf07285de448c2cdd86ed6e19adff9b848c3dfc610079f018765d3ac8392c"
+    },
+    "data/ssjjrpg/structures/rebirth/-6_-1.nbt": {
+      "bytes": 1040,
+      "sha256": "1faefddc8c2f00d61bfc406d62eb9c57bdafe777e6933e87b04d7471b8e61ffc"
+    },
+    "data/ssjjrpg/structures/rebirth/-6_-2.nbt": {
+      "bytes": 4286,
+      "sha256": "b3b078e732eae965730efabb40c982ef457c7fbc449ba9b19f4ad7b38e05d1fa"
+    },
+    "data/ssjjrpg/structures/rebirth/-6_-3.nbt": {
+      "bytes": 3043,
+      "sha256": "9a444479697c0e40699a1ae07652d88f9eb15b564af454ba2cd7c67f99ed1810"
+    },
+    "data/ssjjrpg/structures/rebirth/-6_-4.nbt": {
+      "bytes": 4152,
+      "sha256": "9ab8f57bbea91bef6776533043b0ce83dfbff0a7dde973208d4342b8162725ae"
+    },
+    "data/ssjjrpg/structures/rebirth/-6_-5.nbt": {
+      "bytes": 1291,
+      "sha256": "fc27d671919d91a24607428ff48cb9e20bfd7257c2ca8f3c55bea9f8dc108650"
+    },
+    "data/ssjjrpg/structures/rebirth/0_2.nbt": {
+      "bytes": 3028,
+      "sha256": "a8f73b21aea901aaa6688b6cdce4e23694d2342bc8d4b5e72d6684a0351d82d3"
+    },
+    "data/ssjjrpg/structures/rebirth/1_-1.nbt": {
+      "bytes": 4026,
+      "sha256": "8258577389ac5b58781cbd718d5fa796e23a20333361be01762512969092fe31"
+    },
+    "data/ssjjrpg/structures/rebirth/1_-2.nbt": {
+      "bytes": 1095,
+      "sha256": "5a5ede8dced3b03bdf1227601505e3a1beef22c5d3daaede913fe7a340b84e2b"
+    },
+    "data/ssjjrpg/structures/rebirth/1_0.nbt": {
+      "bytes": 2301,
+      "sha256": "b42d41fae79e7bc91ad73476eb5f66873a0d1f0e12dc2e834a60bb9320c55e5d"
+    },
+    "data/ssjjrpg/structures/rebirth/1_2.nbt": {
+      "bytes": 3605,
+      "sha256": "e6cac902406fe5cf0fa7d9c48a2f9fe5ebc7a71c1fe577ab25db7b97565cc6c2"
+    },
+    "data/ssjjrpg/structures/rebirth/1_4.nbt": {
+      "bytes": 1362,
+      "sha256": "4d551783dfa4cc5c009020c58076d24bdf23a47c2caecacfd11b5a64e97039c8"
+    },
+    "data/ssjjrpg/structures/rebirth/1_5.nbt": {
+      "bytes": 4160,
+      "sha256": "81f43abc33f5a65be7ea98618457b7ef61eba7fe22a7b6834abcdb1198b8cf0e"
+    },
+    "data/ssjjrpg/structures/rebirth/1_6.nbt": {
+      "bytes": 2042,
+      "sha256": "647296f517630168188a51aeb35990ec7317b7dfc0862a6213412f51a014ea2b"
+    },
+    "data/ssjjrpg/structures/rebirth/2_-1.nbt": {
+      "bytes": 5586,
+      "sha256": "428028f37f7f4b61fbdaeaf18bc32f27e27fff6036be1e39d152a1bac5a60159"
+    },
+    "data/ssjjrpg/structures/rebirth/2_-2.nbt": {
+      "bytes": 1718,
+      "sha256": "7c0a42da25bff098ce984c732c446fe8fa80c1d054114760223a835813ab852b"
+    },
+    "data/ssjjrpg/structures/rebirth/2_0.nbt": {
+      "bytes": 4857,
+      "sha256": "37f66c752b97fa80214d13c6ef6835b784d3195784a3ea73b964b818ac73dc64"
+    },
+    "data/ssjjrpg/structures/rebirth/2_1.nbt": {
+      "bytes": 2321,
+      "sha256": "2fa1d6cb11695990239237e9d38d76ae8b5e70d4764394920785d2634f495ce4"
+    },
+    "data/ssjjrpg/structures/rebirth/2_2.nbt": {
+      "bytes": 5275,
+      "sha256": "1e7791bd9212e83349a38a38d9743861a45b44721c55a5c961ef4736a0801116"
+    },
+    "data/ssjjrpg/structures/rebirth/2_3.nbt": {
+      "bytes": 2275,
+      "sha256": "9d2cb06142397453cf573df0fbde2ab78cce38b19e073957a4862d79a8b3aa12"
+    },
+    "data/ssjjrpg/structures/rebirth/2_4.nbt": {
+      "bytes": 3889,
+      "sha256": "1dabf0f5d5bba90f282808b8a7b268da1b36ca66931552a548060f034a234544"
+    },
+    "data/ssjjrpg/structures/rebirth/2_5.nbt": {
+      "bytes": 5963,
+      "sha256": "05894609906db25105a9671998dbb8eba965316e64028022dcd6a855fc32be37"
+    },
+    "data/ssjjrpg/structures/rebirth/2_6.nbt": {
+      "bytes": 3144,
+      "sha256": "86e4447f3845cfee2d4466e6c837a7ddb71723914e86cb6e48d172356abd2bda"
+    },
+    "data/ssjjrpg/structures/rebirth/3_-1.nbt": {
+      "bytes": 922,
+      "sha256": "f67e75e8a87d9204f4240fd1f2496019c7479d2a1be1a55a3aee3922676372ff"
+    },
+    "data/ssjjrpg/structures/rebirth/3_-2.nbt": {
+      "bytes": 266,
+      "sha256": "1aed94d3de249d5600caf59888f2e07cf44f792521664e97f954f6a1b4674a7e"
+    },
+    "data/ssjjrpg/structures/rebirth/3_0.nbt": {
+      "bytes": 7189,
+      "sha256": "06f1f8e3b2d1d761c9cdaf851b47e29523f1268559eb34dd85270f87b9697e19"
+    },
+    "data/ssjjrpg/structures/rebirth/3_1.nbt": {
+      "bytes": 5857,
+      "sha256": "844e5ce330432916069c2d6b14443f8ff06dd42919bb26303ebb584ec091dca3"
+    },
+    "data/ssjjrpg/structures/rebirth/3_2.nbt": {
+      "bytes": 5587,
+      "sha256": "8377fd6fdfbcd69faae8b9bbd04a8aa997ed506f1cdb0440dbce5780af24c265"
+    },
+    "data/ssjjrpg/structures/rebirth/3_3.nbt": {
+      "bytes": 5703,
+      "sha256": "be1c54968821444ee7d0d043c38084e972e96bcb4a652a48d3549140843730f9"
+    },
+    "data/ssjjrpg/structures/rebirth/3_4.nbt": {
+      "bytes": 7350,
+      "sha256": "43d86936886a0f80641a05624645b7111f9ce478293ce4716feab80dd574e3d1"
+    },
+    "data/ssjjrpg/structures/rebirth/3_5.nbt": {
+      "bytes": 2417,
+      "sha256": "a53f6908534cc09020c60d8a9e4dbd2230ac465b8936dca0aaf17f700e8b6c97"
+    },
+    "data/ssjjrpg/structures/rebirth/3_6.nbt": {
+      "bytes": 440,
+      "sha256": "707c2160033175af701339b13b7201e59dc4e6806e2d70b8776f3bb2f35f26b4"
+    },
+    "data/ssjjrpg/structures/rebirth/4_0.nbt": {
+      "bytes": 5409,
+      "sha256": "8360f9418166c96db978bf8fac04580281c29d60fc10e39cc6c0fed171fb46ec"
+    },
+    "data/ssjjrpg/structures/rebirth/4_1.nbt": {
+      "bytes": 5705,
+      "sha256": "d38f10cfc2889536bc605763a33fe0ae0273826043517f0f507edd0cb2fda47d"
+    },
+    "data/ssjjrpg/structures/rebirth/4_2.nbt": {
+      "bytes": 5587,
+      "sha256": "8377fd6fdfbcd69faae8b9bbd04a8aa997ed506f1cdb0440dbce5780af24c265"
+    },
+    "data/ssjjrpg/structures/rebirth/4_3.nbt": {
+      "bytes": 5694,
+      "sha256": "6512a3707f0844ba1672222c941f7c50a8faa12270590ece56944b0d989d6516"
+    },
+    "data/ssjjrpg/structures/rebirth/4_4.nbt": {
+      "bytes": 5697,
+      "sha256": "dc80575c0f90d3b10f7e825b91fc8a514604d7033a7a57ad3983686e9d7cb169"
+    },
+    "data/ssjjrpg/structures/rebirth/4_5.nbt": {
+      "bytes": 1772,
+      "sha256": "8109f28a34212fa0480ebd528ea8e28ec4423332550819c46368f55396841c5f"
+    },
+    "data/ssjjrpg/structures/rebirth/5_0.nbt": {
+      "bytes": 5288,
+      "sha256": "f5384a87b59768d60a5d233a9d4b19bfc8e92de7b27b8210da888379ada7c5af"
+    },
+    "data/ssjjrpg/structures/rebirth/5_1.nbt": {
+      "bytes": 5628,
+      "sha256": "726c920f83aa334d4cd30b53e5c2a9828c012acde6583dd6b32553e00d53def8"
+    },
+    "data/ssjjrpg/structures/rebirth/5_2.nbt": {
+      "bytes": 5587,
+      "sha256": "8377fd6fdfbcd69faae8b9bbd04a8aa997ed506f1cdb0440dbce5780af24c265"
+    },
+    "data/ssjjrpg/structures/rebirth/5_3.nbt": {
+      "bytes": 5618,
+      "sha256": "9ac4a95573f626bc7d1df9124ac3be2dd0f1e4b74c5d6681279b213a1f324f80"
+    },
+    "data/ssjjrpg/structures/rebirth/5_4.nbt": {
+      "bytes": 5600,
+      "sha256": "a3c9c8e2306909f414f078f82ca31c748690b4a2ab3ef3e83c54cb6065e7bd00"
+    },
+    "data/ssjjrpg/structures/rebirth/5_5.nbt": {
+      "bytes": 1749,
+      "sha256": "8493ab6fa0787c639ff83abb3ffd51229d27eda7b4088df1b9f3a57b8ece2a28"
+    },
+    "data/ssjjrpg/structures/rebirth/6_0.nbt": {
+      "bytes": 5830,
+      "sha256": "b60672af7c71ffbd157c88697873e6022cd10ab7afc40e5d297da43181943080"
+    },
+    "data/ssjjrpg/structures/rebirth/6_1.nbt": {
+      "bytes": 5738,
+      "sha256": "2777e68f3971d7c47b1c4b232b8163c941368a4d0d19937f166897ba07624768"
+    },
+    "data/ssjjrpg/structures/rebirth/6_2.nbt": {
+      "bytes": 5587,
+      "sha256": "8377fd6fdfbcd69faae8b9bbd04a8aa997ed506f1cdb0440dbce5780af24c265"
+    },
+    "data/ssjjrpg/structures/rebirth/6_3.nbt": {
+      "bytes": 5713,
+      "sha256": "35ce54aaa47f8c921e84542204e8eb4900c8c65ec127d34bd9530e709664ce61"
+    },
+    "data/ssjjrpg/structures/rebirth/6_4.nbt": {
+      "bytes": 6113,
+      "sha256": "81f556f10a2b9ee7091ca2c9ff39550620ca8520be1f6e5304dac15d9615b550"
+    },
+    "data/ssjjrpg/structures/rebirth/6_5.nbt": {
+      "bytes": 1810,
+      "sha256": "59ea384c117d24e6533327fab811f2d47f0a5138ab590f60db502e606040309d"
+    },
+    "data/ssjjrpg/structures/rebirth/7_-1.nbt": {
+      "bytes": 4143,
+      "sha256": "1fd67cb7bd4974930c36991f11ee002e66d679ed4968e3486ae3dc5b59d91e24"
+    },
+    "data/ssjjrpg/structures/rebirth/7_-2.nbt": {
+      "bytes": 1095,
+      "sha256": "5a5ede8dced3b03bdf1227601505e3a1beef22c5d3daaede913fe7a340b84e2b"
+    },
+    "data/ssjjrpg/structures/rebirth/7_0.nbt": {
+      "bytes": 7624,
+      "sha256": "75b5c7f5a8e5f7723ba3abcdb11cc87531d1661e9c271311f77c46a86d179f4d"
+    },
+    "data/ssjjrpg/structures/rebirth/7_1.nbt": {
+      "bytes": 5529,
+      "sha256": "31a7efa51aed928fb93695ff5a896837733ef0a65872bea574da4fc975a36d6a"
+    },
+    "data/ssjjrpg/structures/rebirth/7_2.nbt": {
+      "bytes": 5207,
+      "sha256": "bbae17bb5b02e5eaafb64a5b9610078cc6b81bffdbb1dab1e5be9ad05b5ed446"
+    },
+    "data/ssjjrpg/structures/rebirth/7_3.nbt": {
+      "bytes": 5356,
+      "sha256": "57bd1c446d1c4c54818b7368674f9bf4d98fce51c9f1cca55a84dfe363be9131"
+    },
+    "data/ssjjrpg/structures/rebirth/7_4.nbt": {
+      "bytes": 7125,
+      "sha256": "dfd448e6430e02bd643717068c73871640e79c43ebb68d0fa50bcd2c383561b7"
+    },
+    "data/ssjjrpg/structures/rebirth/7_5.nbt": {
+      "bytes": 4677,
+      "sha256": "77e3a9846a16b168997223b53474f72bc7ee0fd79adda2bb048976bf52b57079"
+    },
+    "data/ssjjrpg/structures/rebirth/7_6.nbt": {
+      "bytes": 2042,
+      "sha256": "647296f517630168188a51aeb35990ec7317b7dfc0862a6213412f51a014ea2b"
+    },
+    "data/ssjjrpg/structures/rebirth/8_-1.nbt": {
+      "bytes": 5964,
+      "sha256": "949c966dfc86177222983fcbb5006226be90663c3feca3bb70b5a6425159a0e2"
+    },
+    "data/ssjjrpg/structures/rebirth/8_-2.nbt": {
+      "bytes": 1718,
+      "sha256": "7c0a42da25bff098ce984c732c446fe8fa80c1d054114760223a835813ab852b"
+    },
+    "data/ssjjrpg/structures/rebirth/8_0.nbt": {
+      "bytes": 3712,
+      "sha256": "e1a988301f7a14fb2eb9a3ce13a5c48eecf5a187d896c1a40d84f9a3a1dd231a"
+    },
+    "data/ssjjrpg/structures/rebirth/8_4.nbt": {
+      "bytes": 2126,
+      "sha256": "cc22c8d566c5688790e9ec6c28265fa7e3bfe4bee0d467e1eacedde600b19085"
+    },
+    "data/ssjjrpg/structures/rebirth/8_5.nbt": {
+      "bytes": 5586,
+      "sha256": "428028f37f7f4b61fbdaeaf18bc32f27e27fff6036be1e39d152a1bac5a60159"
+    },
+    "data/ssjjrpg/structures/rebirth/8_6.nbt": {
+      "bytes": 3144,
+      "sha256": "86e4447f3845cfee2d4466e6c837a7ddb71723914e86cb6e48d172356abd2bda"
+    },
+    "data/ssjjrpg/structures/rebirth/9_-1.nbt": {
+      "bytes": 922,
+      "sha256": "f67e75e8a87d9204f4240fd1f2496019c7479d2a1be1a55a3aee3922676372ff"
+    },
+    "data/ssjjrpg/structures/rebirth/9_-2.nbt": {
+      "bytes": 266,
+      "sha256": "1aed94d3de249d5600caf59888f2e07cf44f792521664e97f954f6a1b4674a7e"
+    },
+    "data/ssjjrpg/structures/rebirth/9_0.nbt": {
+      "bytes": 484,
+      "sha256": "cd99f31d1decf518609fa2a3d0ed912ca252021756e8563a954425c1fa6278d9"
+    },
+    "data/ssjjrpg/structures/rebirth/9_4.nbt": {
+      "bytes": 306,
+      "sha256": "9bee2dcaad58e787ae9b7bc395a1fa7b06018ede204e2dfe9f6a52fcfbc8f790"
+    },
+    "data/ssjjrpg/structures/rebirth/9_5.nbt": {
+      "bytes": 922,
+      "sha256": "f67e75e8a87d9204f4240fd1f2496019c7479d2a1be1a55a3aee3922676372ff"
+    },
+    "data/ssjjrpg/structures/rebirth/9_6.nbt": {
+      "bytes": 440,
+      "sha256": "707c2160033175af701339b13b7201e59dc4e6806e2d70b8776f3bb2f35f26b4"
     }
   }
 }

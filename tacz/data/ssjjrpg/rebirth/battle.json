@@ -1,0 +1,50 @@
+{
+  "map": 106004,
+  "level": 6005,
+  "difficultyReference": 60061,
+  "forms": [
+    {
+      "source": "rpg_10600401",
+      "hp": 2400,
+      "damage": 5.0,
+      "moveSpeed": 0.26,
+      "rest": 55,
+      "attacks": [
+        "RAIN",
+        "HORIZONTAL",
+        "VAULT",
+        "VERTICAL"
+      ]
+    },
+    {
+      "source": "rpg_10600402",
+      "hp": 3600,
+      "damage": 5.5,
+      "moveSpeed": 0.23,
+      "rest": 19,
+      "attacks": [
+        "SHELL",
+        "LINK",
+        "SHELL",
+        "SHIELD",
+        "SHELL",
+        "RING",
+        "SHIELD"
+      ]
+    },
+    {
+      "source": "rpg_10600403",
+      "hp": 5200,
+      "damage": 6.0,
+      "moveSpeed": 0.31,
+      "rest": 66,
+      "attacks": [
+        "CLEAVE",
+        "PRISM",
+        "SPEARS",
+        "FIREBALL",
+        "SPEARS"
+      ]
+    }
+  ]
+}

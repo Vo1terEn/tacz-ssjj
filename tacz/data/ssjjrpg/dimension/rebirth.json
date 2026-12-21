@@ -1,0 +1,18 @@
+{
+  "type": "ssjjrpg:rebirth",
+  "generator": {
+    "type": "ssjjrpg:rebirth",
+    "settings": {
+      "biome": "minecraft:the_void",
+      "layers": [
+        {
+          "block": "minecraft:air",
+          "height": 1
+        }
+      ],
+      "features": false,
+      "lakes": false,
+      "structure_overrides": []
+    }
+  }
+}

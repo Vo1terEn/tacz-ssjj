@@ -1,5 +1,5 @@
 {
-  "version": "1.1.57",
+  "version": "1.1.58",
   "files": {
     "patches/ares_accessory_config_20261119/PatchAresAccessoryConfig.java": {
       "sha256": "9cf8c8752bb859fc72d57e7af58034f30e563482ef1da1592b94d57849a58ad1",
@@ -320,8 +320,8 @@
       "origin": "jar!/coremods/judgment_skill_key.js"
     },
     "resources/coremods/native_mesh_render.js": {
-      "sha256": "60ed455d66a9f4fd2ce4830d997f92f43d5853aa06137d48ffb5cb1b112a750c",
-      "origin": "jar!/coremods/native_mesh_render.js"
+      "sha256": "618650d1ef8a8998c1ab8226fe0019dbf4dffde10a46336cd6f1e493662aa101",
+      "origin": "dev/src/main/resources/coremods/native_mesh_render.js"
     },
     "resources/coremods/no_aim.js": {
       "sha256": "536c618b52e26bcf02b0650f17343f514572a4d9fe52e2fa0611717949420be7",
@@ -408,11 +408,11 @@
       "origin": "jar!/META-INF/licenses/GPL-3.0/LICENSE"
     },
     "resources/META-INF/MANIFEST.MF": {
-      "sha256": "03ea99f9472ae1f88457ce5483f23defedf5e7c684f22893c470e14b0c41e645",
+      "sha256": "15cd0f3a1baf7c1fb8b55490eb093f9a470b5b3524378ecbb440455987c469e6",
       "origin": "jar!/META-INF/MANIFEST.MF"
     },
     "resources/META-INF/mods.toml": {
-      "sha256": "df1fb1db76562147a52b9db6b04e396d5ca92ed7c15f2727bb31032d9593f6eb",
+      "sha256": "cd4ec4b906bcf45fedf719077358fbc9cf564d7da8d6acf6f4ceb87785b2079e",
       "origin": "jar!/META-INF/mods.toml"
     },
     "resources/META-INF/services/cpw.mods.modlauncher.api.ITransformationService": {
@@ -525,7 +525,8 @@
       "origin": {
         "path": "mods/src/cn/fusionarsenal/CreativeDamage.java"
       },
-      "runtime_class_sha256": "50e5c1af22b38a72ec6bfcf423862755ef2fdaea3c9671d951c95c2fc27ce7c1"
+      "runtime_class_sha256": "e269553ae10c67f797854b20766bceda6813eac149b714396201e1553ce8666c",
+      "additional_patch": "patches/rebirth/PatchRebirthDamage.java"
     },
     "src/cn/fusionarsenal/CreativeHealthDiagnostics.java": {
       "sha256": "386dd1e649efd04708d9d65c9d29489e2ec35eb7f04132e93243f9bc9f8e55d3",
@@ -4246,6 +4247,198 @@
     "patches/judgment_fx/PatchJudgmentFx.java": {
       "sha256": "f15e61e369773cdef55fc3a3539cba96e0db455c9e8cedfaf274ee503cfd3e18",
       "origin": "dev/tools/PatchJudgmentFx.java"
+    },
+    "src/cn/ssjjcompat/photon/RebirthShader.java": {
+      "sha256": "e9d8a0175a22dc462303d7ec711df9a29af801730e0effd912f5445115273a82",
+      "origin": "dev/src/main/java/cn/ssjjcompat/photon/RebirthShader.java",
+      "runtime_class_sha256": "983fdecdc89bec57c1535e33f461a37b11f345bafbc765ecdceefe4628d1ad61"
+    },
+    "src/cn/ssjjrebirth/Agent.java": {
+      "sha256": "1cdebba79282dc678737c8c9e7b73ac489bfb10c44d01958bea57fef42dbd83d",
+      "origin": "dev/src/main/java/cn/ssjjrebirth/Agent.java",
+      "runtime_class_sha256": "41dec777d50ea53b149360fe3ce3fe9abc5d754ca54f69ef202eaf8af465cf93"
+    },
+    "src/cn/ssjjrebirth/ArenaDifficulty.java": {
+      "sha256": "f68bb47ae733fb9d0cda3ea168fc1d1c5e050b78a04ed1f10b5bdb7f0f945bf3",
+      "origin": "dev/src/main/java/cn/ssjjrebirth/ArenaDifficulty.java",
+      "runtime_class_sha256": "9818d9a8cd65509170fd125249a495e1617734dc99522eb641c8576b1e16e0b6"
+    },
+    "src/cn/ssjjrebirth/ArenaEvents.java": {
+      "sha256": "62e87042a1b3e436addecf657676881eaa54ade84167fe79a192930ede527011",
+      "origin": "dev/src/main/java/cn/ssjjrebirth/ArenaEvents.java",
+      "runtime_class_sha256": "936ccf9d4ed149d803fe9c6742f479b16ffffd8b17e203d17326b14902f3fc88"
+    },
+    "src/cn/ssjjrebirth/ArenaTarget.java": {
+      "sha256": "37e14d5ad55213b31baa80fad3f88263de4c7c741228437ff04d573ec4a54779",
+      "origin": "dev/src/main/java/cn/ssjjrebirth/ArenaTarget.java",
+      "runtime_class_sha256": "34347891992f0806ef7a5674fcf5acf95a66c820ab068fe55dddfdf922fa6cf3"
+    },
+    "src/cn/ssjjrebirth/AttackPattern.java": {
+      "sha256": "92d82dfe1c3809d6b9f14097799ec6ea3ac9f8a5b3a35a89393b8eb97ce1e558",
+      "origin": "dev/src/main/java/cn/ssjjrebirth/AttackPattern.java",
+      "runtime_class_sha256": "40d75b206378e3fe560b5d6df93f3a148fba75208de12e8369ffb360857968bb"
+    },
+    "src/cn/ssjjrebirth/BattleRules.java": {
+      "sha256": "599544a7d75475f5d1b3d83e7437a7c7a8e741a6b5f61201bf92b94b7e4c77c8",
+      "origin": "dev/src/main/java/cn/ssjjrebirth/BattleRules.java",
+      "runtime_class_sha256": "c44b3318b7e53176976f18af433f056fcd21bbd77c76dbbd928164d336993cc5"
+    },
+    "src/cn/ssjjrebirth/Chamber.java": {
+      "sha256": "af34f3008b4b602407b7c1418582b2170183fcc0b0e6869611f769edc06b0b96",
+      "origin": "dev/src/main/java/cn/ssjjrebirth/Chamber.java",
+      "runtime_class_sha256": "ff5bec59d132f55749957689d6f2a2786edeaa47eb74c03371bdd5fbbe6fb9ef"
+    },
+    "src/cn/ssjjrebirth/client/AgentRenderer.java": {
+      "sha256": "25c6993a680dcd3b675c3e1a86fc60a4bed57f80ccfafb6fcceb6a0ee0a872f1",
+      "origin": "dev/src/main/java/cn/ssjjrebirth/client/AgentRenderer.java",
+      "runtime_class_sha256": "51dcc90a8d66b9116ad8ae3c060778cd51c23d4f2808ab6d3b91f6f1e613f82c"
+    },
+    "src/cn/ssjjrebirth/client/ClientEvents.java": {
+      "sha256": "e28683c20d2d85256de02429c6c945847353e7cf2bf87a2dab847b7c56e6e7f5",
+      "origin": "dev/src/main/java/cn/ssjjrebirth/client/ClientEvents.java",
+      "runtime_class_sha256": "4667211544d01b881651f66dff4f949e1006a67ea6e47d9730d7c229a8c8d13f"
+    },
+    "src/cn/ssjjrebirth/client/DifficultyScreen.java": {
+      "sha256": "c98da4e1047110f3fbbbf5c4a18bcfcefb1abc296717814ff47404c3c7a87859",
+      "origin": "dev/src/main/java/cn/ssjjrebirth/client/DifficultyScreen.java",
+      "runtime_class_sha256": "9c4f0032e29e7aa245395830c38a2a26fc1b5ff9672512023af1d9cc4397c79a"
+    },
+    "src/cn/ssjjrebirth/client/Draw.java": {
+      "sha256": "47fe0bcee1ffcbc52c29832298d2beef5edcf65275e0e7a0427e5866557ac587",
+      "origin": "dev/src/main/java/cn/ssjjrebirth/client/Draw.java",
+      "runtime_class_sha256": "70da8af784976c582be0ae91f313be0826ee48b48461b0b44f099ab52775c46f"
+    },
+    "src/cn/ssjjrebirth/client/Effects.java": {
+      "sha256": "986dc0c7e849e6d7f842edd4c3d7e0125a073b2a50362db34d081b0a95593172",
+      "origin": "dev/src/main/java/cn/ssjjrebirth/client/Effects.java",
+      "runtime_class_sha256": "7013b7c830d145e14d69bd8a218f51170c2b408205d81508ead949ea45e06e81"
+    },
+    "src/cn/ssjjrebirth/client/Hud.java": {
+      "sha256": "4b5f60aded1eea61d37b21c00ffd0fbea24ddcfbf0b5fd58711a05f297c91a1b",
+      "origin": "dev/src/main/java/cn/ssjjrebirth/client/Hud.java",
+      "runtime_class_sha256": "264a2ffdbec0b6fb6b2aa0e021d1330c1165d104c08cdf6c02d0252ca27bb48d"
+    },
+    "src/cn/ssjjrebirth/client/Prefabs.java": {
+      "sha256": "651dbece3e2f9dfe56671d2f144af69710f1413a0da1565a1078e1b3928b0676",
+      "origin": "dev/src/main/java/cn/ssjjrebirth/client/Prefabs.java",
+      "runtime_class_sha256": "cd1e649169252f68b608af7d5aff9feec559a3568f313af186603fe25dc234c3"
+    },
+    "src/cn/ssjjrebirth/client/RoomSurfaces.java": {
+      "sha256": "1846107f6bf71a2611121048ff54f52138cbf68fce7a6c7c707f0d723cc2edf9",
+      "origin": "dev/src/main/java/cn/ssjjrebirth/client/RoomSurfaces.java",
+      "runtime_class_sha256": "d268e144e96d63c2304f3034ecb3362beddbd8aae8126dc347f7d2b96f35d808"
+    },
+    "src/cn/ssjjrebirth/client/Scene.java": {
+      "sha256": "bbb6c00e961bc986616d31bb5c0c6006e07cfdff05a3c0a1178985bfe979444a",
+      "origin": "dev/src/main/java/cn/ssjjrebirth/client/Scene.java",
+      "runtime_class_sha256": "7b66f8a939fc0a5e368ecdde62b5075a20c1d0aeedda31e83b1de65d5e1981f0"
+    },
+    "src/cn/ssjjrebirth/client/TrialEffects.java": {
+      "sha256": "e2f797504b7d8e935384b71709b89a0511ff08ac4bd87803a0e7a2e637441bc4",
+      "origin": "dev/src/main/java/cn/ssjjrebirth/client/TrialEffects.java",
+      "runtime_class_sha256": "ddd6bd8e6f3185873ad83d5e01949e788b69b7856d8fbbf65c5050ad453ae059"
+    },
+    "src/cn/ssjjrebirth/DifficultyMenu.java": {
+      "sha256": "0eca911fbdbf6b3ccc7edf3a961b809c1c6393d341f1ebf90a2f2ea7015be70f",
+      "origin": "dev/src/main/java/cn/ssjjrebirth/DifficultyMenu.java",
+      "runtime_class_sha256": "58a3996576fd62d0872bfe66c3ca0dcf5e51948d07bd1308df34b76410191d8b"
+    },
+    "src/cn/ssjjrebirth/Guard.java": {
+      "sha256": "fc06842d3a38e687f981ea5fe23828a8b98dbb7064b0fe3729ec16d7385e25ce",
+      "origin": "dev/src/main/java/cn/ssjjrebirth/Guard.java",
+      "runtime_class_sha256": "bae2357389a354d00a5366fd83ad8524a494454a2eb4f980dc2e526ac537a018"
+    },
+    "src/cn/ssjjrebirth/Layout.java": {
+      "sha256": "063a91fd54441fd1c1a7b7cdff5ee4311e6b33fb882fef5ab27ad872c3f4dc70",
+      "origin": "dev/src/main/java/cn/ssjjrebirth/Layout.java",
+      "runtime_class_sha256": "54174ee45b9a11ad0fc3c789bd3c1993390bdf34bf3109bf05ef17a04694a920"
+    },
+    "src/cn/ssjjrebirth/Lifts.java": {
+      "sha256": "6af01dd0099a437a14ff5654efb279ced05769223249650a180512d4a190b979",
+      "origin": "dev/src/main/java/cn/ssjjrebirth/Lifts.java",
+      "runtime_class_sha256": "849c5b216d5f5bc5bc6ae275bc46382c20a7f597acebe665a2cbda756fc8d4e0"
+    },
+    "src/cn/ssjjrebirth/Move.java": {
+      "sha256": "a26595b8c4801b50a8e4c0e8735e307439d7fdac2ead317e12618ac1db097c94",
+      "origin": "dev/src/main/java/cn/ssjjrebirth/Move.java",
+      "runtime_class_sha256": "17e7bda3f0dc3d4f52d1928c2fa86793da2a9c934cf6026c182633ce9aec2144"
+    },
+    "src/cn/ssjjrebirth/OrbShot.java": {
+      "sha256": "4f7316843e33f02b29d9e6661249df16e682990c0698b929059e3abf88c8d2f7",
+      "origin": "dev/src/main/java/cn/ssjjrebirth/OrbShot.java",
+      "runtime_class_sha256": "c9c93f18a5e220051520efff4b70332b1ef709cc767b5a2dd73b54f3f1ccefdf"
+    },
+    "src/cn/ssjjrebirth/Pillars.java": {
+      "sha256": "78d138fb7d6168e7a58cbf782d9679ab995eb5564fd8cf0ae95a8d835c28db64",
+      "origin": "dev/src/main/java/cn/ssjjrebirth/Pillars.java",
+      "runtime_class_sha256": "d57229a1bdfbe7f37295959efe5aa72276540ae1702e7135bddedb566edf0d0b"
+    },
+    "src/cn/ssjjrebirth/Pins.java": {
+      "sha256": "146e21ab2e5c867baaf14736c517d8131341ddd9b815278dfbad36a427787122",
+      "origin": "dev/src/main/java/cn/ssjjrebirth/Pins.java",
+      "runtime_class_sha256": "84b463c760765138745a86b2be8039686b1aa194c8fe5b8b0b1183dde400116f"
+    },
+    "src/cn/ssjjrebirth/Raid.java": {
+      "sha256": "8174d781c957142a4c2c07f7762d6dc80c61562e2d79979f20a4de5c2a8d4a17",
+      "origin": "dev/src/main/java/cn/ssjjrebirth/Raid.java",
+      "runtime_class_sha256": "d2c9026128ab273e40748a600178cf5ac6f51d3cff108ad2fedadd3455255509"
+    },
+    "src/cn/ssjjrebirth/Rebirth.java": {
+      "sha256": "4dae128f76082cfef0c66a03dfb301af72ddf55e42f346764755f72265d8114f",
+      "origin": "dev/src/main/java/cn/ssjjrebirth/Rebirth.java",
+      "runtime_class_sha256": "f77d79837380382773fcbb5a85a969004e553c214b07b6c5e11bd5a5fae597f5"
+    },
+    "src/cn/ssjjrebirth/RebirthMap.java": {
+      "sha256": "27c89e1c48a44e64858f44d86ed9f21b71b8929653cb0f59a820113d7f696eea",
+      "origin": "dev/src/main/java/cn/ssjjrebirth/RebirthMap.java",
+      "runtime_class_sha256": "a80218a243646d758e2e503037444a812a168cc4c351903ab7f99c408b70b1d1"
+    },
+    "src/cn/ssjjrebirth/Security.java": {
+      "sha256": "55d79ae3640bb807a3e9b244af6a3f8c5c25db309f9c23b54115e0da219cae56",
+      "origin": "dev/src/main/java/cn/ssjjrebirth/Security.java",
+      "runtime_class_sha256": "905f8689861d324277ea0f13a276fa8c59f10277af0dce08a0a9ef3b27fd2ecd"
+    },
+    "src/cn/ssjjrebirth/TransitPass.java": {
+      "sha256": "6611082ac09c8787069e90fdcb415a6093841d7028e1603aef5de65bc0ef5dac",
+      "origin": "dev/src/main/java/cn/ssjjrebirth/TransitPass.java",
+      "runtime_class_sha256": "8e8e7694f9961407b90c0d0f782c45e7ab82d445031c39e4294b3a3bcbc85b93"
+    },
+    "src/cn/ssjjrebirth/Trials.java": {
+      "sha256": "7106e58e6b063f4a63159a041ef91b8eb4c44f343c9daa3cc9521e575659431a",
+      "origin": "dev/src/main/java/cn/ssjjrebirth/Trials.java",
+      "runtime_class_sha256": "cbe0a143f952c59520b692d74ea631953feddcc3a07bd65dbdbfc945e945eb04"
+    },
+    "tools/rebirth/actor.py": {
+      "sha256": "e838ef703fd9d0e8aea7256f2bb2e22d95bfea8eca789e460b0a5aafdc7ddcba",
+      "origin": "dev/tools/rebirth/actor.py"
+    },
+    "tools/rebirth/guards.py": {
+      "sha256": "58b37fa322590398f4aadad18956162edd6a4d9ba2172c3efd2d5bf1b5b5635a",
+      "origin": "dev/tools/rebirth/guards.py"
+    },
+    "tools/rebirth/hud.py": {
+      "sha256": "d82a53930b01ee440dd516772673f4928d64d671153ecc5ca5d5d66f667bf01f",
+      "origin": "dev/tools/rebirth/hud.py"
+    },
+    "tools/rebirth/particles.py": {
+      "sha256": "5b9422741d0d88dfb2a3ec82b43b7e46503932640da973b561f7fb1788a4b9b2",
+      "origin": "dev/tools/rebirth/particles.py"
+    },
+    "tools/rebirth/prefabs.py": {
+      "sha256": "928cc6f8d9b9bd4b12c1cf2c863e04887cf5e757c601b520a9cb71661a3b0bb6",
+      "origin": "dev/tools/rebirth/prefabs.py"
+    },
+    "tools/rebirth/props.py": {
+      "sha256": "0979bfbc232e0d2e382e9bef4e5a2c804e60c2e1b08a594c687f6b4fbde3577a",
+      "origin": "dev/tools/rebirth/props.py"
+    },
+    "tools/rebirth/scene.py": {
+      "sha256": "9ea07c6e00477d524c14e02c452d9fcf362b36b7f01c66308e5a870a60418c7c",
+      "origin": "dev/tools/rebirth/scene.py"
+    },
+    "tools/rebirth/tracks.py": {
+      "sha256": "eda646f9febebadb03930920539542bc1e3f6dfdcbbe5e623bea2f4524ab11b4",
+      "origin": "dev/tools/rebirth/tracks.py"
     }
   }
 }

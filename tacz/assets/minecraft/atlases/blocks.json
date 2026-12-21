@@ -1,0 +1,19 @@
+{
+  "sources": [
+    {
+      "type": "minecraft:unstitch",
+      "resource": "ssjjrpg:rebirth/hud/p1",
+      "divisor_x": 120,
+      "divisor_y": 145,
+      "regions": [
+        {
+          "sprite": "ssjjrpg:item/rebirth_pass",
+          "x": 4,
+          "y": 0,
+          "width": 112,
+          "height": 144
+        }
+      ]
+    }
+  ]
+}
